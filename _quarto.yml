@@ -43,4 +43,7 @@ format:
     anchor-sections: true
     code-copy: true
     smooth-scroll: true
-    include-after-body: themes/goatcounter.html
+    css: themes/ai-scale.css
+    include-after-body:
+      - themes/goatcounter.html
+      - themes/ai-scale.html

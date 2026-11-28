@@ -1,7 +1,5 @@
 ---
 title: "How I use AI on this blog"
-css: themes/ai-scale.css
-include-after-body: themes/ai-scale.html
 ---
 
 ::: {.ai-badge data-level="6" data-ideas="3" data-code="10" data-writing="6" data-model="Claude Sonnet 5.5"}

@@ -6,6 +6,10 @@ categories: [software engineering, meta-analysis]
 image: cover.png
 ---
 
+::: {.ai-badge data-level="8" data-model="Claude Deep Research"}
+I ran some Claude deep research reports, fed them into the blog format, then did three or four rounds of iteration to shape the post the way I wanted.
+:::
+
 ```{=html}
 <style>
 .apr{--ink:#333536;--ink2:#55575a;--muted:#77797a;--hair:#e4e4e1;--axis:#c9c9c4;--surface:#fafaf8;--s2:#2a78d6;--s1:#86b6ef;--accent:#d63a2a}

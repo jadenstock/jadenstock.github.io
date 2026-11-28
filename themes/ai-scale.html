@@ -1,14 +1,24 @@
 <script>
-// AI-use rating badge. Level names and descriptions are read from the .ladder list on the
-// same page (ai.qmd), so the wording lives in one place.
+// AI-use rating badge. Level names and descriptions live in the .ladder list in ai.qmd;
+// other pages read them from /ai.html, so the wording lives in one place.
 (function () {
-  var levels = Array.prototype.map.call(document.querySelectorAll('.ladder li'), function (li, i) {
-    var strong = li.querySelector('strong');
+  var badges = document.querySelectorAll('.ai-badge'), local = document.querySelector('.ladder');
+  if (!badges.length && !local) return;
+  var scaleLink = (local ? '' : '/ai.html') + '#the-scale';
+
+  function readLevels(doc) {
+    return Array.prototype.map.call(doc.querySelectorAll('.ladder li'), function (li) {
+      var strong = li.querySelector('strong');
+      return { name: strong.textContent.replace(/\.$/, ''), text: li.textContent.replace(strong.textContent, '').trim() };
+    });
+  }
+
+  function draw(levels) {
+  if (levels.length !== 10) { console.error('ai-scale: expected 10 levels, found ' + levels.length); return; }
+  document.querySelectorAll('.ladder li').forEach(function (li, i) {
     li.dataset.n = i + 1;
     li.style.setProperty('--p', (i / 9 * 100) + '%');
-    return { name: strong.textContent.replace(/\.$/, ''), text: li.textContent.replace(strong.textContent, '').trim() };
   });
-  if (levels.length !== 10) { console.error('ai-scale: expected 10 levels, found ' + levels.length); return; }
 
   var pct = function (n) { return (n - 1) / 9 * 100; };
   var ten = function (fn) { var s = ''; for (var i = 1; i <= 10; i++) s += fn(i); return s; };
@@ -23,7 +33,7 @@
   // Each badge is a ::: {.ai-badge data-level=...} block in the .qmd. Its body is the free-form
   // description of how that post was made. Parts without a data- attribute are left out.
   var parts = [['ideas', 'Ideas'], ['research', 'Research'], ['code', 'Code and figures'], ['writing', 'Writing']];
-  document.querySelectorAll('.ai-badge').forEach(function (el) {
+  badges.forEach(function (el) {
     var n = +el.dataset.level, name = levels[n - 1].name, story = el.innerHTML;
     var rows = parts.filter(function (p) { return el.dataset[p[0]]; }).map(function (p) {
       var v = +el.dataset[p[0]];
@@ -32,10 +42,16 @@
     el.innerHTML = '<details><summary><span class="end">Me</span>' + track(n) + '<span class="end">AI</span>' +
       '<span class="lbl"><b>' + n + '/10</b> ' + name + '</span><span class="caret" aria-hidden="true"></span></summary>' +
       '<div class="panel"><p><strong>Overall ' + n + ' · ' + name + '.</strong> ' + levels[n - 1].text + '</p>' +
-      '<div class="bd"><span></span><span class="bd-ends" aria-hidden="true"><span>Me</span><span>AI</span></span><span></span>' + rows + '</div>' +
+      (rows ? '<div class="bd"><span></span><span class="bd-ends" aria-hidden="true"><span>Me</span><span>AI</span></span><span></span>' + rows + '</div>' : '') +
       (el.dataset.model ? '<p class="model"><b>Models used:</b> ' + esc(el.dataset.model) + '</p>' : '') +
       '<div class="story"><div class="story-h">How this post was made</div>' + story + '</div>' +
-      '<p class="more">1 is all me, 10 is all AI. <a href="#the-scale">How the scale works</a></p></div></details>';
+      '<p class="more">1 is all me, 10 is all AI. <a href="' + scaleLink + '">How the scale works</a></p></div></details>';
   });
+  }
+
+  if (local) draw(readLevels(document));
+  else fetch('/ai.html').then(function (r) { return r.text(); })
+    .then(function (h) { draw(readLevels(new DOMParser().parseFromString(h, 'text/html'))); })
+    .catch(function (e) { console.error('ai-scale: could not load the levels', e); });
 })();
 </script>
