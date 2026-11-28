@@ -21,6 +21,8 @@ website:
     right:
       - href: blog.qmd
         text: Writing
+      - href: ai.qmd
+        text: AI use
       - href: links.qmd
         text: Links
       - href: about.qmd

@@ -1,0 +1,38 @@
+/* AI-writing rating. Human end is ink, AI end is blue; --p is the position along the scale. */
+:root { --ai-me: #2b2d2e; --ai-ai: #2f5fd0; --ai-line: #d9dadb; --ai-wash: #f6f7f8; }
+
+.ai-badge { display: block; font-family: var(--font-head); font-size: 14px; line-height: 1.35; margin: .4rem 0 1.4rem; }
+.ai-badge summary { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; cursor: pointer; list-style: none; width: fit-content; max-width: 100%; padding: 4px 0; }
+.ai-badge summary::-webkit-details-marker { display: none; }
+.ai-badge summary:focus-visible { outline: 2px solid var(--ai-ai); outline-offset: 3px; }
+.ai-badge .end { color: var(--muted); font-size: 13px; }
+.ai-badge .lbl b { font-variant-numeric: tabular-nums; }
+.ai-badge .caret { width: 7px; height: 7px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translate(-2px, -2px); }
+.ai-badge details[open] .caret { transform: rotate(225deg) translate(-2px, -2px); }
+.ai-badge .panel { background: var(--ai-wash); border: 1px solid var(--ai-line); border-radius: 6px; padding: 12px 16px; max-width: 520px; margin-top: 6px; }
+.ai-badge .panel p { margin: 0 0 .4rem; font-family: var(--font-body); font-size: 16px; }
+.ai-badge .panel p:last-child { margin: 0; }
+.ai-badge .panel .more { color: var(--muted); font-family: var(--font-head); font-size: 12.5px; }
+
+/* Slider track, used by the headline and the breakdown rows */
+.trk { position: relative; display: inline-block; width: 180px; height: 16px; margin: 0 7px; flex: none; }
+.trk::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: linear-gradient(90deg, var(--ai-me), var(--ai-ai)); opacity: .35; }
+.trk i { position: absolute; top: 4px; width: 1px; height: 8px; background: #a9abad; }
+.trk b { position: absolute; top: 1px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: color-mix(in srgb, var(--ai-ai) var(--p), var(--ai-me)); box-shadow: 0 0 0 2px #fff; }
+
+/* Parts and per-post details */
+.bd { display: grid; grid-template-columns: max-content max-content 2ch; gap: 5px 12px; align-items: center; margin-bottom: 10px; }
+.bd .num { font-variant-numeric: tabular-nums; text-align: right; }
+.bd-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+.ai-badge .panel .model { font-family: var(--font-head); font-size: 13px; }
+.story { border-top: 1px solid var(--ai-line); padding-top: 10px; margin-bottom: .6rem; }
+.story-h { font-weight: 600; font-size: 13px; margin-bottom: .3rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 480px) { .trk { width: 130px; } .bd { gap: 5px 8px; } .ai-badge .panel { padding: 10px 12px; } }
+
+/* The full list on the page */
+.ladder { margin: 1.2rem 0 1.8rem; }
+.ladder ol { list-style: none; padding: 0; margin: 0; }
+.ladder li { position: relative; padding: .4rem 0 .4rem 3rem; min-height: 2.6rem; }
+.ladder li::before { content: attr(data-n); position: absolute; left: 0; top: .45rem; width: 2rem; height: 2rem; border-radius: 4px; display: grid; place-items: center; font: 600 15px var(--font-head); color: #fff; background: color-mix(in srgb, var(--ai-ai) var(--p), var(--ai-me)); }
+.ladder li strong { font-family: var(--font-head); font-size: .95em; margin-right: .2em; }

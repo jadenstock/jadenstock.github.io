@@ -1,0 +1,45 @@
+---
+title: "How I use AI on this blog"
+css: themes/ai-scale.css
+include-after-body: themes/ai-scale.html
+---
+
+::: {.ai-badge data-level="6" data-ideas="3" data-code="10" data-writing="6" data-model="Claude Sonnet 5.5"}
+I asked Claude for a page explaining a ten-notch scale, with a badge for each post. Claude drafted the text, proposed the levels and built the graphics. Over four rounds of comments I chose this breakdown design, wrote the opening lines, had the middle of the scale redone, cut sections, asked for the model to be named and picked the title.
+:::
+
+I use AI a lot. From research to experiments to writing. Each post sits on a spectrum between fully human-written and 100% AI slop. I want to be transparent on how I use AI for each post, so I will include a slider with additional details on each one.
+
+## Why I label posts
+
+I don't think AI-assisted writing is bad, and I don't think it's the same as writing something yourself. When I write a sentence, working it out is part of how I find out what I think. When a model writes it and I approve it, I may agree with it without having done that work.
+
+Both kinds of post can be worth reading. You should be able to know which one you have, and decide how much weight to give it.
+
+## The scale {#the-scale}
+
+The ten levels describe who produced the words, and how much direction and revision I put in.
+
+::: {.ladder}
+1. **By hand.** No AI at all. Ordinary spellcheck doesn't count.
+2. **Proofread.** I wrote it. AI only caught typos and grammar.
+3. **Critiqued.** I wrote it. AI gave feedback, and I made every change myself.
+4. **Line-edited.** I wrote it. Some sentences suggested by AI made it in.
+5. **Co-written.** A real mix of my words and AI's, whoever wrote the first draft.
+6. **Closely directed.** AI wrote most of the words. I gave significant direction, went through many revisions and rewrote parts by hand.
+7. **Directed.** AI wrote the words. I gave significant direction and went through many revisions.
+8. **Steered.** AI wrote the words. I gave some direction and a round or two of comments.
+9. **Reviewed.** AI drafted it from a short brief. I read it, checked it and made small fixes.
+10. **Untouched.** AI wrote it from a prompt. I published it without changing anything.
+:::
+
+## The breakdown
+
+Writing is only part of making a post. Under the overall rating, I also rate the parts on the same ten notches:
+
+- **Ideas:** the topic, the argument and the conclusions.
+- **Research:** finding and reading sources, and gathering data.
+- **Code and figures:** analysis code, charts and other graphics.
+- **Writing:** the words, using the levels above.
+
+A post only lists the parts it has. I also name the models I used, so I can look back on that later, and add details about how that particular post was made.
