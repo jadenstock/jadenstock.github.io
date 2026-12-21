@@ -1,6 +1,6 @@
 ---
 title: "Seattle's street crisis in charts"
-description: "What is getting worse, what is getting better, and what has worked in other cities, in 26 slides."
+description: "What is getting worse, what is getting better, and what has worked in other cities."
 date: 2026-12-21
 categories: [seattle, data]
 image: cover.png
@@ -23,3 +23,27 @@ A slide deck on homelessness and street drug markets in Seattle, one chart per s
 <iframe class="deck-frame column-page" src="deck.html" title="Slide deck: Seattle's street crisis in charts" loading="lazy" allowfullscreen></iframe>
 <a class="deck-cover" href="deck.html"><img src="cover.png" alt="1,076 dots, one for every 10 homeless people in Seattle. 623 orange dots are people outside and 453 blue dots are people in shelter."></a>
 ```
+
+## Where the data comes from
+
+Every slide has a button with its sources, a table of the numbers, and a note on whether they were checked against the original. These are the main ones.
+
+**Who is homeless.** Most of the first section comes from the [2026 one-night count for Seattle](https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf), by the University of Washington and the regional homelessness authority. It runs every two years. The number of people outside is an estimate from a survey, not a head count, and the answers about causes, health and pets are what people said about themselves.
+
+**Other cities.** The comparisons use the [counts every area reports to HUD](https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-CoC.xlsb), the federal housing department, from 2015 to 2025, divided by Census population. Each city counts in its own way, and some areas include suburbs. That makes the direction of change more reliable than the exact rank.
+
+**Drugs.** King County numbers come from the medical examiner's [overdose dashboard](https://kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/overdose-prevention-response/data-dashboards) and yearly review. State and county comparisons use provisional CDC data for 2025. Needle exchange numbers come from Public Health's HIV report and its 2025 client survey.
+
+**Crime and safety.** Crime counts come from [Seattle's public police records](https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5), which only include what gets reported. How safe people feel comes from Seattle University's 2025 safety survey and a small city auditor survey on Third Avenue.
+
+**What the city does.** Camp removals, fires and shootings come from the city's [quarterly reports](https://clerk.seattle.gov/~cfpics/cf_323739_2026-q3.pdf) on its removal team. The shelter plan and the $37 million come from the mayor's [plan summary](https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/09/Shelter-Action-Plan-Summary.pdf) and the [2027 budget](https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/HSD.pdf). Votes and dropped ideas mostly come from local news.
+
+**Housing.** The number of homes needed is from King County's [2025 housing assessment](https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/plans-reports/countywide-housing-needs-assessment_eco.pdf). Program sizes come from the city's Office of Housing, the Seattle Housing Authority and HUD's database of buildings that use the low-income housing tax credit.
+
+**What has worked.** These slides use published studies from Denver, Connecticut and High Point, North Carolina, plus program reports from Houston and King County.
+
+### What's missing
+
+- How many crimes are committed by homeless people. The research didn't turn up a current public count.
+- How many homeless people have a partner who is also homeless.
+- What each new shelter site costs. The city has only published totals.
