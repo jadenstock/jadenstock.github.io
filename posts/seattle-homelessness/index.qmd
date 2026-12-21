@@ -1,0 +1,25 @@
+---
+title: "Seattle's street crisis in charts"
+description: "What is getting worse, what is getting better, and what has worked in other cities, in 26 slides."
+date: 2026-12-21
+categories: [seattle, data]
+image: cover.png
+toc: false
+resources:
+  - deck.html
+format:
+  html:
+    css: post.css
+---
+
+::: {.ai-badge data-level="9" data-model="Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 (web fetches), Claude Deep Research, Codex"}
+I ran two deep research reports, one with Claude and one with Codex, and asked for a slide deck that combines them. Claude settled the conflicts between the reports, built the slides and checked most of the numbers against the sources. I gave a couple of rounds of comments.
+:::
+
+A slide deck on homelessness and street drug markets in Seattle, one chart per slide. Move with the arrow keys, the buttons or a swipe. The sources and numbers are behind a button on each slide.
+
+```{=html}
+<p class="deck-open"><a href="deck.html">Open the deck full screen</a></p>
+<iframe class="deck-frame column-page" src="deck.html" title="Slide deck: Seattle's street crisis in charts" loading="lazy" allowfullscreen></iframe>
+<a class="deck-cover" href="deck.html"><img src="cover.png" alt="1,076 dots, one for every 10 homeless people in Seattle. 623 orange dots are people outside and 453 blue dots are people in shelter."></a>
+```
