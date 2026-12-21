@@ -13,7 +13,7 @@ format:
 ---
 
 ::: {.ai-badge data-level="9" data-model="Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 (web fetches), Claude Deep Research, Codex"}
-I ran two deep research reports, one with Claude and one with Codex, and asked for a slide deck that combines them. Claude settled the conflicts between the reports, built the slides and checked most of the numbers against the sources. I gave a couple of rounds of comments.
+The deck started from two deep research reports, one made with Claude and one with Codex. Claude settled the conflicts between them, researched much of the later material, built the slides and checked most of the numbers against the sources. The author gave several rounds of comments.
 :::
 
 A slide deck on homelessness and street drug markets in Seattle, one chart per slide. Move with the arrow keys, the buttons or a swipe. The sources and numbers are behind a button on each slide.
@@ -40,10 +40,12 @@ Every slide has a button with its sources, a table of the numbers, and a note on
 
 **Housing.** The number of homes needed is from King County's [2025 housing assessment](https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/plans-reports/countywide-housing-needs-assessment_eco.pdf). Program sizes come from the city's Office of Housing, the Seattle Housing Authority and HUD's database of buildings that use the low-income housing tax credit.
 
-**What has worked.** These slides use published studies from Denver, Connecticut and High Point, North Carolina, plus program reports from Houston and King County.
+**Costs.** Shelter costs come from a [Portland review of 31 shelters](https://hsd.multco.us/wp-content/uploads/2026/01/Adult-Shelter-Review-FY25.pdf) and studies in Sacramento and Maine. Housing costs come from King County's [2025 supportive housing report](https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/health-through-housing/annual-reports/2025-health-through-housing-annual-report.pdf) and HUD's [Family Options Study](https://www.huduser.gov/portal/sites/default/files/pdf/FamilyOptionsStudySummaryReport.pdf). They cover different years and aren't adjusted for inflation.
+
+**What has worked.** These slides use published studies from Denver, Connecticut, California and High Point, North Carolina, plus program reports from Houston and King County.
 
 ### What's missing
 
 - How many crimes are committed by homeless people. The research didn't turn up a current public count.
 - How many homeless people have a partner who is also homeless.
-- What each new shelter site costs. The city has only published totals.
+- What each new shelter site costs, and how much of that is staff. The city has only published totals.
