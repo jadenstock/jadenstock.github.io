@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+  Versions: this file (deck.html) is always the latest version, so the shared link never changes.
+  Before changing it, copy it to versions/vN/deck.html, add the "older version" banner there
+  (see versions/v1/deck.html), bump VERSION below, and add a line to the Versions list in index.qmd.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -245,6 +250,19 @@ dialog::backdrop{background:#0009}
  #all{font-size:14px}.src summary{font-size:14px}#count{width:60px}footer{gap:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+/* part title slides */
+section.part{grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start}
+.part .pn{font:600 clamp(15px,1.3vw,19px)/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:14px}
+.part .pn i{display:inline-flex;gap:5px}.part .pn i b{width:clamp(18px,2.4vw,34px);height:4px;background:var(--faint)}.part .pn i b.on{background:var(--o)}
+.part h2{font-size:clamp(46px,6.4vw,96px);margin-top:clamp(14px,3vh,28px)}
+.part .txt>p{font-size:clamp(20px,1.75vw,26px);max-width:34em;margin-top:clamp(16px,3vh,28px)}
+.part .q{font:600 clamp(19px,1.6vw,24px)/1.3 var(--head);border-left:4px solid var(--o);padding-left:16px;max-width:36em}
+.part .q span{display:block;font-weight:400;font-size:.72em;color:var(--soft);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.part .inside{font:500 15px/1.4 var(--head);color:var(--soft);max-width:60em}
+#menu .ver{columns:auto;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font:400 15px/1.4 var(--head);color:light-dark(#5d6266,#a3aab1)}
+#menu .ver a{color:inherit}
+.verline{font:400 15px/1.4 var(--head);color:var(--soft);margin:0}
+@media(max-width:900px){section.part{align-content:start;padding-top:8vh}}
 </style>
 </head>
 <body>
@@ -263,6 +281,16 @@ dialog::backdrop{background:#0009}
  </div>
  <div class="boxes"><div><div class="box"></div></div></div>
  <a class="home" href="./">About this deck</a>
+</section>
+
+<section id="part-who" data-ch="0" class="part">
+ <div class="txt">
+  <p class="pn">Part 1 of 7 <i aria-hidden="true"><b class="on"></b><b></b><b></b><b></b><b></b><b></b><b></b></i></p>
+  <h2>Who is outside</h2>
+  <p>Before arguing about what to do, it helps to know who we are talking about. The answer is more varied than what you see on a few downtown blocks.</p>
+  <p class="q"><span>The question</span>How many people are homeless in Seattle, where do they sleep, and how did they end up there?</p>
+  <p class="inside" data-inside="0"></p>
+ </div>
 </section>
 
 <section id="outside" data-ch="0" data-dots="split">
@@ -373,6 +401,16 @@ dialog::backdrop{background:#0009}
 </section>
 
 <!-- Drugs -->
+<section id="part-drugs" data-ch="1" class="part">
+ <div class="txt">
+  <p class="pn">Part 2 of 7 <i aria-hidden="true"><b></b><b class="on"></b><b></b><b></b><b></b><b></b><b></b></i></p>
+  <h2>Drugs</h2>
+  <p>Homelessness and street drug use overlap, but they are not the same problem. In a few years fentanyl replaced heroin and became the deadliest drug the region has seen.</p>
+  <p class="q"><span>The question</span>How many people are dying, who are they, and is it getting better?</p>
+  <p class="inside" data-inside="1"></p>
+ </div>
+</section>
+
 <section id="overdoses" data-ch="1">
  <div class="txt">
   <h2>Overdose deaths are down a third since 2023, but still double 2019</h2>
@@ -431,6 +469,16 @@ dialog::backdrop{background:#0009}
 </section>
 
 <!-- Safety -->
+
+<section id="part-safety" data-ch="2" class="part">
+ <div class="txt">
+  <p class="pn">Part 3 of 7 <i aria-hidden="true"><b></b><b></b><b class="on"></b><b></b><b></b><b></b><b></b></i></p>
+  <h2>Safety</h2>
+  <p>Much of what makes people feel the city is slipping is disorder they can see, not numbers in a police report. This part looks at both, and at who gets hurt.</p>
+  <p class="q"><span>The question</span>Is Seattle less safe than it was, where, and for whom?</p>
+  <p class="inside" data-inside="2"></p>
+ </div>
+</section>
 
 <section id="crime" data-ch="2">
  <div class="txt">
@@ -528,6 +576,16 @@ dialog::backdrop{background:#0009}
 </section>
 
 <!-- What Seattle tried -->
+<section id="part-tried" data-ch="3" class="part">
+ <div class="txt">
+  <p class="pn">Part 4 of 7 <i aria-hidden="true"><b></b><b></b><b></b><b class="on"></b><b></b><b></b><b></b></i></p>
+  <h2>What Seattle tried</h2>
+  <p>In ten years Seattle declared an emergency, passed new taxes, cleared camps and rewrote its drug laws. Some of it stuck. Some was undone or never got started.</p>
+  <p class="q"><span>The question</span>What is the city doing now, and what happened to the ideas that came before?</p>
+  <p class="inside" data-inside="3"></p>
+ </div>
+</section>
+
 <section id="now" data-ch="3" class="wide">
  <div class="txt">
   <h2>What Seattle is trying right now</h2>
@@ -649,6 +707,16 @@ dialog::backdrop{background:#0009}
 </section>
 
 <!-- What has worked -->
+<section id="part-worked" data-ch="4" class="part">
+ <div class="txt">
+  <p class="pn">Part 5 of 7 <i aria-hidden="true"><b></b><b></b><b></b><b></b><b class="on"></b><b></b><b></b></i></p>
+  <h2>What has worked</h2>
+  <p>Other cities face the same problem, and a few have made real progress. Comparing them shows where Seattle stands and which approaches have evidence behind them.</p>
+  <p class="q"><span>The question</span>How does Seattle compare, and what has actually worked elsewhere?</p>
+  <p class="inside" data-inside="4"></p>
+ </div>
+</section>
+
 <section id="percap" data-ch="4">
  <div class="txt">
   <h2>Per person, Seattle has one of the highest homeless rates among big cities</h2>
@@ -743,6 +811,16 @@ dialog::backdrop{background:#0009}
 
 <!-- What comes next -->
 <!-- Housing -->
+<section id="part-housing" data-ch="5" class="part">
+ <div class="txt">
+  <p class="pn">Part 6 of 7 <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b class="on"></b><b></b></i></p>
+  <h2>Housing</h2>
+  <p>Shelter gets someone off the street for a night. Housing decides whether they stay off it, and whether other people become homeless in the first place.</p>
+  <p class="q"><span>The question</span>How short is the region on homes, and what is it spending to close the gap?</p>
+  <p class="inside" data-inside="5"></p>
+ </div>
+</section>
+
 <section id="funnel" data-ch="5" class="wide">
  <div class="txt">
   <h2>How some people go from high rent to homelessness</h2>
@@ -791,6 +869,16 @@ dialog::backdrop{background:#0009}
  <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
   <p>Affordable housing is the whole Office of Housing budget: <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/2027-2028Proposed%20Budget%20Overview.pdf">2027 budget overview</a>. Homelessness, and the parts for new shelter and rent help: <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/HSD.pdf">Human Services budget, 2027</a>. The council later raised the housing figure by about $5 million. The tax break is what owners of buildings with some cheaper apartments save on property tax, from the <a href="https://www.seattle.gov/documents/Departments/Housing/Reports/MFTEReports/2025_OH_MFTE_AnnualReport.pdf">Seattle MFTE report, 2025</a>. Other taxpayers cover it. King County, state and federal spending isn't included.</p>
   <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="part-next" data-ch="6" class="part">
+ <div class="txt">
+  <p class="pn">Part 7 of 7 <i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b class="on"></b></i></p>
+  <h2>What comes next</h2>
+  <p>The city now has a plan with dates and dollar amounts. That makes it possible to check, over the next two years, whether it is working.</p>
+  <p class="q"><span>The question</span>What is planned, what will it cost, and how will we know if it worked?</p>
+  <p class="inside" data-inside="6"></p>
+ </div>
 </section>
 
 <section id="plan" data-ch="6" data-dots="plan" class="wide">
@@ -903,6 +991,7 @@ dialog::backdrop{background:#0009}
   <div><dt>Worked elsewhere</dt><dd>Houston had rooms ready before closing camps. A Connecticut hospital started treatment on the spot. High Point, North Carolina, aimed policing at sellers.</dd></div>
   <div><dt>Best evidence</dt><dd>Addiction medicine on the spot, rent help before people lose a home, and homes people can keep.</dd></div>
  </dl>
+ <p class="verline">Version 2, December 21, 2026. Adds a title page before each part. <a href="./#versions">Older versions</a></p>
  <a class="home" href="./">Back to jadenstock.github.io</a>
 </section>
 
@@ -976,6 +1065,7 @@ const sign=n=>(n>0?'+':'−')+Math.abs(n)+'%';
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 const slides=$$('section'), CH=['Who is outside','Drugs','Safety','What Seattle tried','What has worked','Housing','What comes next'];
 let cur=-1;
+const VERSION='Version 2, December 21, 2026';
 
 /* ---------- chart builders ---------- */
 const table=(id,head,rows)=>{const t=$('#'+id+' .tbl');if(t)t.innerHTML=`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
@@ -1126,7 +1216,9 @@ const move=now=>{cancelAnimationFrame(raf);const T=target(slides[cur]);if(now||s
 
 /* ---------- deck ---------- */
 const nav=$('#chapters');nav.innerHTML=CH.map((c,i)=>`<button data-c="${i}">${c}<i></i></button>`).join('');
-const list=$('#menu div');list.innerHTML=CH.map((c,k)=>`<h3>${c}</h3>`+slides.map((s,i)=>+s.dataset.ch==k?`<button data-i="${i}">${s.id=='third'?'11% of people surveyed on one stretch of Third Avenue feel safe':s.id=='victims'?'25% of homicide victims in Seattle in 2022 were homeless':$('h1,h2',s).textContent}</button>`:'').join('')).join('');
+const list=$('#menu div');list.innerHTML=CH.map((c,k)=>`<h3>${c}</h3>`+slides.map((s,i)=>+s.dataset.ch==k&&!s.classList.contains('part')?`<button data-i="${i}">${s.id=='third'?'11% of people surveyed on one stretch of Third Avenue feel safe':s.id=='victims'?'25% of homicide victims in Seattle in 2022 were homeless':$('h1,h2',s).textContent}</button>`:'').join('')).join('');
+for(const p of $$('[data-inside]')){const k=+p.dataset.inside,n=slides.filter(s=>+s.dataset.ch==k&&!s.classList.contains('part')).length;p.textContent=`${n} slides in this part`}
+list.insertAdjacentHTML('afterend',`<p class="ver">${VERSION}. <a href="./#versions">Older versions</a></p>`);
 const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
   if(cur>=0){slides[cur].classList.remove('on');const d=$('.src',slides[cur]);if(d)d.open=false}
   cur=i;const s=slides[i];s.scrollTop=0;s.classList.add('on');slides.forEach((x,k)=>x.inert=k!==i);

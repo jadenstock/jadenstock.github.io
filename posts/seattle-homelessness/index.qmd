@@ -7,6 +7,7 @@ image: cover.png
 toc: false
 resources:
   - deck.html
+  - versions/**
 format:
   html:
     css: post.css
@@ -23,6 +24,13 @@ A slide deck on homelessness and street drug markets in Seattle, one chart per s
 <iframe class="deck-frame column-page" src="deck.html" title="Slide deck: Seattle's street crisis in charts" loading="lazy" allowfullscreen></iframe>
 <a class="deck-cover" href="deck.html"><img src="cover.png" alt="1,076 dots, one for every 10 homeless people in Seattle. 623 orange dots are people outside and 453 blue dots are people in shelter."></a>
 ```
+
+## Versions {#versions}
+
+The link to the deck always opens the latest version. Older versions stay online, unchanged.
+
+- **Version 2, December 21, 2026** (current). Adds a title page before each of the seven parts, saying what the part covers and what question it answers. The charts and numbers are the same. [Open](deck.html)
+- **Version 1, December 21, 2026.** The first version shared. [Open](versions/v1/deck.html)
 
 ## Where the data comes from
 

@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seattle's street crisis in charts</title>
+<meta name="description" content="What is getting worse, what is getting better, and what has worked in other cities.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://jadenstock.github.io/posts/seattle-homelessness/">
+<meta property="og:title" content="Seattle's street crisis in charts">
+<meta property="og:description" content="What is getting worse, what is getting better, and what has worked in other cities.">
+<meta property="og:image" content="https://jadenstock.github.io/posts/seattle-homelessness/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff,#14181d);--ink:light-dark(#1c1f22,#eef0f2);--soft:light-dark(#5d6266,#a3aab1);
+ --line:light-dark(#e3e5e7,#2e353c);--faint:light-dark(#dfe2e5,#343c44);--mute:light-dark(#a9b0b6,#6d7680);--panel:light-dark(#fff,#1d2329);
+ --o:light-dark(#f47230,#e76624);--b:light-dark(#257de0,#338ced);
+ --head:"Space Grotesk",system-ui,sans-serif;--body:"Newsreader",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.45 var(--body);overflow:hidden;transition:background-color .6s}
+body.orange{--bg:#f47230;--ink:#1d1006;--soft:#3d2210;--line:#c9581d;--faint:#d9611f}
+body.blue{--bg:#1757ac;--ink:#fff;--soft:#d5e5fa;--line:#4b82c8;--faint:#2b69bb}
+button,summary{font:500 15px/1 var(--head);color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+.on:focus-visible{outline:none}
+.orange :focus-visible,.blue :focus-visible{outline-color:var(--ink)}
+#dots{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+
+header{position:fixed;inset:0 0 auto;z-index:3;height:56px;padding:0 max(5vw,16px);display:flex;align-items:center;gap:28px}
+header nav{display:flex;gap:6px;flex:1}
+header nav button{flex:1;text-align:left;padding:14px 0;color:var(--soft);font-size:14px;white-space:nowrap}
+header nav i{display:block;height:3px;margin-top:8px;background:var(--faint)}
+header nav i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--ink);transition:width .4s}
+header nav .now{color:var(--ink)}
+footer{position:fixed;inset:auto 0 0;z-index:3;height:60px;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none}
+footer>*{pointer-events:auto}
+footer button{width:44px;height:44px;font-size:22px}
+footer button:disabled{opacity:.25;cursor:default}
+#count{font:500 15px var(--head);font-variant-numeric:tabular-nums;width:76px;text-align:center}
+#all{position:absolute;right:max(5vw,16px);width:auto;font-size:15px}
+
+main{position:fixed;inset:56px 0 60px;z-index:1}
+section{position:absolute;inset:0;overflow-y:auto;padding:12px max(5vw,16px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,5vw,84px);align-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+section.on{opacity:1;visibility:visible}
+section.wide{grid-template-columns:minmax(0,1fr);align-content:safe center;gap:clamp(20px,4vh,44px)}
+h1,h2{font-family:var(--head);font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,84px)}
+h2{font-size:clamp(29px,3.3vw,48px)}
+.wide h2{max-width:22em}
+.txt p{margin:18px 0 0;max-width:31em;text-wrap:pretty}
+.wide .txt p{max-width:46em;margin-top:12px}
+.quiet{color:var(--soft);font-size:17px}
+.viz{font-family:var(--head);font-size:16px;line-height:1.3}
+.plot{height:min(62vh,500px)}
+svg{display:block;width:100%;overflow:visible}
+
+figure{margin:0}
+figcaption{font:600 18px/1.35 var(--head);margin:0 0 clamp(14px,2.6vh,24px);text-wrap:balance}
+figcaption span,.bars h3 span,.fh span{display:block;font-weight:400;font-size:15px;color:var(--soft)}
+
+/* dot stage */
+.boxes{height:min(66vh,540px);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,2.4vw,36px)}
+.boxes div{display:flex;flex-direction:column;font-family:var(--head)}
+.boxes.low{height:min(38vh,360px)}
+.box{flex:1}
+.boxes b{font-size:clamp(22px,2.5vw,36px);font-weight:600;line-height:1.1;margin-top:12px}
+.boxes span{font-size:clamp(13px,1.1vw,17px);line-height:1.25;min-height:2.5em}
+#start .boxes{height:100%;min-height:36vh}
+
+/* bars */
+.bars{display:grid;gap:clamp(12px,2.6vh,24px);align-content:start}
+.bars h3,.sm h3,.fh{font:600 17px/1.3 var(--head);margin:0 0 2px}
+.row{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:16px;align-items:center;font-size:18px}
+.row small{display:block;color:var(--soft);font-size:14px}
+.tr{display:flex;align-items:center;gap:10px}
+.tr i{height:32px;width:calc(var(--w)*.84);background:var(--c,var(--o));border-radius:0 4px 4px 0;transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .15s cubic-bezier(.2,.7,.2,1)}
+.on .tr i{transform:none}
+.tr b,.dv b{font-weight:600;font-size:23px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.two .row{grid-template-columns:minmax(0,1fr);gap:4px}
+.ref{position:relative}
+.ref::after{content:"";position:absolute;inset:-4px auto -4px calc(12em + 16px + (100% - 12em - 16px)*var(--r));border-left:1.5px dashed var(--soft);font-size:18px}
+.ref b{margin-left:8px}
+.dv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;position:relative}
+.dv::before{content:"";position:absolute;left:50%;top:-10px;bottom:-10px;border-left:1px solid var(--soft)}
+.dv span{display:flex;align-items:center;gap:10px}
+.dv .n{justify-content:flex-end}
+.dv i{height:32px;width:calc(var(--w)*.72);transition:transform .8s .15s cubic-bezier(.2,.7,.2,1)}
+.dv .n i{background:var(--b);border-radius:4px 0 0 4px;transform:scaleX(0);transform-origin:100% 50%}
+.dv .p i{background:var(--o);border-radius:0 4px 4px 0;transform:scaleX(0);transform-origin:0 50%}
+.on .dv i{transform:none}
+.city{border-top:1px solid var(--line);padding-top:clamp(12px,2.4vh,22px)}.city>span:first-child b{display:block;font-size:clamp(28px,2.6vw,38px);font-weight:600;line-height:1.1}.city .tr+.tr{margin-top:6px}.city em{font-style:normal;font-size:15px;color:var(--soft);width:2.6em;flex:none}.city .tr i{height:26px;width:calc(var(--w)*.76)}
+.cops{display:flex;align-items:center;gap:18px}.cops svg{flex:none}.cops b{font-size:30px;font-weight:600}
+.big{font:700 clamp(96px,17vw,240px)/.86 var(--head);letter-spacing:-.05em;margin:0 0 .12em}
+
+/* columns over time */
+.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1.3vw,20px);height:min(52vh,420px)}
+.cols>div{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.cols .k{display:flex;justify-content:center;gap:3px;border-bottom:1.5px solid var(--soft)}
+.cols .k>span{flex:1;max-width:84px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center}
+.cols b{font-weight:600;font-size:clamp(14px,1.5vw,22px);line-height:1.25}
+.cols i{display:block;height:calc(var(--h)*.88);background:var(--c);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:50% 100%;transition:transform .8s .15s cubic-bezier(.2,.7,.2,1)}
+.on .cols i{transform:none}
+.cols em{font-style:normal;text-align:center;font-size:clamp(13px,1.1vw,16px);line-height:1.25;padding-top:7px}
+.cols em small{display:block;color:var(--soft);font-size:13px}
+.cols.half{height:min(36vh,300px)}
+.slim{gap:clamp(5px,1.1vh,10px)}.slim .row{font-size:16px;line-height:1.15}.slim .tr i{height:clamp(17px,2.9vh,24px)}.slim .tr b{font-size:18px}
+.slim .hi{font-weight:600}
+.stk .tr{gap:2px}.stk .tr b{margin-left:8px}.stk .tr i+i{border-radius:0 4px 4px 0}.stk .tr i:first-child{border-radius:0}
+.stack{display:flex;gap:2px;height:84px}
+.stack i{flex:var(--w);background:var(--c);display:flex;align-items:center;padding-left:16px;font:600 26px var(--head);color:light-dark(#1d1006,#1d1006)}
+.stack i+i{color:#fff}
+.legend{display:flex;gap:2px}.legend span{flex:var(--w);padding-top:8px;font-weight:600}.legend small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.sm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.6vh,26px) clamp(16px,2.4vw,36px)}
+.sm h3{display:flex;justify-content:space-between;gap:8px}.sm h3 b{font-weight:600}
+.sm svg{height:min(12.6vh,120px)}
+.sm .foot{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);padding-top:4px}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.6vw,40px);align-items:center}
+.mapbox.solo{grid-template-columns:minmax(0,1fr)}
+.mapbox>svg{height:min(62vh,510px)}
+.mapbox.solo>svg{height:auto;aspect-ratio:3/2;max-height:54vh}
+.mapbox path{stroke:var(--bg);stroke-width:1.5}
+.mapbox text{font-family:var(--head);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.mapbox .row{grid-template-columns:minmax(0,9.5em) minmax(0,1fr)}
+.scale{display:flex;gap:2px;font-size:13px;color:var(--soft);margin-top:12px}.scale span{flex:1}.scale span::before{content:"";display:block;height:10px;background:var(--c);margin-bottom:4px}
+.drops{display:grid;font-size:16px;line-height:1.3}
+.drops>div{display:grid;grid-template-columns:3.4em minmax(0,1fr) minmax(0,1fr);gap:4px 24px;border-top:1px solid var(--line);padding:clamp(6px,1.15vh,11px) 0;align-items:baseline}
+.drops b{font-weight:600}.drops p{margin:0}.drops p b{color:var(--ink)}.drops p{color:var(--soft)}.drops p.w{color:var(--ink)}
+.steps .n{font-size:clamp(34px,4vw,60px);font-weight:600;line-height:1;letter-spacing:-.02em}
+
+.doing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.doing>div{border-top:4px solid var(--c);padding-top:14px}
+.doing h3{font:600 clamp(19px,1.7vw,25px)/1.15 var(--head);margin:0 0 6px}
+.doing p{margin:0;padding:clamp(8px,1.5vh,14px) 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.3}.doing p:last-child{border:0}
+.doing b{display:block;font-weight:600;font-size:clamp(21px,2vw,30px);line-height:1.15}
+
+/* line charts */
+.gl{stroke:var(--line)}.ax{fill:var(--soft);font-size:15px}.lb{fill:var(--ink);font-size:18px;font-weight:600}.ls{fill:var(--soft);font-size:15px}
+.ln{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s .15s}
+.on .ln{stroke-dashoffset:0}
+.pt{stroke:var(--bg);stroke-width:2}
+.xh{stroke:var(--soft);opacity:0}
+
+/* timelines, steps, questions */
+.tl{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;font-size:clamp(14px,1.15vw,17px);line-height:1.25}
+.tl>*,.tl .g>*{grid-column:var(--i);grid-row:var(--r)}
+.tl .yr{font-weight:600;font-size:18px;padding:10px 0;border-block:1px solid var(--line)}
+.tl .g{display:contents}
+.tl .it{border-left:4px solid var(--c);padding:2px 0 2px 10px;margin:14px 14px 14px 0;align-self:end}
+.tl .dn{align-self:start}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 16px var(--head);margin-top:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;background:var(--c);margin-right:8px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(18px,2.6vw,40px)}
+.steps>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-content:start}
+.steps svg{width:54px;height:54px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{font:600 clamp(19px,1.7vw,25px)/1.15 var(--head);margin:14px 0 12px}
+.steps p{margin:0;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.35}
+.steps p b{display:block;font-weight:600}
+.steps .sea{border-top:3px solid var(--o)}
+.steps .els{border-top:3px solid var(--b)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vh,40px) clamp(28px,5vw,80px)}
+.qs div{border-top:2px solid var(--ink);padding-top:16px;display:grid;grid-template:auto 1fr/auto minmax(0,1fr);column-gap:22px}
+.qs svg{width:72px;height:72px;grid-row:span 2;fill:none;stroke:var(--c);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.qs h3{font:600 clamp(22px,2.1vw,31px)/1.12 var(--head);margin:0 0 8px}
+.qs p{margin:0;font-family:var(--body);font-size:19px;line-height:1.4;color:var(--soft)}
+.sum{display:grid;gap:clamp(10px,2.2vh,20px);margin:0}
+.sum div{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:20px;border-top:1px solid var(--line);padding-top:clamp(10px,2vh,18px);align-items:baseline}
+.sum dt{font:600 clamp(20px,2vw,29px)/1.15 var(--head)}
+.sum dd{margin:0;font-size:clamp(18px,1.6vw,23px);line-height:1.35}
+table{border-collapse:collapse;width:100%;font:15px/1.35 var(--head);font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 14px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+.scroll{overflow-x:auto}
+
+/* sources */
+.src{position:fixed;left:max(5vw,16px);bottom:8px;z-index:4}
+.src summary{list-style:none;height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.src summary::-webkit-details-marker{display:none}
+.src>div{position:absolute;bottom:50px;left:0;width:min(600px,calc(100vw - 32px));max-height:min(66vh,560px);overflow:auto;background:var(--panel);color:light-dark(#1c1f22,#eef0f2);--line:light-dark(#e3e5e7,#2e353c);border:1px solid var(--line);border-radius:6px;padding:20px 24px;box-shadow:0 14px 44px #0003;font-size:17px;line-height:1.45}
+.home{position:fixed;left:max(5vw,16px);bottom:8px;z-index:4;height:44px;display:flex;align-items:center;font:500 15px/1 var(--head);text-underline-offset:4px;text-decoration-thickness:1px}
+.framed .home{display:none}
+.src p{margin:12px 0 0}
+.st{font:500 14px/1.4 var(--head)}
+.st::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--b)}
+.st.no::before{background:none;border:2px solid var(--o)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);font:500 14px/1.4 var(--head);padding:7px 11px;border-radius:4px;white-space:pre;opacity:0;transform:translate(-50%,calc(-100% - 12px))}
+[data-tip]:hover{filter:brightness(1.1)}
+dialog{border:0;padding:28px clamp(20px,4vw,48px);width:min(1100px,94vw);max-height:86vh;background:var(--panel);color:light-dark(#1c1f22,#eef0f2);border-radius:8px}
+dialog::backdrop{background:#0009}
+#menu div{columns:3 260px;column-gap:36px}
+#menu h3{font:600 15px var(--head);color:light-dark(#5d6266,#a3aab1);margin:0 0 4px;break-after:avoid}
+#menu h3:not(:first-child){margin-top:18px}
+#menu div button{display:block;width:100%;text-align:left;padding:8px 0;font:400 17px/1.3 var(--body)}
+#menu div button:hover{text-decoration:underline}
+#close{float:right;height:44px;margin:-10px 0 0}
+
+@media(max-height:710px) and (min-width:901px){section.wide{gap:18px}.drops{font-size:15px}.drops>div{padding:5px 0}.sm{gap:10px 24px}.bars{gap:11px}.sum{gap:9px}.sum div{padding-top:9px}}
+@media(max-width:900px){
+ body{font-size:18px}
+ header nav button{font-size:0;padding:18px 0 14px}header nav .now{flex:3;font-size:14px}header nav i{margin-top:8px}
+ section{grid-template-columns:minmax(0,1fr);align-content:start;align-items:start;gap:26px;padding-top:16px;padding-bottom:8px}
+ section.wide{align-content:start}
+ .plot{height:44vh}.boxes{height:46vh}
+ .row{grid-template-columns:minmax(0,8.4em) minmax(0,1fr);font-size:16px}
+ .ref::after{left:calc(8.4em + 16px + (100% - 8.4em - 16px)*var(--r));font-size:16px}
+ .tl{grid-template-columns:auto minmax(0,1fr);gap:0 12px;font-size:16px}
+ .tl>*{grid-row:var(--i);grid-column:var(--r)}
+ .tl .yr{border:0;padding:8px 0}.tl .it{align-self:start;margin:8px 0}
+ .tl.one .yr{grid-column:1}.tl.one .it{grid-column:2}
+ .tl:not(.one){display:block}
+ .tl .g{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px 6px;border-top:1px solid var(--line);padding:9px 0}
+ .tl .g .yr{grid-column:1;grid-row:1;padding:0;font-size:17px}
+ .tl .g .it{grid-column:2;grid-row:auto;margin:0;line-height:1.28}
+ .sm{grid-template-columns:repeat(2,minmax(0,1fr))}.sm svg{height:9vh;min-height:58px}
+ .cols{height:42vh}.cols.half{height:27vh}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .steps>div{display:block;grid-row:auto}
+}
+@media(max-width:560px){
+ .slim .row{grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;font-size:15px}.slim .tr b{font-size:16px}
+ .mapbox{grid-template-columns:minmax(0,1fr)}.mapbox:not(.solo)>svg{height:34vh}.mapbox .row:nth-child(n+6){display:none}.mapbox .row{grid-template-columns:minmax(0,10em) minmax(0,1fr)}
+ .cols b{font-size:13px}.cols em{font-size:12px}.cols em small{font-size:11px}.cols{height:36vh;gap:5px}.cols.half{height:21vh}
+ .drops{font-size:15px}.drops>div{grid-template-columns:3em minmax(0,1fr);gap:1px 8px;padding:8px 0}.drops p{grid-column:2}
+ .stack{height:60px}.stack i{padding-left:10px;font-size:20px}
+ .sm h3{font-size:15px}.steps .n{font-size:30px}
+ .two,.qs,.steps,.doing{grid-template-columns:minmax(0,1fr)}.doing p{padding:6px 0}.doing b{font-size:19px;display:inline}
+ .sum div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .row{grid-template-columns:minmax(0,1fr);gap:3px}
+ .ref::after{left:calc(100%*var(--r))}
+ .src summary span{display:none}.home{font-size:14px;max-width:110px;line-height:1.2}
+ section{gap:18px}.boxes{height:37vh}.boxes.low{height:31vh}.plot{height:38vh}
+ figcaption{font-size:16px;margin-bottom:12px}figcaption span,.bars h3 span,.fh span{font-size:14px}.txt p{margin-top:12px}
+ .city>span:first-child{display:flex;gap:10px;align-items:baseline}.city>span:first-child b{font-size:20px}.city .tr i{height:20px}
+ .cops svg{max-width:78%}.row.city{padding-top:8px}
+ .tr i,.dv i{height:24px}.tr b,.dv b{font-size:20px}.bars{gap:9px}.two{gap:18px}
+ .steps{gap:14px}.steps>div{display:grid;grid-template:auto/36px minmax(0,1fr);column-gap:14px}
+ .steps>div:has(.n){display:block}.steps svg{width:34px;height:34px}.steps h3{margin:5px 0 8px}.steps p{grid-column:2;padding:5px 0 7px;font-size:15px}
+ .qs{gap:14px}.qs div{padding-top:12px;column-gap:16px}.qs svg{width:44px;height:44px}.qs p{font-size:17px}
+ #all{font-size:14px}.src summary{font-size:14px}#count{width:60px}footer{gap:0}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+.oldv{position:fixed;inset:0 0 auto;z-index:5;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px;background:var(--ink);color:var(--bg);font:500 14px/1.2 var(--head);text-align:center}
+.oldv a{font-weight:600;text-underline-offset:3px}
+.oldv .sm1{display:none}@media(max-width:560px){.oldv .lg{display:none}.oldv .sm1{display:inline}}
+body.old header{top:34px}body.old main{top:90px}
+</style>
+</head>
+<body>
+<script>if(top!==self)document.documentElement.className="framed";else{const g=document.createElement("script");g.async=true;g.dataset.goatcounter="https://jadenstock.goatcounter.com/count";g.src="https://gc.zgo.at/count.js";document.head.append(g)}</script>
+<div class="oldv" role="note"><span class="lg">You're viewing an older version (version 1, December 21, 2026).</span><span class="sm1">Older version (v1).</span>&nbsp;<a href="../../deck.html">See the latest</a>&nbsp;·&nbsp;<a href="../../#versions">All versions</a></div>
+<canvas id="dots" aria-hidden="true"></canvas>
+<header><nav id="chapters" aria-label="Chapters"></nav></header>
+
+<main>
+
+<!-- Who is outside -->
+<section id="start" data-ch="0" data-bg="orange" data-dots="scatter">
+ <div class="txt">
+  <h1>Seattle's street crisis in charts</h1>
+  <p>What is getting worse, what is getting better, and what has worked in other cities.</p>
+  <p class="quiet">Each dot is 10 people. Together they are the 10,765 people who were homeless in Seattle on one night in 2026. Press the right arrow key or swipe to start.</p>
+ </div>
+ <div class="boxes"><div><div class="box"></div></div></div>
+ <a class="home" href="../../">About this deck</a>
+</section>
+
+<section id="outside" data-ch="0" data-dots="split">
+ <div class="txt">
+  <h2>Most homeless people in Seattle sleep outside</h2>
+  <p>"Outside" includes tents and vehicles. The rest were in a shelter or short-term housing.</p>
+ </div>
+ <figure><figcaption>Where 10,765 homeless people slept in Seattle, one night in 2026<span>1 dot = 10 people</span></figcaption>
+ <div class="boxes">
+  <div><div class="box"></div><b>6,232</b><span>outside</span></div>
+  <div><div class="box"></div><b>4,533</b><span>in a shelter</span></div>
+ </div>
+ </figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">University of Washington and KCRHA, Seattle report, December 10, 2026</a>. "Outside" means a place not meant for living in, such as a street, tent or vehicle. "In a shelter" includes transitional housing. The outside figure is an estimate from a peer-recruited survey.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="sleep" data-ch="0" data-dots="sleep">
+ <div class="txt">
+  <h2>Only a third of people outside are in tents</h2>
+  <p>So counting tents misses most people. More of them sleep in the open, and about one in five sleep in a vehicle.</p>
+ </div>
+ <figure><figcaption>Where Seattle's 6,232 people living outside sleep, 2026<span>1 dot = 10 people</span></figcaption>
+ <div class="boxes">
+  <div><div class="box"></div><b>40%</b><span>in the open or a park</span></div>
+  <div><div class="box"></div><b>33%</b><span>in a tent</span></div>
+  <div><div class="box"></div><b>21%</b><span>in a vehicle</span></div>
+  <div><div class="box"></div><b>6%</b><span>somewhere else</span></div>
+ </div>
+ </figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, page 12. "Somewhere else" is the remainder after the three categories the report names.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="age" data-ch="0">
+ <div class="txt">
+  <h2>Most people living outside are between 35 and 54</h2>
+  <p>Only 2% of people outside are 65 or older, compared with 8% of people in shelter.</p>
+ </div>
+ <figure><figcaption>Age of homeless people in Seattle, 2026<span>Share of each group</span></figcaption><div class="viz " data-viz="age"></div><div class="key"><span style="--c:var(--o)">Living outside</span><span style="--c:var(--b)">In a shelter</span></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, page 19. All ages are at the time of the count. Shares are rounded, so they may not add to 100%.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="family" data-ch="0" class="wide">
+ <div class="txt">
+  <h2>Some people outside have pets, children or partners with them</h2>
+  <p>The survey didn't publish how many people have a partner who is also homeless. The closest figure is the 17% who want a shelter where they can bring one.</p>
+ </div>
+ <figure><div class="viz two" data-viz="family"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, pages 20, 21, 29 and 30. Of the pets, 67% are dogs and 33% are cats. The children are part of the 1,171 people outside in families with a child. Families staying with friends or relatives aren't counted, so the real number is higher.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="origin" data-ch="0" data-dots="origin">
+ <div class="txt">
+  <h2>Most people outside last had a home in King County</h2>
+  <p>About one in five last had stable housing in another state.</p>
+ </div>
+ <figure><figcaption>Where the 6,232 people living outside in Seattle last had stable housing<span>1 dot = 10 people</span></figcaption>
+ <div class="boxes">
+  <div><div class="box"></div><b>58%</b><span>King County</span></div>
+  <div><div class="box"></div><b>14%</b><span>neighboring counties</span></div>
+  <div><div class="box"></div><b>7%</b><span>rest of Washington</span></div>
+  <div><div class="box"></div><b>21%</b><span>another state</span></div>
+ </div>
+ </figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, pages 21 and 22. The survey asks where people last had stable housing, not why they moved.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="causes" data-ch="0" class="wide">
+ <div class="txt">
+  <h2>Losing a job is the cause people name most</h2>
+  <p>57% say they have an addiction now, but only 21% say addiction led to them losing their home.</p>
+ </div>
+ <figure><figcaption>What people living outside in Seattle told a 2026 survey<span>People could give more than one answer, so the shares overlap</span></figcaption><div class="viz two" data-viz="causes"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, pages 23 to 25. All answers are self-reported by people living outside in Seattle in 2026. People could name more than one cause or condition. The report calls addiction "substance use disorder".</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="growth" data-ch="0">
+ <div class="txt">
+  <h2>Since 2024, more people are outside and fewer are in shelter</h2>
+  <p>The number outside rose by 539 while the number in shelter fell by 322. Together that's only 217 more homeless people.</p>
+ </div>
+ <figure><figcaption>Homeless people counted in Seattle, by where they slept<span>One-night count, every two years</span></figcaption><div class="viz plot" data-viz="growth"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, pages 6 to 8. The full count runs every two years. Counts before 2022 used a different method and can't be compared.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="beds" data-ch="0">
+ <div class="txt">
+  <h2>King County has 29 shelter beds for every 100 homeless people</h2>
+  <p>That is 5,269 beds for 18,365 people, down from 5,958 beds. About 93% of the beds are already in use, so few are open on any night.</p>
+ </div>
+ <figure><figcaption>Every 100 homeless people in King County, 2026<span>The whole county, including Seattle</span></figcaption><div class="viz" data-viz="beds"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/community-data/king-county-point-in-time-count/">KCRHA, King County count</a>. The page gives the starting year for 5,958 beds as 2024 in one place and 2025 in another. A broader count that adds transitional housing and safe havens is 7,195 beds.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<!-- Drugs -->
+<section id="overdoses" data-ch="1">
+ <div class="txt">
+  <h2>Overdose deaths are down a third since 2023, but still double 2019</h2>
+  <p>Fentanyl went from 3 deaths in 2015 to 1,086 in 2023. Heroin has almost disappeared, and more than half of deaths now involve meth.</p>
+  <p class="quiet">Deaths fell about as fast nationwide in 2025, so local programs are only part of the story.</p>
+ </div>
+ <figure><figcaption>Overdose deaths per year in King County, by drug involved<span>Most deaths involve more than one drug, so the lines overlap. Figures at the right are for 2025. The open circle is all drugs in 2026, through December 11.</span></figcaption><div class="viz plot" data-viz="overdoses"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>By drug, and the 2015 total: <a href="https://kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/overdose-prevention-response/data-dashboards">King County overdose dashboard</a>, read on December 21, 2026. The heroin figure for 2020 couldn't be read, so the line skips it. All drugs, 2016 to 2024: <a href="https://www.seattle.gov/documents/Departments/HumanServices/Federal%20grants/HUD-Public-Hearing-Slides_26Aug04.pdf#page=9">King County Medical Examiner figures in Seattle Human Services slides</a>. 2025 and 2026: Public Health figures <a href="https://www.bigcountrynewsconnection.com/drug-overdoses-cause-more-than-20-of-weekly-seattle-area-deaths/">reported by The Center Square</a>. Recent totals rise as cases are confirmed. The 744 deaths so far in 2026 are 14% fewer than at the same point in 2025. National: <a href="https://cdc.gov/nchs/pressroom/releases/20260513.html">CDC</a>, 81,313 deaths in 2024 and 69,973 in 2025.</p>
+  <p class="st">Checked against the city slides, news coverage and CDC</p></div></details>
+</section>
+
+<section id="odwho" data-ch="1">
+ <div class="txt">
+  <h2>Half of the people who died of overdoses had private housing</h2>
+  <p>22% were homeless. That's a small group with a very high risk, because less than 1% of the county is homeless on a given night.</p>
+ </div>
+ <figure><figcaption>Where people who died of overdoses in King County lived, 2025<span>Share of overdose deaths</span></figcaption><div class="viz bars" data-viz="odwho"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/medical-examiner/2025-overdose-fatality-review.pdf">King County Overdose Fatality Review, 2025</a>, page 6. "Public housing programs" is the report's "housed through public programs". Shares are rounded. The homeless share of the county is 18,365 people out of about 2.3 million.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="fentstates" data-ch="1">
+ <div class="txt">
+  <h2>Washington has one of the highest fentanyl death rates in the country</h2>
+  <p>Only Washington DC, Alaska and New Mexico were higher in 2025. Fentanyl was involved in 72% of overdose deaths in Washington, compared with 54% nationally.</p>
+ </div>
+ <figure><figcaption>Fentanyl deaths per 100,000 people, 2025<span>A selection of states</span></figcaption><div class="viz bars slim" data-viz="fentstates"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://data.cdc.gov/resource/xkb8-kh2a.json">CDC provisional overdose deaths</a> for the year ending December 2025, divided by <a href="https://www.census.gov/programs-surveys/popest.html">Census 2025 population estimates</a>. The CDC category is "synthetic opioids", which is mostly fentanyl. Louisiana and Nevada had no figure. 2025 counts are provisional.</p>
+  <p class="st">Worked out from CDC data by a script</p></div></details>
+</section>
+
+<section id="odcities" data-ch="1">
+ <div class="txt">
+  <h2>Inside the city, Seattle's overdose rate is in the same range as San Francisco's</h2>
+  <p>King County as a whole is in the middle, but it includes the suburbs. More than half of its overdose deaths happen in Seattle.</p>
+ </div>
+ <figure><figcaption>Overdose deaths per 100,000 people, 2025<span>All drugs, by county. The Seattle-only bar is an estimate.</span></figcaption><div class="viz bars slim" data-viz="odcities"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://data.cdc.gov/resource/gb4e-yj24.json">CDC provisional county overdose deaths</a> for the year ending December 2025, by where people lived, divided by <a href="https://www.census.gov/programs-surveys/popest.html">Census 2025 population estimates</a>. The Seattle estimate takes the 55.7% of 914 county deaths that happened in the city and divides by 784,777 residents. It counts where people died, not where they lived, so it runs high. San Francisco, Denver, Philadelphia and Baltimore are city-only counties.</p>
+  <p class="st">Worked out from CDC data by a script</p></div></details>
+</section>
+
+<section id="needles" data-ch="1">
+ <div class="txt">
+  <h2>The needle exchange hands out far fewer needles than it used to</h2>
+  <p>Most people now smoke fentanyl instead of injecting it. In a 2025 survey of needle exchange clients, 64% had only smoked in the past week and 29% had injected.</p>
+  <p>Used needles are still a problem on the street. The city's drop boxes and cleanup crews collected about 661,000 in 2025, down from more than 800,000 in 2024.</p>
+ </div>
+ <figure><figcaption>Needles handed out by exchanges in King County<span>Millions per year</span></figcaption><div class="viz " data-viz="needles"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Needles: <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/disease-illness/hiv-sti/hiv-epi-annual-reports/2025-hiv-aids-epidemiology-annual-report.pdf">King County HIV report, 2025</a>, table 6-6. Survey of 501 clients in September 2025: <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/disease-illness/hiv-sti/syringe-services-program-survey-2025.pdf">Public Health</a>. The exchanges also hand out pipes and naloxone, which reverses overdoses. Collected needles: Seattle Public Utilities, <a href="https://atyourservice.seattle.gov/2025/03/05/seattle-public-utilities-highlights-clean-city-accomplishments-in-2024-impact-report/">2024</a> and <a href="https://atyourservice.seattle.gov/2026/04/14/seattle-clean-city-2025-big-impact-stronger-partnerships-and-a-cleaner-city-for-all/">2025</a>.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<!-- Safety -->
+
+<section id="crime" data-ch="2">
+ <div class="txt">
+  <h2>Crime is down citywide, but not everywhere</h2>
+  <p>Belltown had its most violent year since at least 2020, while the downtown core next door improved.</p>
+ </div>
+ <figure><figcaption>Change in reported crime in Seattle, 2024 to 2025<span>Left of the line is a drop. Right is a rise.</span></figcaption><div class="viz bars" data-viz="crime"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Citywide crime: <a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5">Seattle police records</a>, violent plus property crime, read in December 2026. The police chief announced an 18% drop in January, but the records now show 11%. Homicides: <a href="https://nwasianweekly.com/2026/02/seattle-police-chief-reports-18-crime-drop/">Seattle police year in review</a>. Belltown (police beat D1) and downtown core (beats M1 to M3): <a href="https://downtownseattle.org/programs-services/research/economic-report/2025-at-a-glance/">Downtown Seattle Association, 2025</a>. From January to October 2026 the core fell another 19%, and the Chinatown-International District fell 7% (<a href="https://downtownseattle.org/files/research/downtown-dashboard/downtown-dashboard-202612.pdf">December 2026 dashboard</a>).</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="violent" data-ch="2">
+ <div class="txt">
+  <h2>Violent crime is falling, but it's still above 2019</h2>
+  <p>There were 5,128 violent crimes in 2025, 7% more than in 2019. Property crime is 4% below 2019.</p>
+  <p>Through November, 2026 looks about the same as 2025.</p>
+ </div>
+ <figure><figcaption>Violent crimes reported in Seattle per year<span>Homicide, rape, robbery and aggravated assault</span></figcaption><div class="viz plot" data-viz="violent"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5">Seattle police crime records</a>, counted by offense date and read in December 2026. January to November: 4,739 in 2025 and 4,715 in 2026. Property crime was 38,050 in 2019 and 36,678 in 2025. Older records can still change.</p>
+  <p class="st">Worked out from police data by a script</p></div></details>
+</section>
+
+<section id="map" data-ch="2">
+ <div class="txt">
+  <h2>Half of Seattle's violent crime happens in ten neighborhoods</h2>
+  <p>How safe the city feels depends a lot on where you live and work. Capitol Hill and downtown had the most violent crime in 2025.</p>
+ </div>
+ <figure><figcaption>Violent crimes by police neighborhood, 2025<span>Stronger orange means more. These are totals, so busy and large areas look worse.</span></figcaption><div class="viz mapbox" data-viz="map"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5">Seattle police crime records</a> and the city's map of 58 police neighborhoods. The ten highest had 51% of the 5,128 violent crimes. The map isn't adjusted for how many people live in or visit each area.</p>
+  <p class="st">Worked out from police data by a script</p></div></details>
+</section>
+
+<section id="camps" data-ch="2" class="wide">
+ <div class="txt">
+  <h2>Fires and shootings linked to homeless camps are down since 2022</h2>
+  <p>The city says both went up again in the first nine months of 2026. Most of the extra fires were on North Beacon Hill.</p>
+ </div>
+ <figure><div class="viz two" data-viz="camps"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://clerk.seattle.gov/~cfpics/cf_323739_2025-q4.pdf">Seattle Unified Care Team report, end of 2025</a>, page 17, and the <a href="https://clerk.seattle.gov/~cfpics/cf_323739_2026-q3.pdf">third quarter 2026 report</a>, page 23. Fires include tents and RVs. Shootings are shots fired at a camp, or where the victim or the shooter was homeless.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="victims" data-ch="2">
+ <div class="txt">
+  <p class="big">25%</p>
+  <h2>of homicide victims in Seattle in 2022 were homeless</h2>
+ </div>
+ <div>
+  <figure><figcaption>Deaths of homeless people in King County per year<span>All causes, investigated by the medical examiner</span></figcaption><div class="viz" data-viz="victims"></div></figure>
+  <div class="txt"><p>About 1% of the city was homeless that year. The research for this deck didn't find a current public count of crimes committed by homeless people, so that side is missing.</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Homicides: <a href="https://www.seattletimes.com/seattle-news/homeless/more-homeless-people-died-in-king-county-in-2022-than-ever-recorded-before/">Seattle Times, January 2023</a>, including its correction to 25%. Deaths: <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/11/Executive-Order-2026-09-3.pdf">Mayor's executive order, November 2026</a>, citing the medical examiner. The medical examiner only looks into sudden or unexplained deaths, so the real numbers are higher.</p>
+  <p class="st">Deaths checked in the city's order. The homicide share is from news coverage.</p></div></details>
+</section>
+
+<section id="third" data-ch="2" data-bg="orange">
+ <div class="txt">
+  <p class="big">11%</p>
+  <h2>of people surveyed on one stretch of Third Avenue feel safe</h2>
+ </div>
+ <div>
+  <figure><figcaption>138 people who live or work on Third Avenue between Virginia and Blanchard, January 2024<span>Dark figures agreed that they feel safe in their neighborhood</span></figcaption><div class="viz" data-viz="third"></div></figure>
+  <div class="txt"><p>The city auditor ran this survey at one site, so it doesn't describe the whole city.</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.adc.seattle.gov/documents/Departments/CityAuditor/auditreports/2024/OverdoseAndCrimeConcentrationsAudit.pdf">Seattle City Auditor, 2024</a>. Page 4. Preliminary survey, including supportive housing tenants. The 11% are people who agreed or strongly agreed. 15 of 138 is worked out from the 11%.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="feel" data-ch="2">
+ <div class="txt">
+  <h2>People feel much less safe at night</h2>
+  <p>Little Saigon had the highest daytime fear of any neighborhood in the 2025 survey. Citywide, the top worry was traffic safety, and homelessness was fifth.</p>
+ </div>
+ <figure><figcaption>Fear of crime in Seattle, 2025<span>Average score from 8,957 people. 0 is no fear and 100 is the most.</span></figcaption><div class="viz bars" data-viz="feel"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://static1.squarespace.com/static/5f63989af47e751ee6b288d3/t/69ccb497a0f78f575f68c3cf/1775023255714/2025+Seattle+Public+Safety+Survey+Report.pdf">Seattle Public Safety Survey, 2025</a>, run by Seattle University for the police department. People choose to take part, so it isn't a random sample. Little Saigon ranking: <a href="https://static1.squarespace.com/static/5f63989af47e751ee6b288d3/t/69ccb497a0f78f575f68c3cf/1775023255714/2025+Seattle+Public+Safety+Survey+Report.pdf">the same survey</a>.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="downtown" data-ch="2">
+ <div class="txt">
+  <h2>Visitors are back downtown. Office workers aren't.</h2>
+  <p>More people live there than before the pandemic, but workdays are still quieter. The data can't say how much of that is remote work and how much is people avoiding the area.</p>
+ </div>
+ <figure><figcaption>Downtown Seattle in November 2026, as a share of 2019<span>The dashed line is the 2019 level, 100%</span></figcaption><div class="viz" data-viz="downtown"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://downtownseattle.org/files/research/downtown-dashboard/downtown-dashboard-202612.pdf">Downtown Seattle Association dashboard, December 2026</a>. November 2026 against November 2019. Apartments compare with the last quarter of 2019. Visits are estimated from phone location data and leave out international visitors.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<!-- What Seattle tried -->
+<section id="now" data-ch="3" class="wide">
+ <div class="txt">
+  <h2>What Seattle is trying right now</h2>
+ </div>
+ <div class="viz doing">
+  <div style="--c:var(--b)"><h3>Get people inside</h3><p><b>960 units</b> of new shelter by the end of 2027</p><p><b>One shared list</b> of the people living outside, announced in October 2026</p><p><b>70 of 80 people</b> moved inside in a Pioneer Square trial that worked through a list like that</p></div>
+  <div style="--c:var(--b)"><h3>Keep people housed</h3><p><b>$16 million</b> in 2027 to help people who are about to lose their homes</p><p><b>$348 million</b> in 2027 to build and run affordable housing</p><p><b>Case managers</b> instead of jail for some people caught with drugs</p></div>
+  <div style="--c:var(--o)"><h3>Enforce the rules</h3><p><b>2,893 removals</b> of tents, camps and RVs in 2025</p><p><b>942 arrests</b> for using or carrying drugs in 2025</p><p><b>8 officers</b> on a new team at 12th and Jackson</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Shelter: <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/09/Shelter-Action-Plan-Summary.pdf">Shelter Action Plan summary</a>. Shared list: <a href="https://wilson.seattle.gov/2026/10/21/a-commitment-to-common-sense-mayor-wilson-and-community-partners-shift-strategy-on-reducing-homelessness-joining-cities-around-the-country/">October 2026 strategy</a>. Pioneer Square: <a href="https://clerk.seattle.gov/~cfpics/cf_323739_2026-q3.pdf">city report, third quarter 2026</a>. Money: <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/HSD.pdf">Human Services budget</a> and <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/2027-2028Proposed%20Budget%20Overview.pdf">2027 budget overview</a>, both as proposed. Removals: <a href="https://clerk.seattle.gov/~cfpics/cf_323739_2025-q4.pdf">city report, end of 2025</a>. The next slides cover arrests, officers and case managers, with their sources.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="tried" data-ch="3" class="wide">
+ <div class="txt">
+  <h2>How it got here: ten years of help and enforcement</h2>
+  <div class="key"><span style="--c:var(--b)">Shelter, housing and care</span><span style="--c:var(--o)">Drug laws, police and tent removals</span></div>
+ </div>
+ <div class="viz tl" data-viz="tried"></div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Sources include <a href="https://clerk.seattle.gov/~archives/Ordinances/Ord_126896.pdf">Ordinance 126896</a> on public drug use, <a href="https://kingcounty.gov/en/dept/council/governance-leadership/county-council/newsroom/2023/2023-04-25_crisis-care-levy-approved">the crisis care levy</a> and <a href="https://www.kuow.org/law/2026-08-19/seattles-soda-law-once-hotly-debated-is-now-barely-being-used-city-leaders-weigh-in-on-what-that-means">KUOW on stay-out zones</a>. This is a selection of events, and years without one are skipped.</p>
+  <p class="st no">The drug law, levy and stay-out zone dates are checked. The others aren't.</p></div></details>
+</section>
+
+<section id="dropped" data-ch="3" class="wide">
+ <div class="txt">
+  <h2>Seven ideas that were dropped, blocked or cut back</h2>
+  <p>The new shelter plan isn't one of the ideas the council voted down. The council approved money for it in April 2026 and kept $37 million for it in the 2027 budget, 7 votes to 2.</p>
+ </div>
+ <div class="viz drops" data-viz="dropped"></div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Drug use sites: <a href="https://publicola.com/tag/safe-consumption/">PubliCola</a>. Head tax: <a href="https://www.wvtf.org/2018-06-13/seattle-repeals-head-tax-designed-to-combat-homelessness">public radio, June 2018</a>. Ballot measure: <a href="https://www.kuow.org/law/2021-08-27/judge-strikes-seattle-homelessness-measure-from-ballot">KUOW</a>. SODO: <a href="https://southseattleemerald.org/news/2022/10/17/under-pressure-county-executive-constantine-cancels-plans-to-expand-sodo-shelter">South Seattle Emerald</a>. Downtown push: <a href="https://www.kuow.org/stories/program-pledging-to-get-every-unsheltered-person-off-downtown-seattle-s-streets-ends">KUOW</a>. Shelter goal: <a href="https://www.seattletimes.com/seattle-news/politics/seattle-mayor-walks-back-shelter-promise-details-smaller-plan/">Seattle Times</a>. RV permits: <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/11/Executive-Order-2026-09-3.pdf">Mayor's executive order</a>. Votes: <a href="https://publicola.com/2026/04/16/mayor-wilsons-shelter-acceleration-plan-moves-forward-with-some-questions-unanswered/">PubliCola</a> and <a href="https://komonews.com/news/local/seattle-council-approves-2027-budget-7-2-rivera-and-alexis-mercedes-rinck-progressive-mayor-katie-wilson-affordable-housing-public-discussion-homelessness-emergency-needs">KOMO</a>.</p>
+  <p class="st">Checked in news coverage and city documents</p></div></details>
+</section>
+
+<section id="sweeps" data-ch="3">
+ <div class="txt">
+  <h2>Camping rules stayed the same, but enforcement stopped and restarted</h2>
+  <p>City rules have banned camping in parks the whole time. What changes is how often the city clears tents. It nearly stopped during the pandemic, and the council voted to disband the removal team in 2020. A new team started in 2022.</p>
+  <p>Since 2023 the city has counted removals differently. It reported 2,893 in 2025.</p>
+ </div>
+ <figure><figcaption>Camp removals by the city of Seattle per year<span>2022 starts in mid-February and is an estimate</span></figcaption><div class="viz " data-viz="sweeps"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>2019 to 2022: <a href="https://harrell.seattle.gov/2023/04/26/one-seattle-homelessness-action-plan-posts-q1-data-updates-plus-2022-totals-for-referrals-and-site-resolutions">Mayor's office, April 2023</a>. 2025: <a href="https://clerk.seattle.gov/~cfpics/cf_323739_2025-q4.pdf">Seattle Unified Care Team report, end of 2025</a>. The 2020 vote: <a href="https://boltsmag.org/seattle-mayoral-race-tensions-over-homelessness-harrell-wilson/">Bolts</a>. Rules: <a href="https://seattle.gov/documents/Departments/FAS/Rules/CF-320205-MDAR-17-01.pdf">city camping rules, 2017</a>, which also cover other city land. The city paused some removals again in 2026, in Pioneer Square over the summer and at Cal Anderson Park for a week in December.</p>
+  <p class="st">Checked against city documents. The 2020 vote is from news coverage.</p></div></details>
+</section>
+
+<section id="removals" data-ch="3">
+ <div class="txt">
+  <h2>The city is clearing more tents and moving more people into shelter</h2>
+  <p>Most clearings are for obstructions, such as a blocked sidewalk. City rules don't require a shelter offer for those.</p>
+ </div>
+ <div class="viz bars" data-viz="removals"></div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.axios.com/local/seattle/2026/11/19/seattle-katie-wilson-harrell-homeless-encampment-removals-2026">Axios Seattle, November 2026</a>, from city activity logs. 2025 was Mayor Bruce Harrell's last year. Mayor Katie Wilson took office in January 2026. The city's removal team also went from five days a week to seven in late 2025.</p>
+  <p class="st">Checked in coverage by Axios and Real Change</p></div></details>
+</section>
+
+<section id="corner" data-ch="3">
+ <div class="txt">
+  <h2>Why 12th and Jackson gets so much attention</h2>
+  <p>It's the main corner of Little Saigon, in the Chinatown-International District, and one of the best-known street drug markets in the city.</p>
+  <p>Two blocks of 12th Avenue had 395 reported offenses in 2025, a third of the neighborhood's total. That's about 33 a month, twice the 2023 rate.</p>
+ </div>
+ <figure><figcaption>Where 12th and Jackson is<span>Police neighborhoods near downtown, shaded by violent crime in 2025. Stronger orange means more.</span></figcaption><div class="viz mapbox" data-viz="corner"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Offenses: Seattle University report on Little Saigon for 2025, covering 12th Avenue from Jackson to Weller, with 395 of 1,147 offenses. The monthly average was 32.9 in 2025 and 15.7 in 2023. Shading: <a href="https://data.seattle.gov/Public-Safety/SPD-Crime-Data-2008-Present/tazs-3rd5">Seattle police crime records</a>.</p>
+  <p class="st">Checked against the report</p></div></details>
+</section>
+
+<section id="patrol" data-ch="3">
+ <div class="txt">
+  <h2>The police team at 12th and Jackson keeps changing size</h2>
+  <p>The city sent extra officers for 90 days in summer 2026. They made 214 arrests, but only two officers stayed when it ended. A new team started in December.</p>
+ </div>
+ <figure><figcaption>Officers assigned to 12th and Jackson in 2026<span>Each figure is one officer, sergeants included</span></figcaption><div class="viz bars" data-viz="patrol"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.yahoo.com/news/articles/seattle-police-expand-enforcement-strategy-021628738.html">FOX 13 Seattle, December 2026</a>, and the <a href="https://southseattleemerald.org/news/2026/09/25/three-months-into-wilsons-safety-plan-some-in-little-saigon-see-little-change">South Seattle Emerald, September 2026</a>. Counts include one sergeant in the first and last periods. These are officers assigned to the area, not the number on the corner at one time.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="diversion" data-ch="3" class="wide">
+ <div class="txt">
+  <h2>What diversion is: a case manager instead of jail</h2>
+  <p>Seattle's program is called LEAD. In an early study, people in it had 56% lower odds of a later arrest than similar people who weren't.</p>
+ </div>
+ <div class="viz steps">
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l17 6v12c0 10-7 17-17 20C14 40 7 33 7 23V11z"/></svg><h3>1. Police stop someone</h3><p class="els">Usually for using or carrying drugs, or another low-level offense</p></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44V22M24 22L9 7M24 22L39 7M9 16V7h9M30 7h9v9"/></svg><h3>2. The officer picks a path</h3><p class="els">Call the program, or book the person into jail and send the case to court</p></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="14" r="7"/><path d="M4 41v-6a12 12 0 0 1 24 0v6M31 12h13M31 20h13M34 28h10"/></svg><h3>3. A case manager takes over</h3><p class="els">They meet the person and work out what they need</p></div>
+  <div><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23L24 7l19 16M10 19v23h28V19M20 42V29h8v13"/></svg><h3>4. Help continues for months</h3><p class="els">Housing, treatment and legal help. People don't have to stop using drugs first</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>How it works and the study: <a href="https://crimesolutions.ojp.gov/law-enforcement-assisted-diversion-lead-program-seattle-washington">National Institute of Justice review of LEAD</a>. The study compared 203 people in the program with 115 who weren't, from 2011 to 2014. People weren't assigned at random, and the program was much smaller then. It cost about $899 per person a month in its first years.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="arrests" data-ch="3">
+ <div class="txt">
+  <h2>Drug arrests went up while diversion went down</h2>
+  <p>For every 100 arrests, police sent someone to a case manager 40 times in 2024 and 19 times in 2025. The program's director says unstable funding limited how many people it could take.</p>
+ </div>
+ <figure><figcaption>Seattle police, full years</figcaption><div class="viz bars" data-viz="arrests"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Police figures given to the City Council, <a href="https://southseattleemerald.org/news/2026/05/01/south-seattle-saw-only-2-lead-referrals-as-citywide-drug-arrests-rose">reported by the South Seattle Emerald, May 2026</a>. Diversions are those made after an arrest, to the LEAD program. The city's Inspector General found that police and LEAD records of diversions don't fully match, so treat those as approximate. The figures don't say whether diversions are also counted as arrests, so the slide gives a ratio, not a share.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="court" data-ch="3">
+ <div class="txt">
+  <h2>6 of 215 drug cases led to treatment</h2>
+  <p>More than half stalled after a judge issued an arrest warrant. The city calls this misleading, because it says most people police stopped were sent to services before any court case.</p>
+ </div>
+ <figure><figcaption>215 cases under Seattle's 2023 public drug use law<span>Each page is one case, over almost two years</span></figcaption><div class="viz" data-viz="court"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>King County Department of Public Defense analysis of about two years of cases, <a href="https://www.theurbanist.org/2025/10/20/seattle-drug-ordinance-fails-to-meet-treatment-promises-report-says/">reported by The Urbanist</a>. The six either finished treatment or were ordered into it. The city says 75% of the people police encountered were diverted before booking or prosecution. Oregon had a similar problem after it made possession a crime again: 277 people finished out of 2,096 referred.</p>
+  <p class="st">Checked against the article, except the Oregon figures. The article says "more than half" stalled on warrants, and the exact 109 comes from coverage that wasn't reopened.</p></div></details>
+</section>
+
+<!-- What has worked -->
+<section id="percap" data-ch="4">
+ <div class="txt">
+  <h2>Per person, Seattle has one of the highest homeless rates among big cities</h2>
+  <p>New York is higher, but almost everyone there is in a shelter. In Seattle and Portland, most homeless people are outside.</p>
+ </div>
+ <figure><figcaption>Homeless people per 10,000 residents, 2025<span>The Seattle-only bar is from 2026</span></figcaption><div class="viz bars slim" data-viz="percap"></div><div class="key"><span style="--c:var(--o)">Outside</span><span style="--c:var(--b)">In a shelter</span></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-CoC.xlsb">HUD one-night counts, 2007 to 2025</a> divided by <a href="https://www.census.gov/programs-surveys/popest.html">Census 2025 population estimates</a>. Some places count people outside only every other year, so their 2025 figure repeats 2024. That includes King County and San Francisco. New York, San Francisco, Boston, Washington DC, Philadelphia and Chicago are city-only. The others include suburbs. Seattle alone is the 2026 count of 10,765. Each place counts in its own way.</p>
+  <p class="st">Worked out from HUD data by a script</p></div></details>
+</section>
+
+<section id="trend" data-ch="4" class="wide">
+ <div class="txt">
+  <h2>The number of people outside has grown faster here than in most big cities</h2>
+  <p>It rose 28% in King County from 2022 to 2025. That was faster than in 9 of the 13 other places compared. Portland, Philadelphia, San Diego and New York grew faster.</p>
+ </div>
+ <figure><figcaption>People sleeping outside per 10,000 residents, 2015 to 2025<span>All eight charts use the same scale. The gap is 2021, when most places skipped the count.</span></figcaption><div class="viz sm" data-viz="trend"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.huduser.gov/portal/sites/default/files/xls/2007-2025-PIT-Counts-by-CoC.xlsb">HUD one-night counts, 2007 to 2025</a>, divided by <a href="https://www.census.gov/programs-surveys/popest.html">Census 2025 population estimates</a> for every year. King County changed its method in 2022, so compare the years after the gap with each other. Some places count outside only every other year and repeat the last figure. A sudden jump can come from a new way of counting. Not shown: Boston, Washington DC, Oakland, San Diego, Phoenix and Philadelphia.</p>
+  <p class="st">Worked out from HUD data by a script</p></div></details>
+</section>
+
+<section id="cities" data-ch="4">
+ <div class="txt">
+  <h2>Since 2024, fewer people sleep outside in Denver and San Francisco</h2>
+  <p>Over the same two years, Seattle's number went up 9%. San Francisco changed how it counts in 2026, so part of its drop may come from that.</p>
+ </div>
+ <figure><figcaption>People sleeping outside, one-night counts<span>Each city uses its own method, so compare each city's change, not the totals</span></figcaption><div class="viz bars" data-viz="cities"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>One-night counts of people outside. Denver: <a href="https://www.mdhi.org/pit">2024 county report</a> and <a href="https://www.cbsnews.com/colorado/news/denver-mayor-mike-johnston-homelessness-9-year-low/">2026 city figure</a>. San Francisco: <a href="https://media.api.sf.gov/documents/San_Francisco_2026_Point-in-Time_Count_Report.pdf">2026 count report</a>. Seattle: <a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA</a>. San Francisco changed its method in 2026, each city counts differently, and Denver's counting agency advises against year-to-year comparisons. This is the city of Denver only. The slide before uses the whole metro area.</p>
+  <p class="st">Checked against the originals and news coverage</p></div></details>
+</section>
+
+<section id="pattern" data-ch="4" class="wide">
+ <div class="txt">
+  <h2>What Denver and Houston did in order, and where Seattle is</h2>
+ </div>
+ <div class="viz steps">
+  <div><svg viewBox="0 0 48 48"><rect x="8" y="5" width="32" height="38" rx="3"/><path d="M15 15h4M24 15h9M15 24h4M24 24h9M15 33h4M24 33h9"/></svg><h3>1. Know everyone by name</h3><p class="els"><b>Denver</b>One shared list of people living outside</p><p class="sea"><b>Seattle: just starting</b>A shared list was announced in October 2026</p></div>
+  <div><svg viewBox="0 0 48 48"><path d="M5 39V13M5 32h38v7M43 32v-5a6 6 0 0 0-6-6H19v11"/><circle cx="12" cy="24" r="4"/></svg><h3>2. Have rooms ready</h3><p class="els"><b>Houston</b>Four to six weeks of preparation before a move</p><p class="sea"><b>Seattle: not yet</b>960 new shelter units are due by the end of 2027</p></div>
+  <div><svg viewBox="0 0 48 48"><circle cx="11" cy="13" r="5"/><path d="M3 37v-6a8 8 0 0 1 16 0v6M25 25h18M36 17l8 8-8 8"/></svg><h3>3. Move everyone at once</h3><p class="els"><b>Houston</b>A whole camp housed in three to five days</p><p class="sea"><b>Seattle: one trial</b>In Pioneer Square, 70 of 80 people were placed within two months</p></div>
+  <div><svg viewBox="0 0 48 48"><path d="M24 5l17 6v12c0 10-7 17-17 20C14 40 7 33 7 23V11z"/><path d="M16 24l6 6 11-12"/></svg><h3>4. Keep the site clear</h3><p class="els"><b>Denver</b>The city still enforces its 2012 camping ban</p><p class="sea"><b>Seattle: on and off</b>Camp removals went from 825 in 2019 to 72 in 2021, then back to about 800 in 2022</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Houston: <a href="https://www.cfthhouston.org/hurricane-harvey-five-years-later">Coalition for the Homeless</a>. Seattle: <a href="https://wilson.seattle.gov/2026/10/21/a-commitment-to-common-sense-mayor-wilson-and-community-partners-shift-strategy-on-reducing-homelessness-joining-cities-around-the-country/">October 2026 strategy</a>, <a href="https://wilson.seattle.gov/2026/12/17/mayor-wilson-celebrates-opening-of-glassyard-commons-to-support-unsheltered-residents/">960-unit target</a>, <a href="https://southseattleemerald.org/news/2026/09/25/three-months-into-wilsons-safety-plan-some-in-little-saigon-see-little-change">12th and Jackson</a>. The Seattle pilot was in Pioneer Square in June 2026. Denver has also closed some camps without rooms to offer. Denver voters kept the camping ban in 2019, with <a href="https://www.route-fifty.com/management/2019/05/denver-homeless-camping-ballot-initiative-fails/156850/">83% against ending it</a>.</p>
+  <p class="st">Checked, except Denver's shared list</p></div></details>
+</section>
+
+<section id="wants" data-ch="4">
+ <div class="txt">
+  <h2>A private room is what people want most from a shelter</h2>
+  <p>A 2026 survey asked people living outside what would make them willing to use one.</p>
+ </div>
+ <figure><figcaption>Share of people living outside in Seattle who named each<span>They could name more than one</span></figcaption><div class="viz bars" data-viz="wants"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, page 30. People could name more than one.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="housing" data-ch="4">
+ <div class="txt">
+  <h2>People who get housing with support mostly stay</h2>
+  <p>Denver picked people at random to be offered housing. They spent 27% fewer days in jail than people who weren't picked. Savings on services like jail covered about half the program's cost.</p>
+ </div>
+ <figure><figcaption>Share of people placed in housing who were still housed<span>Different groups and lengths of time, so this isn't a ranking</span></figcaption><div class="viz bars" data-viz="housing"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://www.cfthhouston.org/hurricane-harvey-five-years-later">Houston coalition</a>: 173 people from one camp. <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/health-through-housing/annual-reports/2025-health-through-housing-annual-report.pdf">King County, Health Through Housing</a>: residents who kept their housing or moved to another permanent home in 2025. <a href="https://www.urban.org/features/housing-first-breaks-homelessness-jail-cycle">Urban Institute, Denver</a>: people housed, leaving out those who died. The three groups and time spans differ, so don't rank them against each other.</p>
+  <p class="st">Checked against the originals, except the cost share</p></div></details>
+</section>
+
+<section id="treatment" data-ch="4">
+ <div class="txt">
+  <h2>Medication on the spot doubled who was in treatment a month later</h2>
+  <p>A Connecticut emergency room tried three approaches with opioid patients. The one that worked best gave the first dose of buprenorphine, an addiction medicine, during the visit.</p>
+ </div>
+ <figure><figcaption>Share of patients in addiction treatment 30 days later<span>329 patients, assigned at random</span></figcaption><div class="viz bars" data-viz="treatment"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/25919527/">D'Onofrio and others, JAMA, 2015</a>. A randomized trial of 329 patients at one hospital, using buprenorphine. It came before fentanyl took over the drug supply, and it measured who was in treatment, not who had stopped using.</p>
+  <p class="st">Checked in published summaries of the trial</p></div></details>
+</section>
+
+<section id="markets" data-ch="4">
+ <div class="txt">
+  <h2>Going after the sellers cut violence in one city</h2>
+  <p>Police in High Point, North Carolina, built cases against the few people running each drug market, then offered them one last chance to stop.</p>
+ </div>
+ <figure><figcaption>Change in violent crime after the program started, High Point<span>Left of the line is a drop. Right is a rise.</span></figcaption><div class="viz bars" data-viz="markets"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://crimesolutions.ojp.gov/ratedprograms/high-point-drug-market-intervention">National Institute of Justice</a>, citing Corsaro and others, 2012. One study, in a smaller city, from 1998 to 2008. The program reached four neighborhoods between 2004 and 2007. It measured violence, not drug use.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<!-- What comes next -->
+<!-- Housing -->
+<section id="funnel" data-ch="5" class="wide">
+ <div class="txt">
+  <h2>How some people go from high rent to homelessness</h2>
+  <p>Most people who struggle with rent never become homeless. This is the path for some of those who do.</p>
+ </div>
+ <div class="viz steps">
+  <div><b class="n">49%</b><h3>Rent takes too much</h3><p class="sea">of Seattle renters spend more than 30% of their income on housing</p></div>
+  <div><b class="n">6,375</b><h3>Eviction starts</h3><p class="sea">eviction cases against low-income tenants in King County in nine months</p></div>
+  <div><b class="n">16%</b><h3>Eviction or a lost job</h3><p class="sea">of people outside say eviction cost them their home. 25% name a lost job</p></div>
+  <div><b class="n">58%</b><h3>Homeless in the same place</h3><p class="sea">of people outside in Seattle last had a stable home in King County</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Rent, causes and last home: <a href="https://kcrha.org/wp-content/uploads/2026/12/KCRHA-UW_2026-Seattle-Subregion_PIT-Supplemental-Report.pdf">UW and KCRHA, Seattle report</a>, pages 5, 6 and 21 to 23. Evictions, July 2024 to March 2025: <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/01/Executive-Order-202602-Accelerate-housing-and-shelter.pdf">Mayor's executive order, January 2026</a>. These come from different groups and years, so they don't show the same people moving from one step to the next.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="need" data-ch="5">
+ <div class="txt">
+  <h2>The biggest shortage is homes for people with the lowest incomes</h2>
+  <p>Seattle needs 112,000 more homes by 2044, and 39% of them have to be for people with very low incomes. Across King County, about 3,500 income-restricted homes are built a year. The county says it needs more than 8,000.</p>
+ </div>
+ <figure><figcaption>New homes Seattle needs from 2019 to 2044, by household income<span>Compared with the typical income in the area</span></figcaption><div class="viz bars" data-viz="need"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/plans-reports/countywide-housing-needs-assessment_eco.pdf">King County Housing Needs Assessment, 2025</a>, exhibits 5 and 51. The lowest group is 43,596 homes, and 15,024 of those need to come with support services. "Income-restricted" means only people under an income limit can rent them. The building rate is the average for 2019 to 2023.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="programs" data-ch="5">
+ <div class="txt">
+  <h2>Seattle has several affordable housing programs, and they overlap</h2>
+  <p>One building can use tax credits, a city loan and housing vouchers at once, so these numbers can't be added together.</p>
+  <p>Another 21,537 households are on the waitlist for a housing authority voucher.</p>
+ </div>
+ <figure><figcaption>Homes or households in each program<span>Seattle, latest figures</span></figcaption><div class="viz bars" data-viz="programs"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Tax credits (LIHTC): <a href="https://www.huduser.gov/lihtc/lihtcpub.zip">HUD database</a>, low-income homes in 287 Seattle buildings still in the program, opened through 2024. City-funded homes: <a href="https://www.seattle.gov/documents/departments/housing/reports/investmentsreports/2025_oh_annualinvestmentslevy_report.pdf">Office of Housing, 2025</a>, households that reported data in 2024. 70% of them had very low incomes. Housing authority: <a href="https://www.seattlehousing.org/sites/default/files/2026_MTW_Plan_Approved%2012182025.pdf">2026 plan</a>. Tax break: <a href="https://www.seattle.gov/documents/Departments/Housing/Reports/MFTEReports/2025_OH_MFTE_AnnualReport.pdf">Seattle MFTE report, 2025</a>.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="money" data-ch="5">
+ <div class="txt">
+  <h2>Seattle budgets almost twice as much for affordable housing as for homelessness</h2>
+  <p>Much of the housing money goes into buildings that open years later. The homelessness money mostly pays for services during the year, such as shelters and outreach.</p>
+ </div>
+ <figure><figcaption>City of Seattle, millions of dollars<span>2027 proposed budget. The tax break is for 2026.</span></figcaption><div class="viz bars" data-viz="money"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Affordable housing is the whole Office of Housing budget: <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/2027-2028Proposed%20Budget%20Overview.pdf">2027 budget overview</a>. Homelessness, and the parts for new shelter and rent help: <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/HSD.pdf">Human Services budget, 2027</a>. The council later raised the housing figure by about $5 million. The tax break is what owners of buildings with some cheaper apartments save on property tax, from the <a href="https://www.seattle.gov/documents/Departments/Housing/Reports/MFTEReports/2025_OH_MFTE_AnnualReport.pdf">Seattle MFTE report, 2025</a>. Other taxpayers cover it. King County, state and federal spending isn't included.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="plan" data-ch="6" data-dots="plan" class="wide">
+ <div class="txt">
+  <h2>Seattle plans 960 new shelter units. 6,232 people sleep outside.</h2>
+  <p>The units are due by the end of 2027. As people move in and out, the city expects them to serve about 1,750 a year.</p>
+ </div>
+ <figure><figcaption>Every dot is 10 people living outside in Seattle<span>Blue is how many the new units could hold at one person each. Orange is everyone else.</span></figcaption>
+ <div class="boxes low"><div><div class="box"></div></div></div>
+ </figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://wilson.seattle.gov/2026/12/17/mayor-wilson-celebrates-opening-of-glassyard-commons-to-support-unsheltered-residents/">Mayor's office, December 2026</a>, and <a href="https://wilson.seattle.gov/2026/09/14/mayor-wilson-delivers-action-plan-to-bring-people-indoors-and-keep-residents-house/">September action plan</a>. Each dot is 10 people or 10 units. Units include tiny houses and spaces for RVs, and some can hold more than one person. The mayor first pledged 1,000 in 2026 alone. The 960 includes 196 that were already planned with other funding and were sped up.</p>
+  <p class="st">Checked in news coverage of the plan</p></div></details>
+</section>
+
+<section id="pipeline" data-ch="6">
+ <div class="txt">
+  <h2>The biggest batch of new shelter is due in early 2027</h2>
+  <p>The plan had 405 units opening in 2026 and 555 in 2027. About 60% are meant for people who need more care, such as treatment or medical help.</p>
+ </div>
+ <figure><figcaption>New shelter units in the plan, by when they open<span>Total 960</span></figcaption><div class="viz " data-viz="pipeline"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p><a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/09/Shelter-Action-Plan-Summary.pdf">Shelter Action Plan summary, September 2026</a>. These are the planned dates, not a count of what has opened. The plan calls them beds.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="money37" data-ch="6">
+ <div class="txt">
+  <h2>Where the $37 million for new shelter comes from</h2>
+  <p>It pays to run the shelters for one year, 2027. Half is added to the budget and half is moved from other uses.</p>
+  <p>That works out to about $38,500 per unit. The city hasn't published a breakdown by site or type of shelter.</p>
+ </div>
+ <figure><figcaption>Seattle's 2027 shelter expansion budget<span>Millions of dollars</span></figcaption><div class="viz bars" data-viz="money37"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Totals: <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/09/Shelter-Action-Plan-Summary.pdf">Shelter Action Plan summary, September 2026</a> and <a href="https://www.seattle.gov/documents/Departments/FinanceDepartment/2728proposedbudget/HSD.pdf">Human Services budget, 2027</a>, which adds $18,310,254 for "ongoing operations". The rest is $37 million minus that amount. The budget book names some of the money being moved: $4.9 million from shelters that closed, $2.1 million from public health and $1.7 million from a federal grant. It doesn't say which half each belongs to. Per unit is $37 million divided by 960, but some units open partway through the year. Building costs in 2026 were separate.</p>
+  <p class="st">Checked against the original</p></div></details>
+</section>
+
+<section id="unitcost" data-ch="6">
+ <div class="txt">
+  <h2>Most of a shelter's yearly cost is staff</h2>
+  <p>Someone has to be there day and night. Keeping one person on duty around the clock takes more than four full-time workers, before any case managers.</p>
+  <p>Staff made up about 60% of shelter costs in Sacramento and more than 80% in Maine. Seattle hasn't published its own split, but its average is in line with Portland's.</p>
+ </div>
+ <figure><figcaption>Cost to run one shelter bed or unit for a year<span>Portland is the year ending June 2025. Seattle is the 2027 plan.</span></figcaption><div class="viz bars" data-viz="unitcost"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Portland: <a href="https://hsd.multco.us/wp-content/uploads/2026/01/Adult-Shelter-Review-FY25.pdf">Multnomah County review of 31 shelters open around the clock</a>, which averaged $47,000. Seattle: $37 million divided by 960 units, from the <a href="https://wilson.seattle.gov/wp-content/uploads/sites/43/2026/09/Shelter-Action-Plan-Summary.pdf">Shelter Action Plan summary</a>. Some units open partway through 2027, so a full year could cost more. Staff share: <a href="https://www.cityofsacramento.gov/content/dam/portal/auditor/Audit-Reports/Audit%20of%20the%20City%E2%80%99s%20Homeless%20Response%20-%20Evaluation%20of%20Costs%20and%20Outcomes%20of%20Sheltering%20Programs.pdf">Sacramento city auditor</a>, which left out one motel program, and <a href="https://lldc.mainelegislature.org/Open/Rpts/hv4506_m2m345_2025.pdf">Maine's 2025 shelter cost study</a>. Four workers: a week has 168 hours, and a full-time job is 40.</p>
+  <p class="st">Checked against the originals</p></div></details>
+</section>
+
+<section id="dates" data-ch="6" class="wide">
+ <div class="txt">
+  <h2>Five dates to watch</h2>
+ </div>
+ <div class="viz tl one" data-viz="dates"></div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Contracts: <a href="https://komonews.com/news/local/king-county-seattle-to-shift-homelessness-contracts-away-from-embattled-kcrha-king-county-regional-homeless-authority-zahilay-mayor-katie-wilson-homeless-camping-shelter-resources-mental-health-addiction-taxes-taxpayer-public-funding-money-economy">KOMO, August 2026</a>, 117 city and 100 county contracts. Crisis center: <a href="https://dchsblog.com/2026/04/15/full-speed-ahead-how-the-crisis-care-centers-levy-is-unlocking-free-24-7-mental-health-support-for-king-county/">King County</a>. The 2028 count assumes the two-year schedule holds.</p>
+  <p class="st">Checked in county pages and news coverage</p></div></details>
+</section>
+
+<section id="yearly" data-ch="6">
+ <div class="txt">
+  <h2>Supportive housing costs about as much to run as shelter</h2>
+  <p>It's a permanent home with staff in the building. The catch is the price up front: King County spent about $328,000 per home on the buildings it bought. Seattle's first new shelters cost about $35,000 per bed to set up.</p>
+  <p class="quiet">Helping with rent costs less than either. In a national study it did the most to keep families from becoming homeless again.</p>
+ </div>
+ <figure><figcaption>What one year costs<span>Per person, family or home. From different years, not adjusted for inflation.</span></figcaption><div class="viz bars" data-viz="yearly"></div></figure>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div><div class="tbl"></div>
+  <p>Case manager: <a href="https://depts.washington.edu/harrtlab/wordpress/wp-content/uploads/2015/07/specific-aim-2-6.24.15-FINAL.pdf">University of Washington study of LEAD, 2015</a>, which includes start-up costs. Rent help and family shelter: <a href="https://www.huduser.gov/portal/sites/default/files/pdf/FamilyOptionsStudySummaryReport.pdf">HUD's Family Options Study, 2016</a>, twelve times the monthly cost of $1,172 and $4,819. It covered 12 areas around the country, and Seattle rents today would cost more. Shelter unit: $37 million divided by 960. Supportive housing: <a href="https://cdn.kingcounty.gov/-/media/king-county/depts/dchs/housing/health-through-housing/annual-reports/2025-health-through-housing-annual-report.pdf">King County's Health Through Housing report, 2025</a>. Shelter set-up: <a href="https://www.seattletimes.com/seattle-news/politics/seattle-mayor-walks-back-shelter-promise-details-smaller-plan/">Seattle Times</a>, for about 340 beds.</p>
+  <p class="st">Checked against the originals. The set-up cost is from news coverage.</p></div></details>
+</section>
+
+<section id="evidence" data-ch="6" class="wide">
+ <div class="txt">
+  <h2>What the evidence supports</h2>
+  <p>Grouped by how well studies and city data show that each one reduces homelessness or drug problems.</p>
+ </div>
+ <div class="viz doing">
+  <div style="--c:var(--b)"><h3>Stronger evidence</h3><p><b>Addiction medicine on the spot</b> In a Connecticut trial, it doubled who was in treatment a month later</p><p><b>Rent help before people lose a home</b> In a California trial, about $1,800 a person cut homelessness within six months from 4.1% to 0.9%</p><p><b>Homes people can keep</b> In a Denver trial, 77% of people housed were still housed after three years</p></div>
+  <div style="--c:var(--ink)"><h3>Depends on how it's done</h3><p><b>New shelter</b> In 2024, 46% of people leaving Seattle's tiny houses moved to a permanent home</p><p><b>Policing drug markets</b> Violence fell in High Point when police focused on the few people running each market</p><p><b>Clearing camps with rooms ready</b> In Houston, 95% of people from one camp were still housed six months later</p></div>
+  <div style="--c:var(--o)"><h3>Weaker evidence</h3><p><b>Clearing camps without rooms</b> Los Angeles camps filled up again in two to three months. In Seattle, 8,107 shelter offers got 927 people inside for a night or more</p><p><b>Drug arrests with no next step</b> In Seattle, 6 of 215 court cases led to treatment</p><p><b>Short police surges</b> Most studies find they disrupt drug markets only for a short time</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>Connecticut, Denver, Houston, High Point and the court cases are covered on earlier slides, with their sources. A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8014209">2021 study</a> estimated that addiction medicine saves money overall once crime costs are counted. Rent help: <a href="https://sites.nd.edu/james-sullivan/files/2023/04/SCC_homelessness_prevention-8-1.pdf">Santa Clara County trial</a>. Few people in either group became homeless, so it works best when aimed at those most at risk. Tiny houses: <a href="https://harrell.seattle.gov/2025/07/30/mayor-harrell-announces-expansion-of-available-shelter-adding-more-than-100-new-tiny-houses">Mayor's office, July 2025</a>. Los Angeles: <a href="https://abc7.com/post/los-angeles-homeless-encampment-cleanups-provide-temporary-relief/15092069/">a RAND study of three areas, reported by ABC7</a>. The time is an average. Shelter offers: <a href="https://publicola.com/2026/11/19/unified-care-team-remains-ineffective-at-connecting-people-to-shelter/">PubliCola, from the city's figures for January to September 2026</a>. One person can get several offers. Police surges: <a href="https://popcenter.asu.edu/responses/police_crackdowns/5">Center for Problem-Oriented Policing guide</a>. The city says the 6 of 215 figure is misleading, because most people police stopped were sent to services before any court case.</p>
+  <p class="st">Figures checked against the originals, except shelter offers and Los Angeles, which are from news coverage. The three groups are a summary, not a formal rating.</p></div></details>
+</section>
+
+<section id="judge" data-ch="6" class="wide">
+ <div class="txt">
+  <h2>Four questions that show whether it worked</h2>
+  <p>Counting arrests, tent removals and new beds shows effort. These questions show results.</p>
+ </div>
+ <div class="qs">
+  <div style="--c:var(--o)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 44V5M4 44h8M8 7h14v10H8"/><rect x="18" y="22" width="26" height="18" rx="3"/><path d="M18 32h26M31 22v10M23 40v4M39 40v4"/></svg><h3>Can people use the sidewalk and bus stop?</h3><p>Check problem corners at random times for blocked paths, threats and open drug use</p></div>
+  <div style="--c:var(--o)"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="13" cy="24" r="8" stroke-dasharray="4 4"/><circle cx="37" cy="24" r="8"/><path d="M13 10c6-7 16-7 22 0M35 4v6h-6"/></svg><h3>Did the drug market just move?</h3><p>Run the same checks on the streets nearby</p></div>
+  <div style="--c:var(--b)"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="33" rx="3"/><path d="M6 18h36M15 5v8M33 5v8M16 30l6 6 11-12"/></svg><h3>Did people stay in treatment?</h3><p>Count who is still in treatment after 30 and 90 days</p></div>
+  <div style="--c:var(--b)"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 23L24 7l19 16M10 19v23h28V19M20 42V29h8v13"/></svg><h3>Did people stay housed?</h3><p>Count who is still housed after 6 and 12 months</p></div>
+ </div>
+ <details class="src"><summary>Sources<span>&nbsp;and data</span></summary><div>
+  <p>These are suggestions, not measures the city has adopted.</p></div></details>
+</section>
+
+<section id="summary" data-ch="6" data-bg="blue" class="wide">
+ <div class="txt"><h2>The short version</h2></div>
+ <dl class="sum">
+  <div><dt>Worse</dt><dd>6,232 people sleep outside in Seattle, up 49% since 2022.</dd></div>
+  <div><dt>Better</dt><dd>King County overdose deaths fell 32% from 2023 to 2025. Seattle homicides fell 36% from 2024 to 2025.</dd></div>
+  <div><dt>Other cities</dt><dd>Since 2022, the number of people outside has grown faster here than in most big cities.</dd></div>
+  <div><dt>Missing</dt><dd>Places to go. King County has 29 shelter beds for every 100 homeless people.</dd></div>
+  <div><dt>Worked elsewhere</dt><dd>Houston had rooms ready before closing camps. A Connecticut hospital started treatment on the spot. High Point, North Carolina, aimed policing at sellers.</dd></div>
+  <div><dt>Best evidence</dt><dd>Addiction medicine on the spot, rent help before people lose a home, and homes people can keep.</dd></div>
+ </dl>
+ <a class="home" href="../../">Back to jadenstock.github.io</a>
+</section>
+
+</main>
+
+<footer>
+ <button id="prev" aria-label="Previous slide">←</button>
+ <span id="count" aria-live="polite"></span>
+ <button id="next" aria-label="Next slide">→</button>
+ <button id="all">All slides</button>
+</footer>
+<dialog id="menu" aria-label="All slides"><button id="close">Close</button><div></div></dialog>
+<div id="tip" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="pp" viewBox="0 0 20 28"><circle cx="10" cy="5.6" r="5"/><path d="M1.5 28v-8.5A7 7 0 0 1 8.500 12.500h3a7 7 0 0 1 7 7V28z"/></symbol></svg>
+
+<script type="application/json" id="data">
+{
+ "count": {"years": [2022, 2024, 2026], "outside": [4196, 5693, 6232], "shelter": [3791, 4855, 4533]},
+ "sleep": [["In the open or a park", 40], ["Tent", 33], ["Vehicle", 21], ["Somewhere else", 6]],
+ "origin": [["King County", 58], ["Neighboring counties", 14], ["Rest of Washington", 7], ["Another state", 21]],
+ "causes": [["Lost a job", 25], ["Addiction", 21], ["Eviction", 16], ["Domestic violence", 8]],
+ "conditions": [["Addiction", 57], ["Disabling health condition", 55], ["Serious mental illness", 37]],
+ "beds": {"before": 5958, "now": 5269, "people": 18365},
+ "overdoses": {"years": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "fentanyl": [3, 23, 33, 64, 111, 167, 385, 720, 1086, 788, 708], "meth": [85, 100, 130, 154, 198, 232, 368, 542, 758, 586, 511], "heroin": [131, 129, 149, 156, 157, null, 156, 96, 34, 25, 16], "deaths": [324, 345, 370, 408, 429, 507, 714, 1013, 1340, 1047, 914], "ytd2026": 744},
+ "crime": [["Homicides, citywide", "", -36], ["Violent crime, citywide", "", -8], ["Violent and property crime, citywide", "", -11], ["Violent crime, downtown core", "not including Belltown", -14], ["Violent crime, Belltown", "", 24]],
+ "third": {"asked": 138, "pct": 11},
+ "downtown": [["Occupied apartments", "", 120], ["Visitors", "don't live or work there", 98], ["Office workers", "on weekdays", 62]],
+ "tents": [["2025", 2911], ["2026", 3138]],
+ "enrolled": [["2025", 437], ["2026", 635]],
+ "patrol": [["June to September", "90-day push", 5], ["September to December", "after it ended", 2], ["Since December", "new team", 8]],
+ "arrests": [["2024", 633], ["2025", 942]],
+ "diverted": [["2024", 256], ["2025", 180]],
+ "court": {"cases": 215, "treated": 6, "warrant": 109},
+ "cities": [["Seattle", 5693, 6232], ["San Francisco", 4354, 3400], ["Denver", 1273, 518]],
+ "wants": [["A private room", 44], ["Clean facilities", 42], ["Meals", 38], ["Help finding housing", 35], ["Storage", 34], ["Room for a partner", 17]],
+ "housing": [["Houston", "one camp, after 6 months", 95], ["King County", "residents during 2025", 93], ["Denver", "trial, after 3 years", 77]],
+ "treatment": [["First dose right away", "plus follow-up", 78], ["Short counseling", "plus a referral", 45], ["Just a referral", "", 37]],
+ "markets": [["Blocks with the program", "", -7.9], ["Similar blocks without it", "", 7.8]],
+ "age": [["0–17", 11, 13], ["18–24", 3, 8], ["25–34", 15, 15], ["35–44", 33, 20], ["45–54", 22, 18], ["55–64", 13, 16], ["65+", 2, 8]],
+ "family": [["Have a pet", 18], ["Want a shelter that allows partners", 17]],
+ "children": [["2022", 388], ["2024", 511], ["2026", 691]],
+ "odwho": [["Private housing", 52], ["Homeless", 22], ["Public housing programs", 21], ["Temporary housing", 5], ["Unknown", 1]],
+ "fentstates": [["District of Columbia", 32.0], ["Alaska", 29.4], ["New Mexico", 29.0], ["Washington", 26.8], ["Arizona", 26.5], ["Oregon", 17.1], ["Pennsylvania", 12.6], ["California", 11.8], ["United States", 11.3], ["Texas", 4.5]],
+ "odcities": [["Baltimore", 88.6], ["Seattle only, estimate", 65], ["San Francisco", 56.9], ["Philadelphia", 54.3], ["Denver", 50.8], ["Portland", 50.3], ["Phoenix", 40.6], ["King County", 36.2], ["Boston", 26.6], ["Los Angeles", 18.8], ["Chicago", 18.6], ["Houston", 15.5]],
+ "needles": [["2020", 8733413], ["2021", 7319367], ["2022", 3823540], ["2023", 2485166], ["2024", 2563119]],
+ "violent": {"years": [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "n": [4441, 4836, 4773, 4560, 5521, 5770, 5519, 5567, 5128]},
+ "camps": {"years": ["2022", "2023", "2024", "2025"], "fires": [1617, 1351, 892, 830], "shots": [116, 69, 44, 40]},
+ "victims": [["2015", 124], ["2024", 312]],
+ "feel": [["Daytime", 19.2], ["Night", 41.1]],
+ "sweeps": [["2019", 825], ["2020", 284], ["2021", 72], ["2022", 800]],
+ "percap": [["New York City", 5.4, 146.4], ["Seattle only", 79.4, 137.2], ["Portland", 86.9, 132.3], ["San Francisco", 52.7, 105.0], ["Boston", 2.0, 82.3], ["Los Angeles", 49.8, 76.0], ["Washington DC", 11.5, 74.1], ["King County", 41.8, 72.2], ["Philadelphia", 7.5, 35.0], ["Denver area", 6.4, 32.1], ["Chicago", 4.8, 27.3], ["Houston", 1.9, 4.9]],
+ "trend": [["King County", [16.2, 19.2, 23.4, 27.0, 22.3, 23.8, null, 32.8, 32.8, 41.8, 41.8], 28], ["Portland", [23.7, 23.7, 21.0, 21.0, 25.6, 25.6, null, 38.4, 49.6, 49.6, 86.9], 126], ["San Francisco", [52.8, 52.8, 52.7, 52.7, 62.7, 62.7, null, 53.2, 53.2, 52.7, 52.7], -1], ["Los Angeles", [32.4, 36.7, 43.1, 42.1, 47.6, 51.7, null, 51.4, 58.6, 55.5, 49.8], -3], ["New York City", [3.7, 3.3, 4.6, 4.3, 4.2, 4.5, null, 4.0, 4.8, 5.1, 5.4], 35], ["Denver area", [2.2, 2.4, 2.7, 3.9, 2.8, 4.7, null, 6.2, 8.2, 8.7, 6.4], 3], ["Chicago", [7.5, 4.6, 5.7, 5.0, 4.6, 5.6, null, 4.6, 3.6, 6.0, 4.8], 4], ["Houston", [2.9, 1.8, 1.7, 2.4, 2.4, 2.4, null, 2.2, 1.8, 1.6, 1.9], -15]],
+ "need": [["Very low", "under 30% of typical", 43596], ["Low", "30% to 50%", 19144], ["Moderate", "50% to 80%", 7986], ["Middle", "80% to 120%", 11572], ["Higher", "over 120%", 29702]],
+ "programs": [["Federal tax credits", "builders sell credits to investors", 27698], ["City-funded homes", "levy, payroll tax, developer fees", 18870], ["Housing authority", "public housing and vouchers", 18787], ["Property tax break", "some cheaper units in new buildings", 7477]],
+ "money": [["Affordable housing", "", 347.7], ["Homelessness", "all programs", 185.5], ["New shelter", "part of homelessness", 37], ["Rent help", "part of homelessness", 16.3], ["Property tax break", "for cheaper apartments", 95]],
+ "pipeline": [["Spring", "2026", 87], ["Summer", "2026", 206], ["Fall", "2026", 112], ["Winter", "2027", 415], ["Summer", "2027", 140]],
+ "unitcost": [["Portland, dorm-style", "shared rooms", 37000], ["Seattle's new units", "average", 38500], ["Portland, villages", "mostly tiny homes", 51000], ["Portland, motels", "private rooms", 63000]],
+ "yearly": [["Case manager", "instead of jail", 10800], ["Rent help", "for a family", 14100], ["New shelter unit", "Seattle, 2027", 38500], ["Supportive housing", "King County, 2025", 40800], ["Family shelter", "for a family", 57800]],
+ "money37": [["Added to the budget", "ongoing", 18.3], ["Moved from other uses", "existing funds", 18.7]],
+ "map": [["ALASKA JUNCTION", 80, "M182.8 657.3L182.5 664.9L184.1 663.5L190.1 666.5L184.2 679.6L175.5 680.5L175.2 728.9L160.8 728.6L161 721.5L113.1 720.1L112.7 715.4L100.7 692.9L104.4 692.5L108.4 694.8L114.3 706.6L117.7 706.8L117.8 692L116 692L114.4 677.5L107.2 677.2L107.3 655.3L162.9 656L164.8 660.3L166 657.6L173.2 656.3L182.8 657.3Z"], ["ALKI", 37, "M185.7 582L175.1 593.8L160 577.8L152.5 564.1L148.2 560.2L146.3 562.6L148.7 569.1L145.6 569L145.6 567.1L134.9 578.6L133.8 584.2L131.7 584.3L122.7 591.8L111.6 604L108.7 602.4L104.3 607L104.2 615.3L100.5 619L100.5 621.2L110.8 620.4L102.1 627.8L102.1 633.1L103.7 633.1L103.8 648L101.1 648L100.9 653.5L102.8 655.3L107.3 655.3L107.2 677.2L114.4 677.5L116 692L117.8 692L117.7 706.8L114.3 706.6L109.4 695.7L104.4 692.5L85 695.7L75 679.2L74.4 668.4L68.3 661.3L46.1 646.2L42.7 633.7L44.1 623.6L50.5 615.2L82.1 600.4L98.9 588.1L120 563.9L128.1 549.7L144.2 534.2L165.8 546.7L176.9 571.3L185.7 582Z"], ["BALLARD NORTH", 52, "M160.9 101L188.3 101.6L188.3 103.8L189.6 103.6L188.4 116.1L191.8 115.6L191.8 109.4L194.4 104.9L196.4 105.8L197.6 116.1L202.8 116.1L202.9 232.8L101.9 233.5L101.9 237.3L98.7 237.3L98.5 235.7L96.9 236.4L96.9 229.2L95.5 229.1L95.5 236.9L94.1 237L94.1 233.5L72.9 234L58.6 221.2L79.9 189.9L81.4 189.9L84.5 177.4L84.1 158L86.4 146L96.6 131.1L132.4 110.5L140.2 100.6L160.9 101Z"], ["DOWNTOWN COMMERCIAL", 380, "M301.9 474.6L297.4 499.8L301.7 510.5L313.7 530L282.3 529.9L278.3 528.2L260.3 527.5L242.5 500.5L253 500.4L260.2 492.1L267.2 498.2L275 489.3L302.6 472.2L301.9 474.6Z"], ["BALLARD SOUTH", 118, "M96.8 233.5L96.9 236.4L101.9 237.3L101.9 233.5L217.3 232.8L217 290.9L202.5 290.9L202.4 299.7L205.6 304.6L202.7 305.6L202.8 309.4L199.4 311.1L175.9 299.5L164.2 296.5L145.2 283.9L131.5 280.7L128.3 282L103.9 271.7L96.9 264.7L93.3 253.8L89.6 249.1L72.9 234L94.1 233.5L95.1 237L95.5 229.1L96.9 229.2L96.8 233.5Z"], ["BELLTOWN", 192, "M242.5 462.4L274.2 490.3L268.4 497L267.2 498.2L260.2 492.1L253 500.4L242.5 500.5L193.3 462.4L242.5 462.4Z"], ["BITTERLAKE", 144, "M259.3 0.3L260.4 116.6L197.6 116.1L195.2 104.9L191.8 109.4L191.8 115.6L188.4 116.1L189.6 103.6L188.3 103.8L188.3 101.6L140.2 100.6L153.3 91.3L155.3 79.3L163.4 64.1L163.2 47.8L164.8 39.8L161.9 0.8L259.3 0.3Z"], ["BRIGHTON/DUNLAP", 75, "M462.1 752.5L462 774L472.5 774L469.2 781.8L471.7 823L461.6 832.2L437.1 832.3L433.2 820L432.5 791.8L419.9 752.6L462.1 752.5Z"], ["CENTRAL AREA/SQUIRE PARK", 122, "M405 437L404.8 442.2L402.6 442.2L401.7 451.5L401.1 530.2L346.2 530L346.5 462.7L368.1 462.8L369.8 464.4L374.1 459.5L374.4 436L393 436.2L394.1 440L401.3 432.7L401.7 435.3L405 437Z"], ["HILLMAN CITY", 43, "M454.7 726.2L462 726.3L462.1 748.7L465.6 749L465.6 752.5L419.9 752.6L411.2 725.9L418 726L418.3 723L419.4 726L454.7 726.2Z"], ["CLAREMONT/RAINIER VISTA", 57, "M391 633.2L401.6 654L406.7 658.5L409.9 665L415.9 693.8L394.2 693.3L387.1 690.2L369.1 698.2L367.8 692L374.7 690.4L376.6 686.5L374.7 681.9L378.9 679.5L381.5 674.8L383.3 657.3L382.9 634.1L391 633.2Z"], ["COLUMBIA CITY", 31, "M415.9 693.8L453.1 694.5L454.7 726.2L419.4 726L418.3 723L418 726L411.2 725.9L398.8 693.5L415.9 693.8Z"], ["EASTLAKE - EAST", 9, "M323.3 378.6L323.9 396.7L326.7 396.7L326.4 414.8L320.9 414.8L320.6 422.1L317.5 422.1L317.5 425.3L309.2 428.9L309.2 436.3L304.1 436.3L305.3 422.3L316.1 405L318.6 394.4L319.2 378.6L323.3 378.6Z"], ["EASTLAKE - WEST", 7, "M319.2 378.6L318.6 394.4L315.4 407.1L308.2 409.6L308.1 395.5L302.5 389.5L277.4 389.9L277.3 384.7L277.6 378.7L279.7 377.9L309.4 335.5L320.2 325.4L319.2 378.6Z"], ["COMMERCIAL DUWAMISH", 3, "M254.7 670.2L259.4 700L282 761.5L287.4 767.2L280.9 774L267.7 774.9L265 772.4L262.5 766.5L254.8 723L241.9 707L241.3 690.6L238 676L229.3 653.1L227.6 651.2L219.5 651L223.1 651.9L218 651.8L213.7 656.2L216.8 650.9L190.3 651.1L189 634.2L185.2 621.5L184.5 611.6L175.1 593.8L185.7 582L218.9 570.6L220.2 637.7L225.7 640.5L225 642.4L239 658L243.2 661.7L245 660.3L254.7 670.2Z"], ["COMMERCIAL HARBOR ISLAND", 1, "M261.4 573.5L262.3 638.2L255.1 669.2L245 660.3L243.2 661.7L239 658L225 642.4L225.7 640.5L220.2 637.7L218.9 570.6L246.5 561.1L255.5 554.1L260 539.9L261.4 573.5Z"], ["FAUNTLEROY SW", 13, "M174.3 823.6L173.6 866.8L166.5 866.8L166.7 870.6L152.3 870.5L151.7 866.9L140.2 867L137.7 862.2L135 864.7L134.3 872.2L135.7 885.2L143.2 896.3L145.3 909.2L148.1 910.8L161.1 911.3L160.2 926.3L155.9 924.7L152.8 920.3L151.2 921.8L152.1 927.2L157.9 930.6L160.1 934.6L157.4 942.3L158.2 948.3L164.6 963.4L140.2 940.9L112 887.4L101.6 871.9L104.8 848.8L110.3 838.5L98.6 823.7L96.5 811.2L105.5 792.9L122.3 793.3L122.3 788.7L138.5 788.7L138.6 784.7L145.6 782.6L142.2 786.7L141.6 805L145.4 805.1L145.3 822.6L174.3 823.6Z"], ["FIRST HILL", 240, "M308.1 484.5L312.5 484.9L319 495.6L322.1 493.8L323.9 496.7L317.9 500.4L319.6 503.3L324.9 499.8L324.9 492.1L337.2 484.5L346.5 485.1L346.2 530L313.7 530L301.7 510.5L297.2 498.4L301.9 474.6L308.1 484.5Z"], ["FREMONT", 44, "M253.3 276.8L253.3 291.2L267.3 291.2L264.8 363.1L254.1 349.9L199.4 311.1L202.8 309.4L202.7 305.6L205.6 305.7L202.4 299.7L202.5 290.9L217 290.9L217 269.1L220.9 277.8L226.2 284.6L231.5 288.2L231.5 276.8L253.3 276.8Z"], ["GENESEE", 7, "M436.2 656.3L442.4 656.6L445.9 660.9L446.3 694.5L415.9 693.8L409.9 665L432.7 665.2L432.8 661.6L436.1 661.6L436.2 656.3Z"], ["HIGH POINT", 46, "M217.1 774.6L215.5 792.3L218 802L189.1 801.9L189 780L174.5 779.9L175.3 721.6L211.2 721.9L211 748.6L215.9 760.1L217.1 774.6Z"], ["MORGAN", 21, "M175.2 728.9L174.3 823.6L145.3 822.6L145.4 805.1L141.6 805L142.2 786.7L145.6 782.6L138.6 784.7L138.5 788.7L122.3 788.7L122.3 793.3L105.5 792.9L108 789L106.7 776.4L101.3 757.4L103.6 739.5L95.2 714.9L85 695.7L100.7 692.9L112.7 715.4L113.1 720.1L161 721.5L160.8 728.6L175.2 728.9Z"], ["GEORGETOWN", 56, "M349.3 742.5L343.7 746.6L384.1 797.7L391.9 816.7L397.8 814.8L404.4 839.6L377.2 838.9L382 834.2L379.4 823.2L377.1 819L369.4 814L367.2 810L331.1 809.6L282 761.5L259.4 700L255 675.9L257 675.9L261.9 696.2L281.7 682L281.7 684.2L288.7 691.6L288.7 667.5L301.8 667.6L302.5 664L319.5 676.5L319.7 672L323.3 671.8L323.5 668L324.8 668L327.4 646.5L323 692.3L324.1 701.4L335.9 729.4L349.3 742.5Z"], ["GREENWOOD", 111, "M260.4 116.6L261 203.6L203.1 203.7L202.8 116.1L260.4 116.6Z"], ["MADISON PARK", 5, "M432 435.3L427.9 435.3L426.5 437.4L428.7 430.9L427 427.8L424 429.4L419.6 437.4L419.8 442.5L422.4 446L420 446.7L417.1 444.2L416.5 439.2L406.8 439.8L401.2 434.5L401.7 427.1L398.6 423.5L398.6 420.8L401.3 407.6L395.8 397.4L397.6 383.8L396.2 373.8L401.5 368.3L408.8 370.3L420.5 366.9L421.4 362.4L420.1 358.4L434.4 360L448.2 365.9L445.8 413.6L432 435.3Z"], ["HIGHLAND PARK", 47, "M267.2 775.4L269 777.1L266.9 778.7L277.6 796.6L279.7 808.6L286 808.5L286.5 810L287.1 822.6L285.7 829.2L288.1 831.8L287 847.5L288.3 853.5L297.3 852.8L307.2 880.7L299.3 880.8L296.3 876.2L288.3 878.7L288.6 881.2L281.1 881.1L279.7 867.8L235.2 867.4L235.4 845.3L218.5 844.6L218 801.8L215.5 792.3L217.8 772.3L220.3 772.4L220.7 780.2L256.2 780.7L259 777.8L267.2 775.4Z"], ["LAKECITY", 141, "M442.3 72.7L437.2 74L436.7 69.3L433.4 66.3L424.3 67.3L424.4 74.5L403.8 74.8L406.1 85.7L406.4 147L366.2 146.5L372 135.7L348 135.4L346.5 1L425.3 2.3L432.5 12L431.4 21.5L436.1 35.4L436.3 55.9L440.7 58.3L442.3 72.7Z"], ["LAKEWOOD/SEWARD PARK", 12, "M444 647.8L447 647.8L457.3 659L469.1 661.2L477.7 674.2L478.9 687.7L487.1 703.6L493.3 720.9L498.4 717.3L499.4 686.3L510.2 681.1L531.8 698.3L540.1 715.1L535 739.5L502.4 754.1L488.5 779.7L487.6 787.6L480.1 799.3L482.5 809.9L471.5 810.4L469.1 795.8L469.2 781.8L472.5 774L462 774L462.1 752.5L465.6 752.5L465.6 749L462.1 748.7L462 726.3L454.7 726.2L453.1 694.5L446.3 694.5L445.1 658.6L442.4 656.6L436.2 656.3L436.1 652.2L439 652.1L441.6 647.7L444 647.8Z"], ["MOUNT BAKER", 96, "M422.1 577.2L422.5 588.9L417.1 597.1L417.1 603.9L424.4 611L432.8 635.6L444 647.8L441.6 647.7L439 652.1L436.1 652.2L436.1 661.6L432.8 661.6L432.7 665.2L409.9 665L406.7 658.5L401.6 654L361.9 576.8L422.1 577.2Z"], ["MAGNOLIA", 38, "M72.9 234L89.6 249.1L93.3 253.8L96.9 264.7L103.9 271.7L128.3 282L131.5 280.7L145.2 283.9L164.2 296.5L175.4 299.4L175.5 403.9L176.9 407.8L174 410.3L167.5 403.8L169.9 407.6L170.8 430.7L165.6 440.9L139 434.2L95.1 417L63.7 390.7L52.7 369L49.3 343.2L42.8 332.6L25.3 315.2L6.9 305.2L0.2 293.4L3.2 280L11.6 272.9L27.1 267.4L58.6 221.2L72.9 234Z"], ["MONTLAKE/PORTAGE BAY", 11, "M378.7 347.3L378.7 349.1L384 352.3L394 348.8L399.9 350L406.6 348.9L415.5 352.5L421 359.6L420.5 366.9L408.8 370.3L401.5 368.3L396.2 373.8L397.6 383.8L395.8 397.4L401.3 407.6L398.6 423.5L401.7 427.1L401.3 432.7L394.5 439.6L393 438.8L394.1 430.1L390.8 427.1L388.7 421.5L383.6 418.4L383.1 407.9L347.2 407.4L344.3 386.9L339.9 383.7L339.5 379L319.2 378.6L321 324.7L327.2 325.5L345.8 347.9L378.7 347.3Z"], ["MID BEACON HILL", 43, "M369.1 698.2L387.1 690.2L398.8 693.5L407.9 715.9L424.5 767L407.4 766.6L406.9 759.4L389.3 759.1L388.5 779.1L390.3 780.9L382.8 780.4L374.9 771.7L361.2 750.6L337.7 731.9L326.2 707.4L323.4 697.6L327.4 646.5L333.7 642.8L339.9 645.6L344.7 660.1L345.1 682L354.7 691.7L369.1 698.2Z"], ["MILLER PARK", 25, "M393 436.2L374.4 436L374.1 459.5L369.8 464.4L368.1 462.8L346.5 462.7L347.2 407.4L383.1 407.9L383.6 418.4L388.7 421.5L390.8 427.1L394.1 430.1L393 436.2Z"], ["NEW HOLLY", 52, "M424.5 767L432.5 791.8L433 810.6L423.9 810.6L414.9 786.9L404 781.3L390.3 780.9L388.5 779.1L389.3 759.1L406.9 759.4L407.4 766.6L424.5 767Z"], ["NORTH ADMIRAL", 44, "M175.1 593.8L183.6 608.4L185.2 621.5L189 634.2L190.3 651.1L186.5 653L184.5 657.2L175.7 655.9L166 657.6L164.8 660.3L162.9 656L102.8 655.3L101 653.6L101.1 648L103.8 648L103.7 633.1L102.1 633.1L102.1 627.8L110.8 620.4L100.5 621.2L100.5 619L104.2 615.3L104.3 607L108.7 602.4L111.6 604L122.7 591.8L131.7 584.3L133.8 584.2L134.9 578.6L145.6 567.1L145.6 569L148.7 569.1L146.3 562.6L147.7 560.4L152.5 564.1L160 577.8L175.1 593.8Z"], ["QUEEN ANNE", 170, "M199.4 311.1L254.1 349.9L277.6 378.7L278.4 425.1L277.1 433.2L273.8 435.2L242.1 435L242.1 438.5L252.7 438.6L252.6 453.9L245.1 462.4L193.3 462.4L165.6 440.9L170.8 430.7L169.9 407.6L167.5 403.8L174 410.3L176.9 407.8L175.5 403.9L175.4 299.4L199.4 311.1Z"], ["NORTH BEACON HILL", 136, "M334.7 557.8L342.9 558.7L353.5 574.4L362.2 577.2L391 633.2L382.9 634.1L383.3 657.3L381.5 674.8L378.9 679.5L374.7 681.9L376.6 686.2L374.7 690.4L367.8 692L369.1 698.2L354.7 691.7L345.6 682.8L344.7 660.1L340.6 647L334.9 642.8L328.5 645.6L329.7 616.2L323.5 570.3L326 553.5L334.4 553.5L334.7 557.8Z"], ["PIGEON POINT", 2, "M241.4 699.1L235 700.8L233.3 698.8L233.3 700.2L227.4 697.8L218.6 700.7L211.5 685.2L210.1 685.2L210.3 662.8L215.9 653.1L223.1 651.9L219.5 651L227.6 651.2L229.3 653.1L236.5 669.9L241.2 690L241.4 699.1Z"], ["RAINIER BEACH", 95, "M482.5 809.9L490.6 825.6L490.6 851.4L490.1 853.6L485.7 855.6L487.8 859.7L489.2 858.9L492.3 862.5L489.3 865.2L493.2 869.6L453.1 869.2L453.4 873L449.9 874.2L443.8 860.7L435.1 854L438 840.4L437.1 832.3L461.6 832.2L471.7 823L471.5 810.4L482.5 809.9Z"], ["NORTH DELRIDGE", 43, "M213.7 656.2L210.3 662.8L210.1 685.2L211.5 685.2L218.6 700.7L227.4 697.8L233.3 700.2L233.3 698.8L235 700.8L241.4 699.1L242.8 709L254.8 723L262.5 766.5L267.2 775.4L259 777.8L256.2 780.7L220.4 780.1L220.3 772.4L217.8 772.3L217.1 774.6L215.9 760.1L211 748.6L211.2 721.9L175.3 721.6L175.5 680.5L184.2 679.6L190.1 666.5L184.1 663.5L182.5 664.9L182.8 657.3L184.5 657.2L187.6 652L191 650.9L216.8 650.9L213.7 656.2Z"], ["UNIVERSITY", 210, "M400.2 291.9L410 292.3L409.8 303.2L416.7 303.2L416.6 318.7L410.5 318.7L401.8 321.5L392.7 329.5L388.4 336.7L388.6 339.9L380.2 347.3L345.8 347.9L327.2 325.5L320.2 325.4L321.7 256.2L324.3 239.3L329.6 247.2L345.8 252.8L348.8 248.4L348.8 250L370.1 256.6L370.5 265.1L379.2 264.9L378.5 291.8L400.2 291.9Z"], ["PIONEER SQUARE", 142, "M302.7 529.8L302.6 575.5L300.1 575.5L300.1 592.1L291.2 592.4L291.2 575.5L279.8 575.5L280.5 573.3L265.2 573.6L265.2 571.9L261.4 573.5L260.3 527.5L278.3 528.2L282.3 529.9L302.7 529.8Z"], ["NORTHGATE", 301, "M346.5 1L348 135.4L372 135.7L365.7 148.1L365.2 168.1L358.9 175.5L260.9 174.5L259.3 0.3L346.5 1Z"], ["SODO", 84, "M323.7 573.4L329.8 619.9L328.6 645.2L326.7 647.5L323.3 671.8L319.7 672L319.5 676.5L302.5 664L301.8 667.6L288.7 667.5L288.7 691.6L281.7 684.2L281.7 682L261.9 696.2L257 675.9L255 675.9L254.7 670.2L262.3 638.2L261.4 573.5L265.2 571.9L265.2 573.6L280.5 573.3L279.8 575.5L291.2 575.5L291.2 592.4L300.1 592.1L300.1 575.5L305.9 575.1L307.9 568.5L324.8 562.1L323.7 573.4Z"], ["PHINNEY RIDGE", 13, "M203.1 203.7L261 203.6L258 225.7L254.7 234.1L261.9 245.2L264 252.8L273.1 259.1L272.2 276.6L234.7 276.1L231.5 276.8L231.5 288.2L226.2 284.6L220.2 276.8L217 269.1L217.3 232.8L202.9 232.8L203.1 203.7Z"], ["RAINIER VIEW", 26, "M439.1 897.4L435.1 854L443.8 860.7L449.9 874.2L453.4 873L453.1 869.2L493.2 869.6L489.3 865.2L492.3 862.5L489.2 858.9L487.8 859.7L485.7 855.6L490.1 853.6L490.6 851.4L515.5 876.7L547.1 892.2L555.3 898.7L523.4 898L523.9 903.9L526.3 907.8L525.7 915.8L527.5 924.7L521 924.5L521.2 911.8L519 911.3L518.8 924.8L540.4 925.2L540.3 939.8L516.7 939.4L513.4 925.2L490.1 926.6L489.7 954.3L461 954.7L461.2 935.6L459.9 935.2L459.5 930.6L461.2 931.2L461.6 898.1L447.2 897.6L446.8 909L439.3 904.8L439.1 897.4Z"], ["SANDPOINT", 78, "M442.3 72.7L450.6 118.6L455.5 131.9L458.8 154.3L463.4 162.8L474 176.4L482.8 178.2L499.8 178.3L519 189.7L529.4 206.3L530.7 217.4L520.1 239.8L489.1 274.9L474.2 284.8L466.6 309.1L457 319.2L458.7 347.4L442.9 347.1L442.9 344.9L431 330.7L429.9 324.3L423.9 320.3L416.6 318.7L416.7 303.2L409.8 303.2L410 292.3L400.2 291.9L407.5 285.1L406.6 204.6L378.9 204.6L376.4 175.7L358.9 175.5L365.7 167L366.2 146.5L406.4 147L406.1 85.7L403.8 74.8L424.4 74.5L424.3 67.3L433.4 66.3L436.7 69.3L437.2 74L442.3 72.7Z"], ["ROOSEVELT/RAVENNA", 102, "M358.9 175.5L376.4 175.7L378.9 204.6L406.6 204.6L407.1 286.4L400.2 291.9L378.5 291.8L379.2 264.9L370.5 265.1L370.1 256.6L348.8 250L348.8 248.4L345.8 252.8L329.6 247.2L324.3 239.3L322.7 247.8L290.4 247.5L290.4 244.2L283.4 252.4L281.1 253.9L280.7 251.8L278.5 256L273.3 256L273.2 259.4L271 256.6L265 254L261.9 245.2L256.1 237.8L254.6 233.2L258 225.7L258.5 217L260.8 211.1L260.9 174.5L358.9 175.5Z"], ["ROXHILL/WESTWOOD/ARBOR HEIGHTS", 75, "M218 802L217.7 867.3L188.4 867.1L190.7 921.6L181.5 934.1L177 951L164.5 963.6L158.2 948.3L157.4 942.3L160.1 934.6L157.9 930.6L152.1 927.2L151.2 921.8L152.8 920.3L155.9 924.7L160.2 926.3L161.1 911.3L148.1 910.8L144.5 908L143.2 896.3L135.7 885.2L135 864.7L137.7 862.2L140.2 867L151.7 866.9L152.3 870.5L166.7 870.6L166.5 866.8L173.6 866.8L174.5 779.9L189 780L189.1 801.9L218 802Z"], ["SLU/CASCADE", 257, "M315.1 407.8L304.5 425.1L304.1 462.9L302.6 472.2L274.2 490.3L242.5 462.5L245.3 462.3L252.6 453.9L252.7 438.6L242.1 438.5L242.1 435L273.8 435.2L277.1 433.2L278.4 425.1L277.4 389.9L302.5 389.5L308.1 395.5L308.2 409.6L309.9 407.9L315.1 407.8Z"], ["SOUTH BEACON HILL", 23, "M390.3 780.9L404 781.3L414.9 786.9L423.9 810.6L433 810.6L433.2 820L438.1 836.8L434.9 856.1L439.1 897.4L404.3 896.2L404.5 839.8L397.8 814.8L391.9 816.7L384.1 797.7L343.7 746.6L350.9 741.2L361.2 750.6L380.5 778.6L383.4 780.6L390.3 780.9Z"], ["SOUTH PARK", 25, "M331.1 809.6L331 819L333.5 819L333.6 823.9L349.3 830.6L354.6 838.8L354.7 848.1L333.3 847.8L333.4 861.9L311.1 862L311.1 853.1L288.3 853.5L287 847.5L288.1 831.8L285.7 829.2L287.1 822.6L286.5 810L286 808.5L279.7 808.6L277.6 796.6L266.9 778.7L269 777.1L264.5 772.5L267.7 774.9L280.9 774L287.4 767.2L331.1 809.6Z"], ["WALLINGFORD", 42, "M322.7 247.8L320.2 325.4L309.4 335.5L279.7 377.9L277.4 378.5L264.8 363.1L267.3 291.2L253.3 291.2L253.3 276.8L272.2 276.6L273.3 256L278.5 256L280.7 251.8L281.1 253.9L283.4 252.4L290.4 244.2L290.4 247.5L322.7 247.8Z"], ["SOUTH DELRIDGE", 20, "M235.2 867.4L223.1 867.4L223.2 874.6L217.8 874.7L217.9 842.6L218.9 845.3L235.4 845.3L235.2 867.4Z"], ["CAPITOL HILL", 442, "M347.2 407.4L346.5 485.1L337.2 484.5L324.9 492.1L324.9 499.8L319.6 503.3L317.9 500.4L323.9 496.7L322.1 493.8L319 495.6L312.5 484.9L308.4 485L301.9 474.6L304.1 462.9L304.1 436.3L309.2 436.3L309.2 428.9L317.5 425.3L317.5 422.1L320.6 422.1L320.9 414.8L326.4 414.8L326.7 396.7L323.9 396.7L323.3 378.6L339.5 379L339.9 383.7L344.3 386.9L347.2 407.4Z"], ["MADRONA/LESCHI", 50, "M432 435.3L430.4 438L430.4 444.5L436 451.9L436 469.8L430.5 494.4L427.3 524.6L416.8 564.5L422.1 577.2L375.1 576.4L373.8 566.9L374.6 530.1L401.1 530.2L402.6 442.2L404.8 442.2L405 437L406.8 439.8L416.5 439.2L417.1 444.2L422.2 446.7L419.8 442.5L419.6 437.4L423.9 429.5L427 427.8L428.7 430.9L426.5 437.4L427.9 435.3L432 435.3Z"], ["JUDKINS PARK/NORTH BEACON HILL", 72, "M374.9 550.9L373.8 566.9L375.1 576.4L360.5 576.8L354.8 575.2L344.3 559.7L340.4 557.6L334.6 557.7L334.4 553.5L349.9 553.4L343.3 540.5L338 536.8L332.8 530L374.6 530.1L374.9 550.9Z"], ["CHINATOWN/INTERNATIONAL DISTRICT", 277, "M313.1 530L332.8 530L336.6 535.4L343.3 540.5L349.9 553.4L326 553.5L324.7 562.2L307.9 568.5L306.2 574.8L302.6 575.5L302.7 529.8L313.1 530Z"]],
+ "top10": [["CAPITOL HILL", 442], ["DOWNTOWN COMMERCIAL", 380], ["NORTHGATE", 301], ["CHINATOWN/INTERNATIONAL DISTRICT", 277], ["SLU/CASCADE", 257], ["FIRST HILL", 240], ["UNIVERSITY", 210], ["BELLTOWN", 192], ["QUEEN ANNE", 170], ["BITTERLAKE", 144]],
+ "pins": {"12th and Jackson": [335.7, 539.8], "Third and Virginia": [272.0, 488.8]},
+ "plan": {"units": 960, "outside": 6232}
+}
+</script>
+<script>
+{
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const D=JSON.parse($('#data').textContent), fmt=n=>n.toLocaleString('en-US'), pct=n=>n+'%';
+const sign=n=>(n>0?'+':'−')+Math.abs(n)+'%';
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const slides=$$('section'), CH=['Who is outside','Drugs','Safety','What Seattle tried','What has worked','Housing','What comes next'];
+let cur=-1;
+
+/* ---------- chart builders ---------- */
+const table=(id,head,rows)=>{const t=$('#'+id+' .tbl');if(t)t.innerHTML=`<div class="scroll"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+const bar=(l,sub,v,max,f=pct,c='--o')=>`<div class="row"><span>${l}${sub?`<small>${sub}</small>`:''}</span><span class="tr"><i data-tip="${l}: ${f(v)}" style="--w:${v/max*100}%;--c:var(${c})"></i><b>${f(v)}</b></span></div>`;
+const div=(l,sub,v,max)=>`<div class="row"><span>${l}${sub?`<small>${sub}</small>`:''}</span><span class="dv"><span class="n">${v<0?`<b>${sign(v)}</b><i data-tip="${l}: ${sign(v)}" style="--w:${-v/max*100}%"></i>`:''}</span><span class="p">${v>0?`<i data-tip="${l}: ${sign(v)}" style="--w:${v/max*100}%"></i><b>${sign(v)}</b>`:''}</span></span></div>`;
+const cols=(G,colors,max,f=pct,cls='')=>`<div class="cols ${cls}">${G.map(([l,s,v])=>`<div><div class="k">${v.map((n,i)=>`<span><b>${f(n)}</b><i data-tip="${[l,s].filter(Boolean).join(' ')}: ${f(n)}" style="--h:${n/max*100}%;--c:var(${colors[i]})"></i></span>`).join('')}</div><em>${l}${s?`<small>${s}</small>`:''}</em></div>`).join('')}</div>`;
+const title=t=>t.toLowerCase().replace(/(^|[\s/])\S/g,c=>c.toUpperCase()).replace('Slu/','South Lake Union/').replace('Chinatown/International District','Chinatown-Int. District').replace('Downtown Commercial','Downtown core').replace('University','University District').replace('Bitterlake','Bitter Lake').replace('South Lake Union/Cascade','South Lake Union');
+const STEP=[25,75,150,300,1e9], shade=v=>`color-mix(in oklab,var(--o) ${[10,30,52,76,100][STEP.findIndex(t=>v<t)]}%,var(--bg))`;
+const hoods=()=>D.map.map(([n,v,p])=>`<path d="${p}" fill="${shade(v)}" data-tip="${title(n)}: ${v}"/>`).join('');
+const units=(n,cols,w,h,draw,label)=>`<svg viewBox="0 0 ${cols*w} ${Math.ceil(n/cols)*h}" role="img" aria-label="${label}">${Array.from({length:n},(_,i)=>draw(i,(i%cols)*w,Math.floor(i/cols)*h)).join('')}</svg>`;
+const person=(x,y,fill,op=1)=>`<use href="#pp" x="${x}" y="${y}" width="20" height="28" fill="${fill}" opacity="${op}"/>`;
+
+/* line chart: drawn at the size of its box */
+const lines=(el,o)=>{const draw=()=>{
+  const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const m={l:52,r:o.right??110,t:34,b:34},x=i=>m.l+(W-m.l-m.r)*i/(o.x.length-1),y=v=>H-m.b-(H-m.t-m.b)*v/o.max;
+  const step=o.x.length>6&&W<560?3:1;
+  let s=o.ticks.map(t=>`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}"/><text class="ax" x="${m.l-10}" y="${y(t)+5}" text-anchor="end">${o.tf?o.tf(t):fmt(t)}</text>`).join('');
+  s+=o.x.map((t,i)=>i<o.x.length-1&&(i%step||o.x.length-1-i<step)?'':`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${t}</text>`).join('');
+  s+=`<line class="xh" y1="${m.t}" y2="${H-m.b}"/>`;
+  for(const q of o.series){const p=q.v.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+    s+=`<path class="ln" pathLength="1" stroke="var(${q.c})" d="M${p.map(a=>a.join()).join('L')}"/>`;
+    s+=q.v.map((v,i)=>v==null||!(q.dots||q.lab?.[i])?'':`<circle class="pt" cx="${x(i)}" cy="${y(v)}" r="6" fill="var(${q.c})"/>`).join('');
+    s+=Object.entries(q.lab||{}).map(([i,[t,sub,dx=0,dy=-16,a='middle']])=>`<text class="lb" x="${x(+i)+dx}" y="${y(q.v[i])+dy}" text-anchor="${a}">${t}${sub?`<tspan class="ls" x="${x(+i)+dx}" dy="19">${sub}</tspan>`:''}</text>`).join('')}
+  if(o.extra)s+=o.extra(x,y);
+  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}">${s}</svg>`;
+  const xh=$('.xh',el);
+  el.onpointermove=e=>{const r=el.getBoundingClientRect(),i=Math.max(0,Math.min(o.x.length-1,Math.round((e.clientX-r.left-m.l)/((W-m.l-m.r)/(o.x.length-1)))));
+    xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.style.opacity=1;
+    const v=o.series.map(q=>q.v[i]).filter(v=>v!=null);
+    show(o.tip(i),r.left+x(i),r.top+y(Math.max(...v,0)))};
+  el.onpointerleave=()=>{xh.style.opacity=0;hide()}};
+  const ro=new ResizeObserver(draw);ro.observe(el);draw()};
+
+const V={
+ causes(el){el.innerHTML=`<div class="bars"><h3>What led to losing their home<span>Share who named each cause. Others, such as rising rent, aren't shown.</span></h3>${D.causes.map(([l,v])=>bar(l,'',v,60)).join('')}</div><div class="bars"><h3>What they live with now<span>Share who report each condition</span></h3>${D.conditions.map(([l,v])=>bar(l,'',v,60)).join('')}</div>`;
+  table('causes',['Answer','Share'],[...D.causes.map(([l,v])=>['Cause: '+l,pct(v)]),...D.conditions.map(([l,v])=>['Now: '+l,pct(v)])])},
+ growth(el){const c=D.count;lines(el,{x:c.years,max:7000,ticks:[0,2000,4000,6000],right:104,label:'People outside rose from 4,196 to 6,232 while people in shelter rose to 4,855 and then fell to 4,533.',
+  series:[{v:c.outside,c:'--o',dots:1,lab:{0:['4,196','',0],1:['5,693','',0],2:['6,232','outside',14,-2,'start']}},{v:c.shelter,c:'--b',dots:1,lab:{0:['3,791','',0,30],1:['4,855','',0,30],2:['4,533','in shelter',14,2,'start']}}],
+  tip:i=>`${c.years[i]}\n${fmt(c.outside[i])} outside\n${fmt(c.shelter[i])} in shelter`});
+  table('growth',['Year','Outside','In shelter','Total'],c.years.map((y,i)=>[y,fmt(c.outside[i]),fmt(c.shelter[i]),fmt(c.outside[i]+c.shelter[i])]))},
+ beds(el){const b=D.beds,k=Math.round(b.now/b.people*100);
+  el.innerHTML=units(100,20,25,38,(i,x,y)=>person(x,y,i<k?'var(--b)':'var(--o)'),`${k} beds for every 100 people`)+`<div class="key"><span style="--c:var(--b)">${k} could have a bed</span><span style="--c:var(--o)">${100-k} could not</span></div>`;
+  table('beds',['King County','Number'],[['Shelter beds before',fmt(b.before)],['Shelter beds, 2026',fmt(b.now)],['Homeless people, 2026',fmt(b.people)],['Beds per 100 people',k]])},
+ overdoses(el){const o=D.overdoses,x=[...o.years,2026],v=[...o.deaths,null];
+  const n=o.years.length,z=a=>[...a,null];
+  lines(el,{x,max:1500,ticks:[0,500,1000,1500],right:98,label:'King County overdose deaths rose from 324 in 2015 to 1,340 in 2023, then fell to 914 in 2025. Deaths involving fentanyl rose from 3 to 1,086, then fell to 708.',
+  series:[{v,c:'--ink',lab:{4:['429','',0,-16],8:['1,340','all drugs',0,-30]}},{v:z(o.fentanyl),c:'--o'},{v:z(o.meth),c:'--b'},{v:z(o.heroin),c:'--mute'}],
+  extra:(x,y)=>`<text class="lb" x="${x(10)+4}" y="${y(914)-14}" text-anchor="middle">914</text>${[['Fentanyl',708,4],['Meth',511,10],['Heroin',16,-14]].map(([t,v,k])=>`<text class="lb" x="${x(11)+14}" y="${y(v)+k}">${t}<tspan class="ls" x="${x(11)+14}" dy="18">${v}</tspan></text>`).join('')}<circle class="pt" cx="${x(10)}" cy="${y(914)}" r="6" fill="var(--ink)"/>`+(x(11)?`<circle cx="${x(11)}" cy="${y(o.ytd2026)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`:''),
+  tip:i=>i<n?`${x[i]}\n${fmt(o.deaths[i])} deaths, all drugs\n${fmt(o.fentanyl[i])} fentanyl\n${fmt(o.meth[i])} meth${o.heroin[i]==null?'':`\n${o.heroin[i]} heroin`}`:`2026, to December 11\n${o.ytd2026} deaths, all drugs`});
+  table('overdoses',['Year','All drugs','Fentanyl','Meth','Heroin'],[...o.years.map((y,i)=>[y,fmt(o.deaths[i]),fmt(o.fentanyl[i]),fmt(o.meth[i]),o.heroin[i]??'not read']),['2026, to December 11',o.ytd2026,'','','']])},
+ age(el){el.innerHTML=cols(D.age.map(([l,a,b])=>[l,'',[a,b]]),['--o','--b'],36);table('age',['Age','Living outside','In a shelter'],D.age.map(([l,a,b])=>[l,pct(a),pct(b)]))},
+ family(el){el.innerHTML=`<div class="bars"><h3>People living outside in Seattle who…<span>Share in a 2026 survey</span></h3>${D.family.map(([l,v])=>bar(l,'',v,40)).join('')}</div><div><h3 class="fh">Children living outside with family<span>Under 18, one-night counts in Seattle</span></h3>${cols(D.children.map(([y,v])=>[y,'',[v]]),['--o'],720,fmt,'half')}</div>`;
+  table('family',['Seattle, living outside','Figure'],[...D.family.map(([l,v])=>[l,pct(v)]),...D.children.map(([y,v])=>['Children, '+y,v])])},
+ odwho(el){el.innerHTML=D.odwho.map(([l,v])=>bar(l,'',v,60,pct,l=='Homeless'?'--o':'--mute')).join('');table('odwho',['Housing','Share of deaths'],D.odwho.map(([l,v])=>[l,pct(v)]))},
+ fentstates(el){const f=n=>n.toFixed(1);el.innerHTML=D.fentstates.map(([l,v])=>bar(l,'',v,36,f,l=='Washington'?'--o':'--mute').replace('class="row"',l=='Washington'?'class="row hi"':'class="row"')).join('');table('fentstates',['Place','Fentanyl deaths per 100,000'],D.fentstates.map(([l,v])=>[l,f(v)]))},
+ odcities(el){const f=n=>Math.round(n)+'',k=l=>/Seattle|King/.test(l);el.innerHTML=D.odcities.map(([l,v])=>bar(l,'',v,96,f,k(l)?'--o':'--mute').replace('class="row"',k(l)?'class="row hi"':'class="row"')).join('');table('odcities',['Place','Overdose deaths per 100,000'],D.odcities.map(([l,v])=>[l,v.toFixed(1)]))},
+ needles(el){el.innerHTML=cols(D.needles.map(([y,v])=>[y,'',[v]]),['--b'],8.8e6,n=>(n/1e6).toFixed(1)+'M');table('needles',['Year','Needles handed out'],D.needles.map(([y,v])=>[y,fmt(v)]))},
+ violent(el){const v=D.violent;lines(el,{x:v.years,max:6500,ticks:[0,2000,4000,6000],right:40,label:'Violent crimes rose from 4,773 in 2019 to 5,770 in 2022, then fell to 5,128 in 2025.',series:[{v:v.n,c:'--o',lab:{2:['4,773','',0,30],5:['5,770','',0],8:['5,128','',0,32]}}],tip:i=>`${v.years[i]}\n${fmt(v.n[i])} violent crimes`});
+  table('violent',['Year','Violent crimes'],v.years.map((y,i)=>[y,fmt(v.n[i])]))},
+ map(el){const lab=[['12th and Jackson',D.pins['12th and Jackson']],['Third Avenue',D.pins['Third and Virginia']]];
+  el.innerHTML=`<svg viewBox="0 0 556 966" role="img" aria-label="Map of violent crime in Seattle by neighborhood">${hoods()}${lab.map(([t,[x,y]],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--ink)" stroke="var(--bg)" stroke-width="4"/><text x="${x+(i?-20:20)}" y="${y+(i?-2:12)}" font-size="30" font-weight="600" text-anchor="${i?'end':'start'}">${t}</text>`).join('')}</svg><div><div class="bars slim">${D.top10.map(([n,v])=>bar(title(n),'',v,560,fmt)).join('')}</div><div class="scale">${['under 25','25–74','75–149','150–299','300+'].map((t,i)=>`<span style="--c:${shade([1,50,100,200,400][i])}">${t}</span>`).join('')}</div></div>`;
+  table('map',['Neighborhood','Violent crimes, 2025'],D.top10.map(([n,v])=>[title(n),v]))},
+ corner(el){el.classList.add('solo');const T=[['Downtown core',284,514],['Pioneer Square',281,547],['Chinatown-',316,553],['International District',316,559],['First Hill',318,517],['Central District',368,516],['Beacon Hill',346,578]],[x,y]=D.pins['12th and Jackson'];
+  el.innerHTML=`<svg viewBox="254 488 150 100" style="overflow:hidden" role="img" aria-label="Map of neighborhoods around 12th Avenue and Jackson Street, east of downtown Seattle"><g class="z">${hoods()}</g>${T.map(([t,a,b])=>`<text x="${a}" y="${b}" font-size="5" text-anchor="middle" style="stroke-width:1">${t}</text>`).join('')}<circle cx="${x}" cy="${y}" r="3.4" fill="var(--ink)" stroke="var(--bg)" stroke-width="1"/><text x="${x+6}" y="${y+2}" font-size="7" font-weight="700" style="stroke-width:1.6">12th and Jackson</text></svg>`;
+  table('corner',['Little Saigon, 2025','Offenses'],[['All offenses','1,147'],['12th Avenue, Jackson to Weller','395'],['Monthly average there, 2023','15.7'],['Monthly average there, 2025','32.9']])},
+ camps(el){const c=D.camps,g=(h,sub,k,m,col)=>`<div><h3 class="fh">${h}<span>${sub}</span></h3>${cols(c.years.map((y,i)=>[y,'',[c[k][i]]]),[col],m,fmt,'half')}</div>`;
+  el.innerHTML=g('Fires at camps and in RVs','Fire department, per year','fires',1700,'--o')+g('Shootings linked to homelessness','Police, per year','shots',122,'--o');table('camps',['Seattle',...c.years],[['Fires',...c.fires.map(fmt)],['Shootings',...c.shots]])},
+ victims(el){el.className='viz bars';el.innerHTML=D.victims.map(([y,v])=>bar(y,'',v,340,fmt)).join('');table('victims',['Year','Deaths of homeless people, King County'],D.victims)},
+ feel(el){el.innerHTML=D.feel.map(([l,v])=>bar(l,'',v,100,n=>Math.round(n)+'',l=='Night'?'--o':'--mute')).join('');table('feel',['Fear of crime','Score, 0 to 100'],D.feel)},
+ dropped(el){const T=[['2016','Two places where people could use drugs under supervision','Never opened.','A county task force recommended them, but the city never spent the money'],['2018','A tax on large employers, worth about $47 million a year for housing','Repealed.','The whole council passed it, then voted 7–2 to undo it a month later'],['2021','A ballot measure requiring 2,000 homes or shelter spots and clear parks','Struck down.','A judge took it off the ballot'],['2022','90 more shelter beds and a sobering center in SODO','Cancelled.','Residents of the Chinatown-International District protested'],['2022','A push to house everyone living outside downtown','Ended early.','It stopped after 19 months, far short of its goal'],['2026','1,000 new shelter units in one year','Cut back.','The goal is now 960 by the end of 2027'],['2026','Permits for people living in RVs','Vetoed.','The council passed it and the mayor blocked it']];
+  el.innerHTML=T.map(([y,a,b,c])=>`<div><b>${y}</b><p class="w">${a}</p><p><b>${b}</b> ${c}</p></div>`).join('')},
+ sweeps(el){el.innerHTML=cols(D.sweeps.map(([y,v])=>[y,'',[v]]),['--o'],880,n=>n==800?'about 800':fmt(n));table('sweeps',['Year','Camp removals'],D.sweeps.map(([y,v])=>[y,v==800?'about 800':v]))},
+ percap(el){el.classList.add('stk');const f=n=>Math.round(n)+'';el.innerHTML=D.percap.map(([l,o,t])=>`<div class="row${/Seattle|King/.test(l)?' hi':''}"><span>${l}</span><span class="tr"><i data-tip="${l}: ${f(o)} outside" style="--w:${o/165*100}%;--c:var(--o)"></i><i data-tip="${l}: ${f(t-o)} in a shelter" style="--w:${(t-o)/165*100}%;--c:var(--b)"></i><b>${f(t)}</b></span></div>`).join('');
+  table('percap',['Place','Outside per 10,000','All homeless per 10,000'],D.percap.map(([l,o,t])=>[l,o.toFixed(1),t.toFixed(1)]))},
+ trend(el){const W=200,H=100,x=i=>i/10*W,y=v=>H-v/90*H;
+  el.innerHTML=D.trend.map(([n,v,g])=>{const seg=[v.slice(0,6).map((q,i)=>[i,q]),v.slice(7).map((q,i)=>[i+7,q])],k=n=='King County';
+   return `<div><h3>${n}<b>${Math.round(v[10])}</b></h3><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${n}: ${v[0]} in 2015, ${v[10]} in 2025">${[0,45,90].map(t=>`<line class="gl" x1="0" x2="${W}" y1="${y(t)}" y2="${y(t)}" vector-effect="non-scaling-stroke"/>`).join('')}${seg.map(s=>`<path d="M${s.map(([i,q])=>x(i)+' '+y(q)).join('L')}" fill="none" stroke="var(${k?'--o':'--b'})" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</svg><div class="foot"><span>2015</span><span>${sign(g)} since 2022</span></div></div>`}).join('');
+  table('trend',['People outside per 10,000','2015','2019','2022','2025','Change in the count since 2022'],D.trend.map(([n,v,g])=>[n,v[0],v[4],v[7],v[10],sign(g)]))},
+ need(el){el.innerHTML=D.need.map(([l,s,v],i)=>bar(l,s,v,50000,fmt,i?'--mute':'--o')).join('');table('need',['Income group','Share of typical income','Homes needed'],D.need.map(([l,s,v])=>[l,s,fmt(v)]))},
+ programs(el){el.innerHTML=D.programs.map(([l,s,v])=>bar(l,s,v,32000,fmt,'--b')).join('');table('programs',['Program','Homes or households'],D.programs.map(([l,s,v])=>[l,fmt(v)]))},
+ money(el){const f=n=>'$'+Math.round(n)+'M';el.innerHTML=D.money.map(([l,s,v])=>bar(l,s,v,420,f,/part of/.test(s)?'--mute':'--b')).join('');table('money',['Budget','Millions of dollars'],D.money.map(([l,s,v])=>[l,v.toFixed(1)]))},
+ pipeline(el){el.innerHTML=cols(D.pipeline.map(([l,s,v])=>[l,s,[v]]),['--b'],440,fmt);table('pipeline',['Opening','Units'],D.pipeline.map(([l,s,v])=>[l+' '+s,v]))},
+ unitcost(el){const f=n=>'$'+n.toLocaleString('en-US');el.innerHTML=D.unitcost.map(([l,s,v],i)=>bar(l,s,v,75000,f,i==1?'--o':'--mute')).join('');table('unitcost',['Type','Cost per year'],D.unitcost.map(([l,s,v])=>[l+', '+s,f(v)]))},
+ yearly(el){const f=n=>'$'+n.toLocaleString('en-US'),c=['--mute','--b','--o','--b','--o'];el.innerHTML=D.yearly.map(([l,s,v],i)=>bar(l,s,v,69000,f,c[i])).join('')+'<div class="key"><span style="--c:var(--b)">A home</span><span style="--c:var(--o)">Shelter</span></div>';table('yearly',['Option','Cost per year'],D.yearly.map(([l,s,v])=>[l+', '+s,f(v)]))},
+ money37(el){const f=n=>'$'+n.toFixed(1)+'M';el.classList.remove('bars');el.innerHTML=`<div class="stack">${D.money37.map(([l,s,v],i)=>`<i data-tip="${l}: ${f(v)}" style="--w:${v};--c:var(${i?'--b':'--o'})">${f(v)}</i>`).join('')}</div><div class="legend">${D.money37.map(([l,s,v])=>`<span style="--w:${v}">${l}<small>${s}</small></span>`).join('')}</div>`;table('money37',['Source','Millions of dollars'],D.money37.map(([l,s,v])=>[l,v.toFixed(1)]))},
+ crime(el){el.innerHTML=D.crime.map(([l,s,v])=>div(l,s,v,40)).join('');table('crime',['Seattle','2024 to 2025'],D.crime.map(([l,,v])=>[l,sign(v)]))},
+ third(el){const t=D.third,k=Math.round(t.asked*t.pct/100);el.innerHTML=units(t.asked,23,25,38,(i,x,y)=>person(x,y,'var(--ink)',i<k?1:.2),`About ${k} of ${t.asked} people feel safe`);
+  table('third',['Third Avenue survey','People'],[['Asked',t.asked],['Feel safe, about',k]])},
+ downtown(el){el.innerHTML=`<div class="bars ref" style="--r:${.84*100/125}">${D.downtown.map(([l,s,v])=>bar(l,s,v,125,pct,v<90?'--o':'--b')).join('')}</div>`;
+  table('downtown',['Downtown','Share of 2019'],D.downtown.map(([l,s,v])=>[l,pct(v)]))},
+ tried(el){const T=[[2015,'City and county declare a homelessness emergency',''],[2020,'County sales tax starts buying hotels for housing',''],[2021,'','State Supreme Court strikes down the drug possession law'],[2022,'City and county hand homeless services to a new regional authority','New city team speeds up tent removals'],[2023,'Voters pass $970 million for housing and $1.25 billion for crisis centers','City makes public drug use a misdemeanor'],[2024,'','City lets judges ban people from drug areas'],[2026,'City plans 960 shelter units by the end of 2027','90-day police push at 12th and Jackson in Little Saigon']];
+  el.style.setProperty('--n',T.length);
+  el.innerHTML=T.map(([y,a,b],i)=>`<div class="g">${a?`<div class="it" style="--i:${i+1};--r:1;--c:var(--b)">${a}</div>`:''}<div class="yr" style="--i:${i+1};--r:2">${y}</div>${b?`<div class="it dn" style="--i:${i+1};--r:3;--c:var(--o)">${b}</div>`:''}</div>`).join('')},
+ removals(el){const g=(h,d,max)=>`<h3>${h}</h3>`+d.map(([l,v],i)=>bar(l,'',v,max,fmt,h[0]=='T'?'--o':'--b')).join('');
+  el.innerHTML=`${g('Tents the city removed, January to August',D.tents,3500)}<div style="height:14px"></div>${g('People the same city team got into shelter, January to June',D.enrolled,3500)}`;
+  table('removals',['Measure','2025','2026'],[['Tents removed, January to August',...D.tents.map(t=>fmt(t[1]))],['Moved into shelter, January to June',...D.enrolled.map(t=>fmt(t[1]))]])},
+ patrol(el){el.innerHTML=D.patrol.map(([l,t,n])=>`<div class="row"><span>${l}<small>${t}</small></span><span class="cops"><svg viewBox="0 0 ${n*26} 32" style="width:${n*10.5}%" role="img" aria-label="${n} officers">${Array.from({length:n},(_,i)=>person(i*26,2,'var(--o)')).join('')}</svg><b>${n}</b></span></div>`).join('');
+  table('patrol',['2026','Officers assigned'],D.patrol.map(([l,t,n])=>[l+', '+t,n]))},
+ arrests(el){el.innerHTML=`<h3>Arrests for drug use or possession</h3>${D.arrests.map(([l,v])=>bar(l,'',v,1000,fmt)).join('')}<div style="height:10px"></div><h3>People sent to diversion after an arrest</h3>${D.diverted.map(([l,v],i)=>bar(l,Math.round(v/D.arrests[i][1]*100)+' per 100 arrests',v,1000,fmt,'--b')).join('')}`;
+  table('arrests',['Seattle','2024','2025'],[['Arrests',...D.arrests.map(a=>a[1])],['Diverted after an arrest',...D.diverted.map(a=>a[1])]])},
+ court(el){const c=D.court;el.innerHTML=units(c.cases,24,25,31,(i,x,y)=>`<path d="M${x+1} ${y+1}h12l6 6v19h-18z" fill="${i<c.treated?'var(--b)':i<c.treated+c.warrant?'var(--o)':'var(--mute)'}"/>`,`${c.treated} of ${c.cases} cases led to treatment`)+`<div class="key"><span style="--c:var(--b)">Finished treatment or ordered to get it</span><span style="--c:var(--o)">Stalled on a warrant</span><span style="--c:var(--mute)">Other outcomes, including dismissals</span></div>`;
+  table('court',['Outcome','Cases'],[['Finished treatment or ordered to get it',c.treated],['Stalled on a warrant',c.warrant],['Other',c.cases-c.treated-c.warrant]])},
+ cities(el){el.innerHTML=D.cities.map(([n,a,b])=>{const k=Math.round((b/a-1)*100);return `<div class="row city"><span>${n}<b>${sign(k)}</b></span><span>${[[2024,a,'--mute'],[2026,b,k>0?'--o':'--b']].map(([y,v,c])=>`<span class="tr"><em>${y}</em><i data-tip="${n}, ${y}: ${fmt(v)} people outside" style="--w:${v/7000*100}%;--c:var(${c})"></i><b>${fmt(v)}</b></span>`).join('')}</span></div>`}).join('');
+  table('cities',['City','2024','2026','Change'],D.cities.map(([n,a,b])=>[n,fmt(a),fmt(b),sign(Math.round((b/a-1)*100))]))},
+ wants(el){el.innerHTML=D.wants.map(([l,v])=>bar(l,'',v,50,pct,'--b')).join('');table('wants',['Request','Share'],D.wants.map(([l,v])=>[l,pct(v)]))},
+ housing(el){el.innerHTML=D.housing.map(([l,s,v])=>bar(l,s,v,100,pct,'--b')).join('');table('housing',['Program','Measure','Share'],D.housing.map(([l,s,v])=>[l,s,pct(v)]))},
+ treatment(el){el.innerHTML=``+D.treatment.map(([l,s,v],i)=>bar(l,s,v,100,pct,i?'--mute':'--b')).join('');table('treatment',['Group','In treatment at 30 days'],D.treatment.map(([l,s,v])=>[l+(s?', '+s:''),pct(v)]))},
+ markets(el){el.innerHTML=``+D.markets.map(([l,s,v])=>div(l,s,v,10)).join('');table('markets',['Blocks','Change in violence'],D.markets.map(([l,,v])=>[l,sign(v)]))},
+ dates(el){const T=[['January 2027','The city and county take back 217 contracts from the regional homelessness authority','--b'],['Fall 2027','The City Council votes on the next budget, including shelter money','--o'],['Late 2027','A walk-in crisis center could open at 1145 Broadway on First Hill','--b'],['End of 2027','960 new shelter units are due','--b'],['Early 2028','The next count of homeless people shows whether fewer are outside','--o']];
+  el.style.setProperty('--n',T.length);el.innerHTML=T.map(([y,t],i)=>`<div class="yr" style="--i:${i+1};--r:1">${y}</div><div class="it dn" style="--i:${i+1};--r:2;--c:var(--b);font-size:1.15em">${t}</div>`).join('')},
+};
+for(const el of $$('[data-viz]'))V[el.dataset.viz](el);
+table('outside',['Seattle, 2026','People','Share'],[['Outside','6,232','58%'],['In a shelter','4,533','42%'],['Total','10,765','100%']]);
+table('sleep',['Where people outside sleep','Share'],D.sleep.map(([l,v])=>[l,pct(v)]));
+table('origin',['Last stable home','Share'],D.origin.map(([l,v])=>[l,pct(v)]));
+table('plan',['Seattle','Number'],[['People outside, 2026','6,232'],['Planned new units by end of 2027','960'],['People served per year, city estimate','1,750']]);
+
+/* ---------- dots: 1 dot = 10 people, the same dots on every dot slide ---------- */
+const OUT=Math.round(D.count.outside[2]/10), IN=Math.round(D.count.shelter[2]/10), N=OUT+IN;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i), shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const parts=(ids,p)=>{let k=0,acc=0;return p.map(v=>{acc+=v;const e=Math.round(ids.length*acc/100),g=ids.slice(k,e);k=e;return g})};
+const G={split:[range(0,OUT),range(OUT,N)],sleep:parts(shuffle(range(0,OUT)),D.sleep.map(a=>a[1])),origin:parts(shuffle(range(0,OUT)),D.origin.map(a=>a[1])),plan:[shuffle(range(0,OUT))]};
+const jit=Array.from({length:N},()=>[rnd(),rnd()]), order=shuffle(range(0,N)), delay=Array.from({length:N},()=>rnd()*260);
+const cv=$('#dots'),cx=cv.getContext('2d');
+let P=Array.from({length:N},()=>({x:innerWidth/2,y:innerHeight/2,r:3,a:0,c:[0,0,0]})),raf=0;
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const rgb=v=>{probe.style.color=`var(${v})`;return (getComputedStyle(probe).color.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number)};
+const target=sec=>{const mode=sec.dataset.dots;if(!mode)return P.map(p=>({...p,a:0}));
+  const T=P.map(p=>({...p,a:0})),o=rgb('--o'),b=rgb('--b'),R=$$('.box',sec).map(e=>e.getBoundingClientRect());
+  if(mode=='scatter'){const r=R[0],c=Math.sqrt(r.width*r.height/N),k=Math.max(1,Math.floor(r.width/c)),h=r.height/Math.ceil(N/k),w=r.width/k,ink=rgb('--ink');
+    order.forEach((id,i)=>{T[id]={x:r.left+(N-i<=N%k?(i%k+.15+.7*jit[i][0])*r.width/(N%k):(i%k+.15+.7*jit[i][0])*w),y:r.top+(Math.floor(i/k)+.15+.7*jit[i][1])*h,r:Math.max(1.6,c*.2),a:.92,c:ink}});return T}
+  const g=G[mode];let cell=26;
+  R.forEach((r,j)=>{while(cell>3&&Math.ceil(g[j].length/Math.floor(r.width/cell))*cell>r.height)cell-=.25});
+  R.forEach((r,j)=>{const k=Math.floor(r.width/cell);g[j].forEach((id,i)=>{
+    T[id]={x:r.left+(i%k+.5)*cell,y:r.bottom-(Math.floor(i/k)+.5)*cell,r:cell*.37,a:1,c:mode=='split'&&j==1||mode=='plan'&&i<D.plan.units/10?b:o}})});
+  return T};
+const paint=()=>{const d=devicePixelRatio||1;if(cv.width!=Math.round(innerWidth*d)||cv.height!=Math.round(innerHeight*d)){cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
+  cx.save();cx.beginPath();cx.rect(0,56,innerWidth,innerHeight-116);cx.clip();
+  for(const p of P){if(p.a<.01)continue;cx.globalAlpha=p.a;cx.fillStyle=`rgb(${p.c.map(Math.round)})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}cx.restore()};
+const move=now=>{cancelAnimationFrame(raf);const T=target(slides[cur]);if(now||still.matches){P=T;paint();return}
+  const S=P.map((p,i)=>p.a<.01&&T[i].a>0?{...T[i],y:T[i].y-24,a:0}:p),t0=performance.now(),gone=!slides[cur].dataset.dots,len=gone?250:850;
+  const step=t=>{let busy=false;P=S.map((s,i)=>{const q=T[i],u=Math.max(0,Math.min(1,(t-t0-(gone?0:delay[i]))/len)),e=u<.5?4*u**3:1-((2-2*u)**3)/2;if(u<1)busy=true;
+      return{x:s.x+(q.x-s.x)*e,y:s.y+(q.y-s.y)*e,r:s.r+(q.r-s.r)*e,a:s.a+(q.a-s.a)*e,c:s.c.map((v,k)=>v+(q.c[k]-v)*e)}});paint();if(busy)raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step)};
+
+/* ---------- deck ---------- */
+const nav=$('#chapters');nav.innerHTML=CH.map((c,i)=>`<button data-c="${i}">${c}<i></i></button>`).join('');
+const list=$('#menu div');list.innerHTML=CH.map((c,k)=>`<h3>${c}</h3>`+slides.map((s,i)=>+s.dataset.ch==k?`<button data-i="${i}">${s.id=='third'?'11% of people surveyed on one stretch of Third Avenue feel safe':s.id=='victims'?'25% of homicide victims in Seattle in 2022 were homeless':$('h1,h2',s).textContent}</button>`:'').join('')).join('');
+const go=(i,now)=>{i=Math.max(0,Math.min(slides.length-1,i));if(i===cur)return;
+  if(cur>=0){slides[cur].classList.remove('on');const d=$('.src',slides[cur]);if(d)d.open=false}
+  cur=i;const s=slides[i];s.scrollTop=0;s.classList.add('on');slides.forEach((x,k)=>x.inert=k!==i);
+  document.body.className=(s.dataset.bg||'')+' old';hide();
+  $('#count').textContent=`${i+1} / ${slides.length}`;$('#prev').disabled=!i;$('#next').disabled=i==slides.length-1;
+  $$('button',nav).forEach((b,c)=>{const m=slides.map((x,k)=>k).filter(k=>+slides[k].dataset.ch==c),f=m.filter(k=>k<=i).length/m.length;b.className=+s.dataset.ch==c?'now':'';b.style.setProperty('--p',f*100+'%')});
+  if(location.hash.slice(1)!==s.id)history.replaceState(null,'','#'+s.id);
+  move(now)};
+const tip=$('#tip');
+function show(t,x,y){tip.textContent=t;tip.style.left=Math.max(90,Math.min(innerWidth-90,x))+'px';tip.style.top=Math.max(80,y)+'px';tip.style.opacity=1}
+function hide(){tip.style.opacity=0}
+addEventListener('pointerover',e=>{const m=e.target.closest?.('[data-tip]');if(m){const r=m.getBoundingClientRect();show(m.dataset.tip,r.left+r.width/2,r.top)}});
+addEventListener('pointerout',e=>{if(e.target.closest?.('[data-tip]'))hide()});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(slides.findIndex(s=>s.dataset.ch==b.dataset.c))};
+const menu=$('#menu');$('#all').onclick=()=>menu.showModal();$('#close').onclick=()=>menu.close();
+menu.onclick=e=>{if(e.target===menu)menu.close();const b=e.target.closest('[data-i]');if(b){menu.close();go(+b.dataset.i)}};
+addEventListener('keydown',e=>{if(menu.open||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key,onBtn=/BUTTON|SUMMARY|A/.test(e.target.tagName),d=$('.src',slides[cur]);
+  if(k=='ArrowRight'||k=='PageDown'||k==' '&&!onBtn){e.preventDefault();go(cur+1)}
+  else if(k=='ArrowLeft'||k=='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k=='Home')go(0);else if(k=='End')go(slides.length-1);
+  else if(k=='Escape'&&d)d.open=false;else if(k=='s'&&d)d.open=!d.open});
+let tx=0,ty=0;const mainEl=$('main');
+mainEl.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+mainEl.addEventListener('touchend',e=>{if(e.target.closest('.scroll,.src'))return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)>50&&Math.abs(x)>1.5*Math.abs(y))go(cur+(x<0?1:-1))});
+slides.forEach(s=>s.addEventListener('scroll',()=>{if(s.dataset.dots&&s===slides[cur])move(true)},{passive:true}));
+addEventListener('resize',()=>move(true));
+addEventListener('hashchange',()=>{const i=slides.findIndex(s=>s.id==location.hash.slice(1));if(i>=0)go(i)});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>move(true));
+go(Math.max(0,slides.findIndex(s=>s.id==location.hash.slice(1))));
+document.fonts?.ready.then(()=>move(true));
+}
+</script>
+</body>
+</html>
