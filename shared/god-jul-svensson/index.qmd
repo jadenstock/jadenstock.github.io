@@ -1,0 +1,36 @@
+---
+title: "Christmas Eve with the Svenssons"
+description: "An English and Swedish reading guide to God jul, Svensson."
+toc: false
+search: false
+resources: [guide.pdf, festive.png]
+header-includes: |
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+---
+
+::: {.ai-badge data-level="9" data-model="Codex, KB-Whisper Large, Whisper Large v3 Turbo"}
+I picked the episode, checked a sample and gave feedback on the translation. Codex compared the transcripts, translated the dialogue, researched the jokes and put together the illustrated guide and this post.
+:::
+
+I wanted to follow [the Christmas episode of *Svensson, Svensson*](https://www.youtube.com/watch?v=8tL31g8PV0U) in English and still see what everyone was saying in Swedish. The copy I found on YouTube had no captions.
+
+[**Open the illustrated guide (PDF)**](guide.pdf)
+
+[![](festive.png){fig-alt="A painted wooden horse, a television in a Santa hat and a meatball in Christmas porridge." width="100%"}](guide.pdf)
+
+Click a scene in the opening index to jump to the dialogue. English is on the left, Swedish on the right. The timestamps follow the video. An amber mark means the wording or the speaker is uncertain.
+
+## What got lost in translation
+
+When the kids hear that Donald Duck is about to start, they say *Vi skiter i Kalle Anka!* The first translation was “We don’t care about Donald Duck!”
+
+That sounded a little too polite. Earlier, their dad says *Jag skiter i ungarna* when he’s in a hurry to watch Scooby-Doo. The kids are giving him his own line back. I went with “We don’t give a damn about Donald Duck!”
+
+## How we made it
+
+I recorded the audio from the YouTube tab in Chrome. I could talk in the room without ending up in the transcript. Codex ran KB-Whisper Large and Whisper Large v3 Turbo locally on my Mac and compared the results.
+
+Sometimes a whole joke turned on a word the models heard differently. Toward the end, Uncle Hans says Christmas comes only once a year. Or possibly once a month. I left the disagreement in a note so you can listen for it yourself.
+
+The [guide](guide.pdf) also explains a few things a Swedish audience would have recognized, including why Gustav cares so much about the man introducing the cartoons.

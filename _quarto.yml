@@ -1,8 +1,10 @@
 project:
   type: website
+  post-render: python3 _exclude_shared.py
   render:
     - "*.qmd"
     - "posts/**/*.qmd"
+    - "shared/**/*.qmd"
 
 # Which look the site uses unless you pass --profile.
 # Looks live in themes/*.scss and are selected by _quarto-<name>.yml.
