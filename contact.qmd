@@ -1,0 +1,30 @@
+---
+title: "Contact"
+toc: false
+css: themes/contact.css
+include-after-body: themes/contact.html
+---
+
+Questions, corrections and ideas are welcome. This goes straight to my email.
+
+```{=html}
+<form id="contact-form" class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <!-- This key is public by design: it can only send messages to my inbox. -->
+  <input type="hidden" name="access_key" value="b300db45-0bcc-4f62-b22b-447b194acac8">
+  <input type="hidden" name="subject" value="New message from jadenstock.github.io">
+  <input type="hidden" name="from_name" value="Blog contact form">
+  <input type="checkbox" name="botcheck" class="contact-trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <label for="contact-name">Name</label>
+  <input id="contact-name" type="text" name="name" autocomplete="name" maxlength="100" required>
+
+  <label for="contact-email">Email</label>
+  <input id="contact-email" type="email" name="email" autocomplete="email" maxlength="200" required>
+
+  <label for="contact-message">Message</label>
+  <textarea id="contact-message" name="message" rows="7" maxlength="5000" required></textarea>
+
+  <button type="submit">Send message</button>
+  <p id="contact-status" role="status"></p>
+</form>
+```

@@ -29,6 +29,8 @@ website:
         text: Links
       - href: about.qmd
         text: About
+      - href: contact.qmd
+        text: Contact
       - icon: github
         href: https://github.com/jadenstock
         aria-label: GitHub
