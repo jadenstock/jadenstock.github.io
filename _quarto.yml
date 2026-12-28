@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - chess-blunders/index.html
   post-render: python3 _exclude_shared.py
   render:
     - "*.qmd"

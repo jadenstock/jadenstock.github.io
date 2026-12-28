@@ -15,10 +15,10 @@ include-in-header:
 I asked Codex to write a short post linking to the tool.
 :::
 
-[Open Chess Rewind](https://jadenstock.github.io/chess-blunders/)
+[Open Chess Rewind](https://jadenstock.github.io/chess-rewind/)
 
 I made Chess Rewind to give myself another shot at positions I got wrong. Enter your Lichess or Chess.com username and Stockfish looks through your public games in your browser. It puts you back on the move, just before a mistake.
 
 You can keep trying, get a hint about which piece to move, or see how the best line plays out.
 
-[Try a puzzle without entering a username](https://jadenstock.github.io/chess-blunders/#p=rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR_b_KQkq_-_0_2&l=g2g4). White just played g4. What would you play as Black?
+[Try a puzzle without entering a username](https://jadenstock.github.io/chess-rewind/#p=rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR_b_KQkq_-_0_2&l=g2g4). White just played g4. What would you play as Black?
