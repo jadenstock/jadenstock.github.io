@@ -1,0 +1,25 @@
+---
+title: "MFTE Calculator"
+description: "I made a free tool that shows which income-restricted apartments around Seattle you may qualify for."
+date: 2026-12-28
+categories: [housing, projects]
+image: cover.png
+image-alt: "Map of income-restricted apartment buildings around Seattle from the MFTE Calculator"
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏠</text></svg>">
+    <link rel="canonical" href="https://jadenstock.github.io/posts/mfte-calculator/">
+---
+
+::: {.ai-badge data-level="10" data-model="Claude Opus 5.6"}
+I asked Claude to write a short post linking to the tool.
+:::
+
+[Open the MFTE Calculator](https://mftecalculator.com/)
+
+Many apartment buildings around Seattle set aside units with lower rents for people under an income limit. One of the main programs is called MFTE, short for Multifamily Tax Exemption. The limits depend on your household size and where the building is, so it can be hard to tell what you qualify for.
+
+Enter your household size, income and bedrooms, and the calculator compares you with the 2026 limits. It then maps buildings you may qualify for in Seattle, Shoreline, East King County, Tacoma and Pierce County, and can draft a message asking about open units.
+
+It's a guide, not a final answer. Being listed doesn't mean a unit is open, and each building does its own income check.
