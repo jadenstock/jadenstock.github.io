@@ -1,0 +1,24 @@
+---
+title: "Chess Rewind"
+description: "I made a free tool that turns mistakes from your Lichess or Chess.com games into chess puzzles."
+date: 2026-12-27
+categories: [chess, projects]
+image: cover.png
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⏪</text></svg>">
+    <link rel="canonical" href="https://jadenstock.github.io/posts/chess-rewind/">
+---
+
+::: {.ai-badge data-level="10" data-model="GPT-6 (Codex)"}
+I asked Codex to write a short post linking to the tool.
+:::
+
+[Open Chess Rewind](https://jadenstock.github.io/chess-blunders/)
+
+I made Chess Rewind to give myself another shot at positions I got wrong. Enter your Lichess or Chess.com username and Stockfish looks through your public games in your browser. It puts you back on the move, just before a mistake.
+
+You can keep trying, get a hint about which piece to move, or see how the best line plays out.
+
+[Try a puzzle without entering a username](https://jadenstock.github.io/chess-blunders/#p=rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR_b_KQkq_-_0_2&l=g2g4). White just played g4. What would you play as Black?
