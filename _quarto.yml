@@ -2,6 +2,8 @@ project:
   type: website
   resources:
     - chess-blunders/index.html
+    - games/word-ladder/index.html
+    - games/word-ladder/preview.png
   post-render: python3 _exclude_shared.py
   render:
     - "*.qmd"
@@ -25,6 +27,8 @@ website:
     right:
       - href: blog.qmd
         text: Writing
+      - href: games.qmd
+        text: Games
       - href: ai.qmd
         text: AI use
       - href: links.qmd

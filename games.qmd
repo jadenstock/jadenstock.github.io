@@ -1,0 +1,22 @@
+---
+title: "Games"
+description: "Free browser games by Jaden Stock: an adaptive GRE vocabulary game and chess puzzles made from your own games. No sign-up needed."
+toc: false
+image: games/word-ladder/preview.png
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+    <link rel="canonical" href="https://jadenstock.github.io/games.html">
+---
+
+## [Word Ladder](/games/word-ladder/)
+
+[![](games/word-ladder/preview.png){width=420 fig-align="left" fig-alt="A Word Ladder question beside a ladder of ten levels"}](/games/word-ladder/)
+
+A GRE vocabulary game that gets harder when you're right and easier when you're wrong, until you're getting about half the words right. It has pronunciations, word-root hints and review for the words you miss.
+
+## [Chess Rewind](/chess-rewind/)
+
+[![](posts/chess-rewind/cover.png){width=420 fig-align="left" fig-alt="A Chess Rewind puzzle"}](/chess-rewind/)
+
+Chess puzzles made from the mistakes in your own Lichess or Chess.com games.
