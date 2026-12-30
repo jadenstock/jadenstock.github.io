@@ -1,0 +1,58 @@
+---
+title: "What Seattle promised, and what it built"
+description: "Cost and schedule timelines for 36 Seattle public projects, from the seawall to the West Seattle Bridge, and why most cost more than first budgeted."
+date: 2026-12-30
+categories: [seattle, data]
+image: cover.png
+image-alt: "Bar chart of how much the cost of nine Seattle projects changed from first budget to latest figure"
+toc: false
+resources:
+  - report/**
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏗️</text></svg>">
+    <link rel="canonical" href="https://jadenstock.github.io/posts/seattle-capital-projects/">
+format:
+  html:
+    css: post.css
+---
+
+::: {.ai-badge data-level="9" data-model="Claude Opus 5.6, lighter Claude models, Codex"}
+Claude and Codex found and read the records, wrote the text and built the pages. A second AI reader checked almost every claim against its source. The author set the direction, asked for the project pages and the study of causes, and gave comments along the way.
+:::
+
+How do Seattle's big public projects turn out against what was first promised? This report follows 36 of them, including the waterfront, the seawall, the West Seattle Bridge and the new bus lines. Each has a page showing how its cost and finish date moved, the reasons given, the key decisions and what is still unknown.
+
+::: {.go}
+[Browse all 36 projects](report/projects.html){.main} [Read the main story](report/story.html)
+:::
+
+[![](cover.png){fig-alt="Bar chart of how much the cost of nine Seattle projects changed from first budget to latest figure"}](report/projects.html)
+
+## What it found
+
+- **Most cost more.** Of 33 projects with costs that can be compared, 27 rose more than 5% over their first budget. The median change was +58%.
+- **The dates slipped.** All 27 projects with finish dates that can be compared moved later. Some of those dates are still forecasts.
+- **Reasons are hard to find.** For 18 projects, the biggest increase first turned up as a new total in a yearly city plan. For 12 of those, the search found no reason in the plan.
+
+**These are not typical city projects.** Most were picked because they drew attention, and four were added because their costs had jumped. Across 126 one-off projects in the city's yearly plans, the median change was only +4%.
+
+## More ways in
+
+- [What drives cost and delay](report/causes.html), with the causes counted
+- [All the projects side by side](report/compare.html)
+- [How 25 finished construction contracts turned out](report/contracts.html)
+
+## Where the data comes from
+
+Most figures come from the city's yearly capital plans, council records, project reports and federal documents. News stories fill some gaps. Every project page links its sources and gives page numbers where there are any.
+
+Costs are not adjusted for inflation. A first budget can be anything from a rough guess to a nearly finished design, so the [comparison](report/compare.html) says where each one came from and marks where the work itself changed.
+
+### What's missing
+
+- The final cost of most finished projects
+- The outside review of the seawall, and how the lawsuit over Pier 58 ended
+- The outside cost reviews the city requires on projects over $50 million
+
+Spotted a mistake, or have one of these records? [Send a note](/contact.qmd).
