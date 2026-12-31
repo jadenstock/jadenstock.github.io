@@ -58,7 +58,7 @@ details{margin:24px 0 0 96px}
 summary{cursor:pointer;font-weight:600}
 #missed{padding:0;list-style:none}#missed li{padding:9px 0;border-bottom:1px solid var(--line)}
 #missed span{color:var(--soft)}
-.about{margin:36px 0 0 96px;border-top:1px solid var(--line);padding-top:20px;max-width:62ch}.about h2{font-size:1.1rem;margin:0 0 8px}.about details{margin:20px 0}.about a{color:inherit}
+.about{margin:36px 0 0 96px;border-top:1px solid var(--line);padding-top:20px;max-width:62ch}.about h2{font-size:1.1rem;margin:0 0 8px}.about summary h2{display:inline;font-size:inherit;margin:0}.about details{margin:12px 0}.about a{color:inherit}
 #fbform label{display:block;margin:12px 0 4px;font-size:.92rem}#fbform textarea,#fbform input[type=email]{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:9px 11px}
 #hint{margin:14px 0 6px}#hint summary{font-weight:400;font-size:.95rem;color:var(--soft)}
 #roots{list-style:none;margin:8px 0 0;padding:0}#roots li{padding:3px 0}
@@ -124,11 +124,12 @@ header{margin-bottom:10px;align-items:center}header .tag{display:none}
 <details><summary id="missedTitle"></summary><ul id="missed"></ul></details>
 </div>
 <section class="about">
-<h2>How it works</h2>
+<details id="how"><summary><h2>How it works</h2></summary>
 <p>Word Ladder has 1,215 words, from everyday ones like "fragile" to rarities like "absquatulate", sorted into 10 levels. You pick a word's meaning, find the word for a definition, or complete a sentence. </p>
 <p>In climb mode, you have 3 hearts to get up 10 floors of harder and harder words. A full climb is 30 words or fewer. Words you miss come back as ghosts, and beating one wins back a heart. You can take a short entry test to start higher. Between floors you choose your route and pick up powers.</p>
 <p>In practice mode, right answers move you up and wrong ones move you down, until you're getting about half of the new words right. Words you miss come back until you've got them right twice. If you're stuck, open the hint to see the Latin, Greek or other roots. A right answer with a hint moves you up half as far.</p>
 <p>Your progress is saved only in this browser. The words, levels, pronunciations and origins were written with AI and may contain mistakes, so check a dictionary before relying on one.</p>
+</details>
 <details id="fb"><summary>Send feedback or report a mistake</summary>
 <form id="fbform" action="https://api.web3forms.com/submit" method="POST">
 <!-- Public by design: this key can only send messages to the site owner's inbox. -->
