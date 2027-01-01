@@ -19,7 +19,7 @@ Roll 12 letter dice and use every one in a single connected crossword. Every rol
 
 [![](games/color-guessor/preview.png){width=420 fig-align="left" fig-alt="A color wheel with a pin on the guess and a ring on the real color"}](/games/color-guessor/)
 
-Find a named color on the color wheel. Read a name, drop a pin and score by how close you land. Choose from nine sets, including 1821 and 1912 color dictionaries, garden flowers and traditional Japanese colors. Five rounds, and it works on phones.
+Find a named color on the color wheel. Read a name, drop a pin and score by how close you land. Choose from nine sets of names, or explore the wheel like a map to see what people call each color. Five rounds, and it works on phones.
 
 ## [Word Ladder](/games/word-ladder/)
 

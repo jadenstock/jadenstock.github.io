@@ -60,6 +60,10 @@ for key, skip in (("ridgway", GRADED), ("xkcd", XKCD_SKIP)):
             name = clean(c["name"])
             out[key].append([name[0].upper() + name[1:] if key == "xkcd" else name, c["hex"]])
 
+# Explore mode shows what people really say, so it gets xkcd's whole list (rarest first), minus the crude names.
+CRUDE = re.compile(r"shit|poo|puke|vomit|snot|booger|piss|barf|diarrhea", re.I)
+out["xkcdAll"] = [[clean(c["name"])[0].upper() + clean(c["name"])[1:], c["hex"]] for c in lists["xkcd"] if not CRUDE.search(c["name"])]
+
 def title(s):
     return re.sub(r"(^|[\s(-])([a-zà-ÿ])", lambda m: m[1] + m[2].upper(), s)
 
