@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.web3forms.com/submit; base-uri 'none'; form-action https://api.web3forms.com/submit">
+<title>Crossroll – Roll letter dice, build a crossword</title>
+<meta name="description" content="A free letter dice game. Roll 12 dice and use every letter in one connected crossword. Every roll can be solved. Play in your browser, no sign-up.">
+<link rel="canonical" href="https://jadenstock.github.io/games/crossroll/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jadenstock.github.io/games/crossroll/">
+<meta property="og:title" content="Crossroll">
+<meta property="og:description" content="Roll 12 letter dice and use every one in a single crossword. Every roll can be solved.">
+<meta property="og:image" content="https://jadenstock.github.io/games/crossroll/preview.png">
+<meta property="og:image:alt" content="Letter dice spelling WORDS, ROLL and DICEY in a small crossword on a green board.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crossroll",
+  "url": "https://jadenstock.github.io/games/crossroll/",
+  "image": "https://jadenstock.github.io/games/crossroll/preview.png",
+  "description": "A free game about building one crossword from a roll of letter dice.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "author": {"@type": "Person", "name": "Jaden Stock", "url": "https://jadenstock.github.io/"}
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+<style>
+:root{
+  --page:#f7c843; --ink:#17332c; --felt:#1d5a4b; --felt-line:#3f8573; --tray:#144438;
+  --die:#fffdf6; --die-edge:#d3cdb9; --good:#c9f2b4; --good-edge:#8cc470; --good-ink:#184a1c;
+  --bad:#ffd3c9; --bad-edge:#e08c7a; --bad-ink:#a3230f;
+  --cell:min(calc((100vh - 118px)/11), calc((100vw - 420px)/13), 66px);
+  --round:"Arial Rounded MT Bold","SF Pro Rounded","Nunito",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--page);color:var(--ink);font:500 15px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.wrap{width:max-content;max-width:100%;margin:0 auto;padding:16px 20px 20px}
+header{display:flex;align-items:center;gap:20px;height:48px;margin-bottom:12px}
+h1{font:400 30px/1 var(--round);margin:0;letter-spacing:-.02em}
+.seg{display:flex;background:#0000001a;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:5px 13px;border-radius:8px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.time{margin-left:auto;font:400 28px/1 var(--round);font-variant-numeric:tabular-nums}
+.link{border:0;background:none;padding:6px 2px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+main{display:flex;gap:20px;align-items:stretch}
+
+.board{position:relative;display:grid;grid-template:repeat(11,var(--cell))/repeat(13,var(--cell));background:var(--felt);border-radius:14px;padding:8px;flex:none;justify-content:center;touch-action:none}
+.cell{position:relative;box-shadow:inset 0 0 0 .5px var(--felt-line)}
+.cell.over{background:#ffffff2e}
+.cell.cursor::before{content:"";position:absolute;inset:2px;border:3px solid var(--page);border-radius:22%;z-index:3;pointer-events:none}
+.cell.cursor::after{content:"";position:absolute;z-index:4;border:6px solid transparent;pointer-events:none}
+.cell.cursor.across::after{border-left-color:var(--page);border-right:0;left:100%;top:calc(50% - 6px)}
+.cell.cursor.down::after{border-top-color:var(--page);border-bottom:0;top:100%;left:calc(50% - 6px)}
+
+.die{position:absolute;inset:3px;border:0;padding:0;border-radius:20%;background:var(--die);box-shadow:0 3px 0 var(--die-edge),0 5px 7px #0003;
+  font:400 calc(var(--cell)*.56)/1 var(--round);text-transform:uppercase;color:var(--ink);display:grid;place-items:center;touch-action:none;cursor:grab;transition:background .15s,color .15s,box-shadow .15s}
+.die.good{background:var(--good);color:var(--good-ink);box-shadow:0 3px 0 var(--good-edge),0 5px 7px #0003}
+.die.bad{background:var(--bad);color:var(--bad-ink);box-shadow:0 3px 0 var(--bad-edge),0 5px 7px #0003}
+.die.sel{outline:3px solid var(--page);outline-offset:1px}
+.die.drag{z-index:50;cursor:grabbing;box-shadow:0 14px 22px #0006;pointer-events:none;transition:none}
+.die.rolling{visibility:hidden}
+.scene{position:absolute;inset:3px;perspective:500px;z-index:5;pointer-events:none}
+.cube{position:absolute;inset:0;transform-style:preserve-3d}
+.cube i{position:absolute;inset:0;border-radius:16%;background:var(--die);box-shadow:inset 0 0 0 2px var(--die-edge);display:grid;place-items:center;font:400 calc(var(--cell)*.56)/1 var(--round);text-transform:uppercase}
+
+aside{width:330px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tray{background:var(--tray);border-radius:14px;padding:14px;display:grid;grid-template-columns:repeat(4,var(--cell));gap:6px;justify-content:center}
+.slot{position:relative;height:var(--cell);border-radius:20%;background:#0002}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{border:2px solid var(--ink);background:none;border-radius:10px;padding:8px 10px;font-weight:600}
+.btn:hover{background:#0000000f}
+.btn.main{grid-column:1/-1;background:var(--ink);color:#fff;font:400 19px/1.3 var(--round);padding:12px}
+.btn.main:hover{background:#0d231d}
+.btn:disabled{opacity:.4;cursor:default}
+.status{font-weight:600;font-size:17px;min-height:50px;margin:0;line-height:1.4}
+.words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font:400 17px/1.4 var(--round);text-transform:uppercase}
+.words .no{color:#a3230f;text-decoration:line-through;text-decoration-thickness:2px}
+.foot{margin-top:auto;font-size:14px;display:flex;flex-direction:column;gap:6px}
+.foot label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.foot input{accent-color:var(--ink);width:16px;height:16px;margin:0}
+dialog{border:0;border-radius:16px;padding:26px 28px;max-width:460px;background:#fffdf6;color:var(--ink)}
+dialog::backdrop{background:#17332c99}
+dialog h2{font:400 24px/1.2 var(--round);margin:0 0 10px}
+dialog p,dialog li{margin:0 0 8px}
+dialog ul{padding-left:20px;margin:0 0 18px}
+dialog .btn{width:100%}
+
+footer{max-width:700px;margin:44px 0 30px;line-height:1.55;-webkit-user-select:text;user-select:text}
+footer h2{font:400 21px/1.25 var(--round);margin:26px 0 6px}
+footer p{margin:0 0 10px}
+footer a{color:inherit}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+#feedback-form{display:grid;gap:8px;max-width:500px}
+#feedback-form :is(textarea,input:not([type=checkbox])){font:inherit;width:100%;color:var(--ink);background:#fffdf6;border:2px solid var(--ink);border-radius:10px;padding:10px}
+#feedback-form .btn{justify-self:start;grid-column:auto;padding:9px 20px}
+
+@media (max-width:860px){
+  :root{--cell:min(calc((100vw - 50px)/13),50px)}
+  .wrap{padding:10px 8px 20px}
+  header{gap:12px;flex-wrap:wrap;height:auto}
+  h1{font-size:24px}.time{font-size:22px}
+  main{flex-direction:column;gap:12px}
+  aside{width:auto}
+  .tray{--cell:min(calc((100vw - 90px)/6),52px);grid-template-columns:repeat(6,var(--cell));padding:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Crossroll</h1>
+    <div class="seg" role="group" aria-label="Number of dice">
+      <button data-size="8">8 dice</button><button data-size="12">12 dice</button>
+    </div>
+    <button class="link" id="help">How to play</button>
+    <div class="time" id="time" aria-label="Time">0:00</div>
+  </header>
+  <main>
+    <div class="board" id="board"></div>
+    <aside>
+      <div class="tray" id="tray"></div>
+      <div class="btns">
+        <button class="btn main" id="roll">Roll the dice</button>
+        <button class="btn" id="shuffle">Shuffle tray</button>
+        <button class="btn" id="clear">Clear board</button>
+        <button class="btn" id="hint">Hint</button>
+        <button class="btn" id="solve">Show a solution</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <ul class="words" id="words"></ul>
+      <div class="foot">
+        <label><input type="checkbox" id="live"> Check words as I go</label>
+        <div id="stats"></div>
+      </div>
+    </aside>
+  </main>
+  <footer>
+    <h2>How do you play?</h2>
+    <p>Roll the letter dice, then arrange all of them into one connected crossword. Words run across or down, need at least 3 letters and have to be in the dictionary. Drag the dice, or pick a square and type. The 8-dice game is a shorter warm-up.</p>
+    <h2>Can every roll be solved?</h2>
+    <p>Yes. Before you see a roll, the game finds a full solution for it using common words, and rolls again if it can’t. Hint names a word from that solution. There are usually other answers too, and any valid crossword wins.</p>
+    <h2>Which words count?</h2>
+    <p>The public domain ENABLE word list, used by many word games, plus a few newer words like “podcast”. Solutions are drawn from a <a href="https://github.com/first20hours/google-10000-english">list of common English words</a>. Your best times are saved in this browser only.</p>
+    <details id="feedback">
+      <summary>Send feedback</summary>
+      <form id="feedback-form" action="https://api.web3forms.com/submit" method="post">
+        <!-- This key is public by design: it can only send messages to my inbox. -->
+        <input type="hidden" name="access_key" value="b300db45-0bcc-4f62-b22b-447b194acac8">
+        <input type="hidden" name="subject" value="Crossroll feedback">
+        <input type="hidden" name="from_name" value="Crossroll">
+        <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+        <label for="message">What could be better?</label>
+        <textarea id="message" name="message" rows="4" required maxlength="5000"></textarea>
+        <label for="reply">Email (optional, if you’d like a reply)</label>
+        <input id="reply" type="email" name="email" autocomplete="email" maxlength="200">
+        <span>Web3Forms sends your feedback to Jaden. No game data is attached.</span>
+        <button type="submit" class="btn main">Send feedback</button>
+        <span role="status" id="feedback-status"></span>
+      </form>
+    </details>
+    <p><a href="/games.html">More games</a> by <a href="/">Jaden Stock</a>. Inspired by the dice game Q-Less, and not affiliated with it.</p>
+  </footer>
+</div>
+<dialog id="rules">
+  <h2>Use every die in one crossword</h2>
+  <ul>
+    <li>Words read across or down and have at least 3 letters.</li>
+    <li>Everything has to connect, and every run of letters has to be a word.</li>
+    <li>Every roll has at least one solution.</li>
+  </ul>
+  <p><b>Mouse or touch:</b> drag dice onto the board. Double-click a die to send it back.</p>
+  <p><b>Keyboard:</b> click a square and type. Arrow keys move and turn, Backspace takes a die back, and Shift + arrows slides the whole crossword.</p>
+  <form method="dialog"><button class="btn main">Got it</button></form>
+</dialog>
+<script type="text/plain" id="common">@@COMMON@@</script>
+<script type="text/plain" id="dict">@@DICT@@</script>
+<script>
+@@SOLVER@@
+const $ = id => document.getElementById(id);
+const R = 11, C = 13, MIN = 3;
+const DICT = new Set($('dict').textContent.trim().split(/\s+/));
+const COMMON = $('common').textContent.trim().split(/\s+/);
+const CONS = ['mmllby', 'vfgkpp', 'hhnnrr', 'dfrllw', 'rrdlgg', 'xkbszn', 'whhttp', 'ccbtjd', 'ccmtts'];
+const VOWEL = ['oiinny', 'aeiouu', 'aaeeoo'];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem('crossroll.' + k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('crossroll.' + k, JSON.stringify(v)); } catch {} }
+};
+let size = store.get('size', 12), dice = [], solution = null, cursor = null, dir = 'across', sel = null;
+let secs = 0, state = 'rolling', hinted = false, hints = [], hintAt = 0, note = '', rollId = 0;
+$('live').checked = store.get('live', true);
+
+const cells = [], slots = [];
+for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+  const e = document.createElement('div'); e.className = 'cell'; e.dataset.r = r; e.dataset.c = c;
+  $('board').append(e); cells.push(e);
+}
+const cellAt = (r, c) => cells[r * C + c];
+const inside = (r, c) => r >= 0 && c >= 0 && r < R && c < C;
+const dieAt = (r, c) => dice.find(d => d.on && d.r === r && d.c === c);
+const mix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = s => Math.floor(Math.random() * s.length);
+
+/* ---------- moving dice ---------- */
+function toTray(d) {
+  if (!d.on) return;
+  const used = new Set(dice.filter(x => !x.on).map(x => x.slot));
+  d.on = false; d.slot = slots.findIndex((_, i) => !used.has(i));
+}
+function put(d, r, c) {
+  const o = dieAt(r, c);
+  if (o === d) return;
+  if (o) { if (d.on) { o.r = d.r; o.c = d.c; } else { o.on = false; o.slot = d.slot; } }
+  d.on = true; d.r = r; d.c = c; d.placed = performance.now();
+}
+/* Re-parent the dice, then slide each from where it was. */
+function draw(skip) {
+  const from = new Map(dice.map(d => [d, d.el.getBoundingClientRect()]));
+  for (const d of dice) {
+    const home = d.on ? cellAt(d.r, d.c) : slots[d.slot];
+    if (d.el.parentNode !== home) home.append(d.el);
+  }
+  if (!calm) for (const d of dice) {
+    const a = from.get(d), b = d.el.getBoundingClientRect();
+    if (d === skip || !a.width || (Math.abs(a.x - b.x) < 1 && Math.abs(a.y - b.y) < 1)) continue;
+    d.el.animate([{ transform: `translate(${a.x - b.x}px,${a.y - b.y}px)`, zIndex: 20 }, { transform: 'none', zIndex: 20 }], { duration: 190, easing: 'cubic-bezier(.2,.8,.3,1)' });
+  }
+  check();
+}
+
+/* ---------- reading the board ---------- */
+function readRuns(list) {
+  const g = new Map(list.map(d => [d.r * 100 + d.c, d])), runs = [];
+  for (const d of list) for (const [dr, dc] of [[0, 1], [1, 0]]) {
+    if (g.has((d.r - dr) * 100 + d.c - dc)) continue;
+    const run = [];
+    for (let r = d.r, c = d.c, x; (x = g.get(r * 100 + c)); r += dr, c += dc) run.push(x);
+    if (run.length > 1) { const w = run.map(x => x.l).join(''); runs.push({ w, run, ok: w.length >= MIN && DICT.has(w) }); }
+  }
+  return runs;
+}
+function joined(list) {
+  if (!list.length) return false;
+  const seen = new Set([list[0]]), q = [list[0]];
+  while (q.length) { const a = q.pop(); for (const b of list) if (!seen.has(b) && Math.abs(a.r - b.r) + Math.abs(a.c - b.c) === 1) { seen.add(b); q.push(b); } }
+  return seen.size === list.length;
+}
+function check() {
+  const on = dice.filter(d => d.on), runs = readRuns(on), bad = runs.filter(x => !x.ok), live = $('live').checked;
+  const show = live || state === 'won' || state === 'shown';
+  for (const d of dice) {
+    const mine = runs.filter(x => x.run.includes(d));
+    d.el.classList.toggle('good', show && mine.length > 0 && mine.every(x => x.ok));
+    d.el.classList.toggle('bad', show && mine.some(x => !x.ok));
+    d.el.classList.toggle('sel', d === sel);
+    d.el.setAttribute('aria-label', d.l.toUpperCase() + (d.on ? ', on board' : ', in tray'));
+  }
+  cells.forEach(e => e.classList.remove('cursor', 'across', 'down'));
+  if (cursor) cellAt(cursor.r, cursor.c).classList.add('cursor', dir);
+  $('words').replaceChildren(...runs.map(x => { const li = document.createElement('li'); li.textContent = x.w; if (show && !x.ok) li.className = 'no'; return li; }));
+
+  const left = dice.length - on.length;
+  if (state === 'playing' && !left && !bad.length && joined(on)) return win();
+  let s = note;
+  if (!s && state === 'playing') {
+    if (!on.length) s = matchMedia('(pointer: coarse)').matches ? 'Drag dice onto the board, or tap a square and then tap dice.' : 'Drag dice onto the board, or click a square and type.';
+    else if (left) s = `${left} ${left === 1 ? 'die' : 'dice'} left to place.`;
+    else if (!live) s = 'Every die is placed, but it isn’t solved yet.';
+    else if (bad.length) { const b = bad[0].w; s = b.length < MIN ? `${b.toUpperCase()} is too short. Words need 3 letters.` : `${b.toUpperCase()} isn’t in the dictionary.`; }
+    else s = 'Good words. Now connect them all.';
+  }
+  $('status').textContent = s;
+  for (const id of ['shuffle', 'clear', 'hint', 'solve']) $(id).disabled = state !== 'playing';
+}
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+function stats() {
+  const s = store.get('stats' + size, { solved: 0, best: null });
+  $('stats').textContent = s.solved ? `${size} dice: ${s.solved} solved` + (s.best != null ? `, best time ${fmt(s.best)}` : '') : `No ${size}-dice rolls solved yet.`;
+}
+function win() {
+  state = 'won'; cursor = sel = null;
+  const s = store.get('stats' + size, { solved: 0, best: null });
+  s.solved++;
+  const best = !hinted && (s.best == null || secs < s.best);
+  if (best) s.best = secs;
+  store.set('stats' + size, s); stats();
+  note = `Solved in ${fmt(secs)}${hinted ? ', with a hint' : ''}.${best && s.solved > 1 ? ' That’s your best time!' : ''}`;
+  $('roll').textContent = 'Roll again';
+  if (!calm) dice.forEach(d => d.el.animate([{ transform: 'none' }, { transform: 'translateY(-45%) rotate(-8deg)' }, { transform: 'none' }], { duration: 480, delay: 200 + (d.r + d.c) * 45, easing: 'ease-in-out' }));
+  check();
+}
+
+/* ---------- rolling ---------- */
+function throwDice() {
+  let sets = size === 12 ? [...CONS, ...VOWEL] : [...mix([...CONS]).slice(0, 5), ...VOWEL];
+  for (let i = 0; i < 60; i++) {
+    const t = mix(sets.map(f => { const up = pick(f); return { f, up, l: f[up] }; }));
+    const s = solveRoll(t.map(x => x.l), COMMON, 60, R, C);
+    if (s) return [t, s];
+  }
+  return throwDice();
+}
+function roll() {
+  dropDie(true);
+  const id = ++rollId;
+  const [t, s] = throwDice();
+  solution = s; hinted = false; hintAt = 0; secs = 0; note = ''; cursor = sel = null; state = 'rolling';
+  hints = [...new Set(readRuns(s.cells).map(x => x.w))].sort((a, b) => b.length - a.length);
+  $('time').textContent = '0:00'; $('roll').textContent = 'New roll';
+  dice.forEach(d => d.el.remove());
+  $('tray').replaceChildren(); slots.length = 0;
+  dice = t.map((x, i) => {
+    const slot = document.createElement('div'); slot.className = 'slot'; $('tray').append(slot); slots.push(slot);
+    const el = document.createElement('button'); el.className = 'die'; el.textContent = x.l; slot.append(el);
+    const d = { ...x, el, slot: i, on: false }; wire(d); return d;
+  });
+  stats(); check();
+  const go = () => { if (id === rollId) { state = 'playing'; check(); } };
+  if (calm) return go();
+  Promise.all(dice.map(tumble)).then(go);
+}
+const FACE = ['', 'rotateY(180deg)', 'rotateY(90deg)', 'rotateY(-90deg)', 'rotateX(90deg)', 'rotateX(-90deg)'];
+const TURN = ['', 'rotateY(-180deg)', 'rotateY(-90deg)', 'rotateY(90deg)', 'rotateX(-90deg)', 'rotateX(90deg)'];
+function tumble(d) {
+  const scene = document.createElement('div'), cube = document.createElement('div'); scene.className = 'scene'; cube.className = 'cube';
+  const half = d.el.offsetWidth / 2;
+  [...d.f].forEach((l, i) => { const f = document.createElement('i'); f.textContent = l; f.style.transform = `${FACE[i]} translateZ(${half}px)`; cube.append(f); });
+  scene.append(cube); slots[d.slot].append(scene); d.el.classList.add('rolling');
+  const rnd = n => Math.random() * n, spin = () => (Math.random() < .5 ? -1 : 1) * (360 + rnd(400));
+  const end = TURN[d.up], z = `translateZ(${-half}px)`;
+  const a = cube.animate([
+    { transform: `translate(${-200 - rnd(200)}px,${rnd(240) - 60}px) ${z} rotateX(${spin()}deg) rotateY(${spin()}deg) ${end}` },
+    { transform: `translate(0px,0px) ${z} rotateX(0deg) rotateY(0deg) ${end}` }
+  ], { duration: 750 + rnd(450), easing: 'cubic-bezier(.15,.7,.3,1)', fill: 'both' });
+  return a.finished.then(() => { scene.remove(); d.el.classList.remove('rolling'); });
+}
+
+/* ---------- pointer ---------- */
+let hot = null;
+const setHot = e => { if (hot !== e) { hot?.classList.remove('over'); hot = e; hot?.classList.add('over'); } };
+function under(x, y) {
+  const a = cells[0].getBoundingClientRect(), c = Math.floor((x - a.x) / a.width), r = Math.floor((y - a.y) / a.height);
+  return inside(r, c) ? { r, c } : null;
+}
+/* One drag at a time, tracked on the window. If the release never reaches the page (a trackpad
+   force click, a menu, switching apps), the die is dropped where it was last seen. */
+let drag = null, dragged = false;
+function dropDie(cancel) {
+  if (!drag) return;
+  const { d, moved, lx, ly } = drag; drag = null;
+  if (!moved) return;
+  setHot(null);
+  if (!cancel && state === 'playing') { const p = under(lx, ly); if (p) put(d, p.r, p.c); else toTray(d); }
+  d.el.classList.remove('drag'); d.el.style.transform = ''; draw(d);
+}
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!(e.buttons & 1)) return dropDie();
+  const x = e.clientX - drag.x, y = e.clientY - drag.y, d = drag.d;
+  drag.lx = e.clientX; drag.ly = e.clientY;
+  if (!drag.moved && Math.hypot(x, y) < 5) return;
+  if (!drag.moved) { drag.moved = dragged = true; cursor = sel = null; note = ''; d.el.classList.add('drag'); check(); }
+  d.el.style.transform = `translate(${x}px,${y}px) scale(1.08)`;
+  const p = under(e.clientX, e.clientY); setHot(p && cellAt(p.r, p.c));
+});
+addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) { drag.lx = e.clientX; drag.ly = e.clientY; dropDie(); } });
+addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) dropDie(true); });
+addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.id) dropDie(); });
+addEventListener('pointerdown', () => { dropDie(); dragged = false; }, true);
+addEventListener('blur', () => dropDie());
+function wire(d) {
+  d.el.addEventListener('pointerdown', e => {
+    if (state !== 'playing' || e.button || e.ctrlKey) return;
+    drag = { d, id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
+    try { d.el.setPointerCapture(e.pointerId); } catch {}
+  });
+  d.el.addEventListener('contextmenu', e => e.preventDefault());
+  d.el.addEventListener('click', e => {
+    e.stopPropagation();
+    if (dragged) { dragged = false; return; }
+    if (state === 'playing') tap(d);
+  });
+  d.el.addEventListener('dblclick', () => { if (state === 'playing' && d.on && performance.now() - d.placed > 500) { toTray(d); cursor = sel = null; draw(); } });
+}
+function tap(d) {
+  note = '';
+  if (!d.on && !makeRoom()) return check();
+  if (!d.on && cursor && !dieAt(cursor.r, cursor.c)) { put(d, cursor.r, cursor.c); sel = null; step(1); return draw(); }
+  if (sel === d) { sel = null; if (d.on) turn(); return check(); }
+  if (sel && d.on) { put(sel, d.r, d.c); sel = cursor = null; return draw(); }
+  sel = d; cursor = d.on ? { r: d.r, c: d.c } : null; check();
+}
+$('board').addEventListener('click', e => {
+  const t = e.target.closest('.cell'); if (!t || state !== 'playing') return;
+  const r = +t.dataset.r, c = +t.dataset.c; note = '';
+  if (sel) { put(sel, r, c); sel = cursor = null; return draw(); }
+  if (cursor && cursor.r === r && cursor.c === c) turn(); else cursor = { r, c };
+  check();
+});
+
+/* ---------- keyboard ---------- */
+const turn = () => { dir = dir === 'across' ? 'down' : 'across'; if (cursor) cursor.past = false; };
+function step(n) {
+  const r = cursor.r + (dir === 'down' ? n : 0), c = cursor.c + (dir === 'across' ? n : 0);
+  if (inside(r, c)) cursor = { r, c };
+  else if (n > 0) cursor.past = true;
+}
+/* The word ran off the edge: slide everything back one square so it can continue. */
+function makeRoom() {
+  if (!cursor || !cursor.past) return true;
+  const dr = dir === 'down' ? 1 : 0, dc = dir === 'across' ? 1 : 0, on = dice.filter(d => d.on);
+  if (!on.every(d => inside(d.r - dr, d.c - dc))) { note = 'No room left in that direction.'; return false; }
+  on.forEach(d => { d.r -= dr; d.c -= dc; });
+  cursor.past = false;
+  return true;
+}
+function slide(dr, dc) {
+  const on = dice.filter(d => d.on);
+  if (!on.every(d => inside(d.r + dr, d.c + dc))) return;
+  on.forEach(d => { d.r += dr; d.c += dc; });
+  if (cursor && inside(cursor.r + dr, cursor.c + dc)) { const past = cursor.past; cursor = { r: cursor.r + dr, c: cursor.c + dc }; if (past) step(1); }
+  draw();
+}
+const ARROW = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+addEventListener('keydown', e => {
+  if (state !== 'playing' || e.metaKey || e.ctrlKey || e.altKey || $('rules').open || e.target.closest?.('footer')) return;
+  const a = ARROW[e.key];
+  if (a) {
+    e.preventDefault(); note = '';
+    if (e.shiftKey) return slide(...a);
+    sel = null;
+    if (!cursor) cursor = { r: 5, c: 4 };
+    else {
+      const want = a[0] ? 'down' : 'across';
+      if (dir !== want) turn();
+      else if (inside(cursor.r + a[0], cursor.c + a[1])) cursor = { r: cursor.r + a[0], c: cursor.c + a[1] };
+    }
+    return check();
+  }
+  if (e.key === 'Escape') { cursor = sel = null; note = ''; return check(); }
+  if (e.key === 'Backspace' || e.key === 'Delete') {
+    if (!cursor) return;
+    e.preventDefault(); note = ''; sel = null;
+    let d = dieAt(cursor.r, cursor.c);
+    if (!d && e.key === 'Backspace') { step(-1); d = dieAt(cursor.r, cursor.c); }
+    if (d) toTray(d);
+    cursor.past = false;
+    return draw();
+  }
+  if (!/^[a-z]$/i.test(e.key)) return;
+  const l = e.key.toLowerCase(); note = ''; sel = null;
+  if (!cursor) cursor = { r: 5, c: 4 };
+  if (!makeRoom()) return check();
+  const here = dieAt(cursor.r, cursor.c);
+  if (!here || here.l !== l) {
+    const d = dice.find(x => !x.on && x.l === l);
+    if (!d) { note = `No ${l.toUpperCase()} left in the tray.`; return check(); }
+    put(d, cursor.r, cursor.c);
+  }
+  step(1); draw();
+});
+
+/* ---------- buttons ---------- */
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail) b.blur(); });
+$('roll').onclick = roll;
+$('shuffle').onclick = () => {
+  const t = dice.filter(d => !d.on), s = mix(slots.map((_, i) => i));
+  t.forEach((d, i) => { d.slot = s[i]; }); draw();
+};
+$('clear').onclick = () => { dice.forEach(toTray); cursor = sel = null; note = ''; draw(); };
+$('hint').onclick = () => { hinted = true; note = `One solution uses ${hints[hintAt++ % hints.length].toUpperCase()}.`; check(); };
+$('solve').onclick = () => {
+  state = 'shown'; cursor = sel = null; dice.forEach(toTray);
+  const r0 = Math.floor((R - solution.h) / 2), c0 = Math.floor((C - solution.w) / 2), free = [...dice];
+  for (const x of solution.cells) { const d = free.splice(free.findIndex(y => y.l === x.l), 1)[0]; d.on = true; d.r = x.r + r0; d.c = x.c + c0; }
+  note = 'Here’s one way to do it.'; $('roll').textContent = 'Roll again'; draw();
+};
+$('live').onchange = () => { store.set('live', $('live').checked); check(); };
+const seg = [...document.querySelectorAll('[data-size]')];
+const showSize = () => seg.forEach(b => b.setAttribute('aria-pressed', +b.dataset.size === size));
+seg.forEach(b => b.onclick = () => { if (+b.dataset.size === size) return; size = +b.dataset.size; store.set('size', size); showSize(); roll(); });
+$('help').onclick = () => $('rules').showModal();
+setInterval(() => { if (state === 'playing' && !document.hidden && !$('rules').open) $('time').textContent = fmt(++secs); }, 1000);
+
+/* ---------- feedback ---------- */
+$('feedback-form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.currentTarget, send = form.querySelector('button'), out = $('feedback-status');
+  if (send.disabled || form.elements.botcheck.checked) return;
+  send.disabled = true; out.textContent = 'Sending…';
+  try {
+    const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    if (!r.ok || !(await r.json()).success) throw new Error();
+    form.reset(); out.textContent = 'Thanks, your feedback was sent.';
+  } catch { out.textContent = 'That didn’t send. Your message is still here, so please try again.'; }
+  send.disabled = false;
+};
+
+showSize(); roll();
+if (!store.get('seen', false)) { store.set('seen', true); $('rules').showModal(); }
+</script>
+</body>
+</html>

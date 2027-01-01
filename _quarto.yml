@@ -4,6 +4,8 @@ project:
     - chess-blunders/index.html
     - games/word-ladder/index.html
     - games/word-ladder/preview.png
+    - games/crossroll/index.html
+    - games/crossroll/preview.png
     - games/color-guessor/index.html
     - games/color-guessor/app.js
     - games/color-guessor/colors.js
