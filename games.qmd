@@ -13,7 +13,7 @@ include-in-header:
 
 [![](games/crossroll/preview.png){width=420 fig-align="left" fig-alt="Letter dice spelling WORDS, ROLL and DICEY in a small crossword"}](/games/crossroll/)
 
-Roll 12 letter dice and use every one in a single connected crossword. Every roll can be solved, and there are hints if you get stuck. There's a shorter 8-dice game too.
+Roll 12 letter dice and use every one in a single connected crossword. Every roll can be solved. If you get stuck, spend points on a hint or re-roll a single die. There's a shorter 8-dice game too.
 
 ## [Color Guessor](/games/color-guessor/)
 
