@@ -1,4 +1,4 @@
-import { COLORS } from './colors.js?v=1';
+import { COLORS } from './colors.js?v=2';
 
 const $ = id => document.getElementById(id);
 const ROUNDS = 5, MAX = 5000, MAX_ZOOM = 12;
@@ -56,11 +56,17 @@ disc.width = disc.height = SIZE;
 }
 
 /* ---------- Game state ---------- */
-const DECKS = {
-  books: [...COLORS.werner.map(c => [...c, 'werner']), ...COLORS.ridgway.map(([n, h]) => [n, h, '', '', '', 'ridgway'])],
-  xkcd: COLORS.xkcd.map(([n, h]) => [n, h, '', '', '', 'xkcd']),
+const DECKS = { books: [...COLORS.werner.map(c => [...c, 'werner']), ...COLORS.ridgway.map(([n, h]) => [n, h, '', '', '', 'ridgway'])] };
+for (const key of ['maerz', 'garden', 'fabric', 'japan', 'web', 'wiki', 'xkcd']) {
+  DECKS[key] = COLORS[key].map(([n, h, local]) => [n, h, '', '', '', key, local]);
+}
+const SETS = Object.keys(DECKS);
+DECKS.mix = SETS.flatMap(key => DECKS[key]);
+const SOURCES = {
+  werner: 'Werner’s Nomenclature of Colours, 1821', ridgway: 'Ridgway’s Color Standards, 1912', maerz: 'Dictionary of Color, 1930',
+  garden: 'Horticultural Colour Charts', fabric: 'Standard Color Card of America', japan: 'traditional color of Japan',
+  web: 'Web color name', wiki: 'Wikipedia’s lists of colors', xkcd: 'xkcd color survey, 2010',
 };
-const SOURCES = { werner: 'Werner’s Nomenclature of Colours, 1821', ridgway: 'Ridgway’s Color Standards, 1912', xkcd: 'xkcd color survey, 2010' };
 const store = {
   get(k) { try { return localStorage.getItem('color-guessor-' + k); } catch { return null; } },
   set(k, v) { try { localStorage.setItem('color-guessor-' + k, v); } catch { /* Private mode: just don't save. */ } },
@@ -70,8 +76,10 @@ const seen = new Set();
 
 // Pick a hue region first, then a color in it, so the many browns and buffs don't crowd out the rest.
 function pickColor() {
-  let pool = DECKS[deck].filter(c => !seen.has(c[0].toLowerCase()));
-  if (pool.length < 50) { seen.clear(); pool = DECKS[deck]; }
+  // The mix picks a set first, or the biggest one would fill most rounds.
+  const cards = DECKS[deck === 'mix' ? SETS[Math.floor(Math.random() * SETS.length)] : deck];
+  let pool = cards.filter(c => !seen.has(c[0].toLowerCase()));
+  if (pool.length < 30) { seen.clear(); pool = cards; }
   const regions = Array.from({ length: 8 }, () => []);
   for (const c of pool) regions[Math.floor(warp(toHsv(c[1]).h, 0, 1) / 45) % 8].push(c);
   const filled = regions.filter(r => r.length);
@@ -79,8 +87,8 @@ function pickColor() {
   const c = region[Math.floor(Math.random() * region.length)];
   seen.add(c[0].toLowerCase());
   const hsv = toHsv(c[1]);
-  const [name, hex, animal, plant, mineral, source] = c;
-  return { name, hex, animal, plant, mineral, source, v: hsv.v, rgb: toRgb(hsv.h, hsv.s, hsv.v), ...toPoint(hsv) };
+  const [name, hex, animal, plant, mineral, source, local] = c;
+  return { name, hex, animal, plant, mineral, source, local, v: hsv.v, rgb: toRgb(hsv.h, hsv.s, hsv.v), ...toPoint(hsv) };
 }
 
 const sum = () => results.reduce((t, r) => t + r.points, 0);
@@ -96,7 +104,7 @@ function newGame() {
 function nextRound() {
   round++; target = pickColor(); pin = null; revealed = false;
   $('name').textContent = target.name;
-  $('source').textContent = SOURCES[target.source];
+  $('source').textContent = (target.local ? target.local + ', ' : '') + SOURCES[target.source];
   $('ask').hidden = false;
   $('result').hidden = true;
   $('picked').hidden = false; showPicked();
@@ -126,7 +134,7 @@ function guess() {
   if (!pin || revealed) return;
   revealed = true;
   const d = gap(pin, target), points = score(d), mine = rgbAt(pin.x, pin.y, target.v);
-  results.push({ target, mine, points });
+  results.push({ target, pin, mine, points });
   const pct = d * 100;
   $('points').innerHTML = `<b>${points.toLocaleString('en-US')}</b> points, ${pct < 1 ? 'less than 1%' : Math.round(pct) + '%'} of the wheel away`;
   for (const [id, rgb] of [['yours', mine], ['actual', target.rgb]]) {
@@ -148,18 +156,19 @@ function finish() {
   $('total').innerHTML = `${total.toLocaleString('en-US')}<small>out of ${(ROUNDS * MAX).toLocaleString('en-US')}</small>`;
   $('best').textContent = total > old ? (old ? `New high score. Your old best was ${old.toLocaleString('en-US')}.` : 'That’s your first high score. Try to beat it.')
     : `Your high score is ${old.toLocaleString('en-US')}.`;
-  $('rounds').replaceChildren(...results.map(r => {
+  $('rounds').replaceChildren(...results.map((r, i) => {
     const li = document.createElement('li');
     li.innerHTML = '<div class="swatches" aria-hidden="true"><span></span><span></span></div><div><p class="n"></p><p class="p"></p></div>';
     const [a, b] = li.querySelectorAll('.swatches span');
     a.style.background = css(r.mine); b.style.background = css(r.target.rgb);
-    li.querySelector('.n').textContent = r.target.name;
+    li.querySelector('.n').textContent = `${i + 1}. ${r.target.name}`;
     li.querySelector('.p').textContent = `${r.points.toLocaleString('en-US')} points`;
     return li;
   }));
   $('progress').textContent = '';
   $('game').classList.add('over');
   $('final').hidden = false;
+  paintRecap();
   scrollTo(0, 0);
   $('again').focus({ preventScroll: true });
 }
@@ -209,34 +218,66 @@ function paint() {
   ctx.restore();
 
   if (revealed) {
-    const a = toScreen(pin), b = toScreen(target);
-    for (const [color, width] of [['#000', 5], ['#fff', 2.5]]) {
-      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(width < 4 ? [7, 6] : []);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-    ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(b.x, b.y, 13, 0, 7);
-    ctx.fillStyle = css(target.rgb); ctx.fill();
-    ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.stroke();
-    ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+    drawLink(ctx, toScreen(pin), toScreen(target));
+    drawRing(ctx, toScreen(target), target.rgb, 13);
   }
-  if (pin) drawPin(toScreen(pin), css(rgbAt(pin.x, pin.y, target.v)));
+  if (pin) drawPin(ctx, toScreen(pin), rgbAt(pin.x, pin.y, target.v), 1);
   $('in').disabled = view.k >= MAX_ZOOM - .01;
   $('out').disabled = view.k <= 1.01;
   $('fit').hidden = view.k <= 1.01;
 }
 // The tip marks the exact spot and the head shows the color under it, clear of your finger.
-function drawPin(p, fill) {
-  const up = p.y < 56 ? -1 : 1; // Hang below the spot near the top edge.
+function drawPin(ctx, p, rgb, size, label) {
+  const up = p.y < 56 * size ? -1 : 1; // Hang below the spot near the top edge.
   ctx.save();
-  ctx.translate(p.x, p.y); ctx.scale(1, up);
+  ctx.translate(p.x, p.y); ctx.scale(size, size * up);
   ctx.beginPath(); ctx.arc(0, -35, 15, Math.PI * .83, Math.PI * .17); ctx.lineTo(0, 0); ctx.closePath();
   ctx.lineJoin = 'round';
   ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.stroke();
   ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
-  ctx.fillStyle = fill; ctx.fill();
+  ctx.fillStyle = css(rgb); ctx.fill();
   ctx.restore();
+  if (label) drawLabel(ctx, { x: p.x, y: p.y - 35 * size * up }, rgb, label);
 }
+function drawLink(ctx, a, b) {
+  for (const [color, width] of [['#000', 5], ['#fff', 2.5]]) {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(width < 4 ? [7, 6] : []);
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
+function drawRing(ctx, p, rgb, r, label) {
+  ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7);
+  ctx.fillStyle = css(rgb); ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.stroke();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+  if (label) drawLabel(ctx, p, rgb, label);
+}
+function drawLabel(ctx, p, rgb, label) {
+  ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = inkOn(rgb); ctx.fillText(label, p.x, p.y + .5);
+}
+
+/* ---------- All five rounds on one wheel, for the end screen ---------- */
+function paintRecap() {
+  const el = $('recap'), size = el.clientWidth, dpr = Math.min(3, devicePixelRatio || 1);
+  if (!size || !results.length) return;
+  el.width = el.height = Math.round(size * dpr);
+  const c = el.getContext('2d'), r = size / 2 - 14;
+  c.scale(dpr, dpr);
+  c.save();
+  c.beginPath(); c.arc(size / 2, size / 2, r, 0, 7); c.clip();
+  c.drawImage(disc, size / 2 - r, size / 2 - r, r * 2, r * 2);
+  // Each round had its own brightness, so show the average here. The markers keep their true colors.
+  c.fillStyle = `rgba(0,0,0,${1 - results.reduce((t, x) => t + x.target.v, 0) / results.length})`;
+  c.fillRect(0, 0, size, size);
+  c.restore();
+  const at = p => ({ x: size / 2 + p.x * r, y: size / 2 + p.y * r });
+  for (const x of results) drawLink(c, at(x.pin), at(x.target));
+  results.forEach((x, i) => drawRing(c, at(x.target), x.target.rgb, 10, i + 1));
+  results.forEach((x, i) => drawPin(c, at(x.pin), x.mine, .8, i + 1));
+}
+new ResizeObserver(() => { if (!$('final').hidden) paintRecap(); }).observe($('recap'));
 
 /* ---------- Zooming and panning ---------- */
 function zoomAt(sx, sy, factor) {

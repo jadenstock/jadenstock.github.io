@@ -13,7 +13,7 @@ include-in-header:
 
 [![](games/color-guessor/preview.png){width=420 fig-align="left" fig-alt="A color wheel with a pin on the guess and a ring on the real color"}](/games/color-guessor/)
 
-Find a named color on the color wheel. Read a name from an old color dictionary, drop a pin and score by how close you land. Five rounds, and it works on phones.
+Find a named color on the color wheel. Read a name, drop a pin and score by how close you land. Choose from nine sets, including 1821 and 1912 color dictionaries, garden flowers and traditional Japanese colors. Five rounds, and it works on phones.
 
 ## [Word Ladder](/games/word-ladder/)
 

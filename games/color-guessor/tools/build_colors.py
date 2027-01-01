@@ -1,11 +1,14 @@
 """Build colors.js from an unpacked `color-name-lists` npm package.
 
     npm pack color-name-lists && tar xzf color-name-lists-*.tgz
-    python3 -I tools/build_colors.py path/to/package
-"""
-import colorsys, json, pathlib, re, sys
+    python3 -I tools/build_colors.py path/to/package path/to/nbs
 
-pkg = pathlib.Path(sys.argv[1])
+The nbs folder holds M.htm, H.htm and TC.htm from https://people.csail.mit.edu/jaffer/Color/Dictionaries
+(names from NBS Circular 553, a U.S. government publication, with the hex of each ISCC-NBS color block).
+"""
+import colorsys, html, json, pathlib, re, sys
+
+pkg, nbs = map(pathlib.Path, sys.argv[1:3])
 lists = json.loads((pkg / "dist/colorlists.json").read_text())
 lists = lists.get("lists", lists)
 werner = json.loads((pkg / "lib/colors/werner.json").read_text())
@@ -57,7 +60,61 @@ for key, skip in (("ridgway", GRADED), ("xkcd", XKCD_SKIP)):
             name = clean(c["name"])
             out[key].append([name[0].upper() + name[1:] if key == "xkcd" else name, c["hex"]])
 
+def title(s):
+    return re.sub(r"(^|[\s(-])([a-zà-ÿ])", lambda m: m[1] + m[2].upper(), s)
+
+SKIP = re.compile(r"\b(nigg\w*|negro|squaw|gyps\w*|gips\w*|eskimo|mongol\w*|moorish|hottentot|coolie|redskin|skin|nude|suntan|"
+                  r"citation needed|sweet brown|secret)\b", re.I)
+# The old dictionaries also name colors after peoples. Leave those out, but keep places and pigments.
+PEOPLE = re.compile(r"^(indian|apache|algonquin|cherokee|mohawk|seminole|hopi|huron|navaho|navajo.*|pueblo|zuni.*|chinook|toltec|maya|arab|"
+                    r"arabian.*|algerian|malay|anamite|somalis|creole|manchu|egyptian|mexican|oriental|moroccan|circassian|caucasia|kobe|"
+                    r"fakir|geisha|sheik|samurai|sunni|chin-chin.*|wigwam|hussar|cossack|virgin|bastard.*|redwood redwood.*)$", re.I)
+
+# NBS sets: a name is one color block, or a few that we average if they sit close together.
+def block_mean(hexes):
+    rgb = [[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in hexes]
+    if any(sum((a - b) ** 2 for a, b in zip(x, y)) ** .5 > 75 for x in rgb for y in rgb):
+        return None
+    return "#%02x%02x%02x" % tuple(round(sum(c) / len(c)) for c in zip(*rgb))
+
+for key, file in (("maerz", "M.htm"), ("garden", "H.htm"), ("fabric", "TC.htm")):
+    out[key] = []
+    for row in (nbs / file).read_text(errors="replace").split("<tr>")[1:]:
+        m = re.search(r"nowrap>([^<]+)", row)
+        hexes = re.findall(r"background-color:(#[0-9A-Fa-f]{6})", row)
+        if not m or not 1 <= len(hexes) <= 3:
+            continue
+        name = re.split(r",| Or ", title(clean(re.sub(r"\[.*?\]|\(.*?\)|[\[\]]", "", html.unescape(m[1])))))[0]
+        hex_ = block_mean(hexes)
+        if hex_ and name and not GRADED.search(name) and not SKIP.search(name) and not PEOPLE.search(name) and usable(name, hex_):
+            out[key].append([name, hex_])
+
+out["japan"] = []
+JAPAN_FIX = {"The of undried plaster": "Undried plaster", "Cochineal red/rouge": "Cochineal red", "Dyestalk red plant)": "Dyestalk red",
+             "Overdyed/refreshed red-brown": "Overdyed red-brown", "Cape jasmine or gardenia": "Gardenia", "Rich gardenia": "Deep gardenia"}
+for c in json.loads((pkg / "lib/colors/japanese-traditional.json").read_text()):
+    name = clean(re.sub(r"\(.*?\)+|\[.*?\]|\"", "", c["english translation"]))
+    name = clean(re.sub(r"[\s-]*\bcolou?r(ed)?\b", "", name, flags=re.I))
+    name = JAPAN_FIX.get(name, name)
+    if name.lower() in ("half", "one kin dye", "long spring", "thin", "opposite flower", "meat", "", "fake purple", "disappearing purple"):
+        continue
+    if usable(name, c["hex"]) and not SKIP.search(name):
+        out["japan"].append([name[0].upper() + name[1:], c["hex"], f'{c["name"]} {c["romanized"]}'])
+
+WEB_SKIP = re.compile(r"^(light|dark|medium|pale|deep)\b|^(black|white)$", re.I)
+out["web"] = [[re.sub(r"(?<=[a-z])(?=[A-Z])", " ", c["name"]), c["hex"]] for c in lists["windows"] if not WEB_SKIP.search(c["name"]) and not PEOPLE.search(c["name"]) and usable(c["name"], c["hex"])]
+
+# Skip shades of other entries, and team, school and company colors.
+WIKI_SKIP = re.compile(r"^(light|dark|medium|pale|deep|vivid|middle|maximum|bright|rich|warm|cool|strong|ultra)\b|^(black|white)$|"
+                       r"\b(tiffany|barbie|pullman|ua|up|usafa|msu|ksu|ou|go green|android|minion|vantg|weezy|university|state|duke|"
+                       r"princeton|syracuse|upsdell|tufts|star command|volt|#7|dodger|technobotanica|willpower|popstar)\b", re.I)
+out["wiki"] = [[c["name"], c["hex"]] for c in lists["wikipedia"]
+               if not WIKI_SKIP.search(c["name"]) and not PEOPLE.search(c["name"]) and not SKIP.search(c["name"]) and usable(c["name"], c["hex"])]
+
+for key, rows in out.items():  # One entry per name.
+    out[key] = list({r[0].lower(): r for r in reversed(rows)}.values())[::-1]
+
 body = ",\n".join(f"{json.dumps(k)}: [\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in v) + "\n]" for k, v in out.items())
 dest = pathlib.Path(__file__).resolve().parent.parent / "colors.js"
-dest.write_text("// Generated by tools/build_colors.py. Werner rows: name, hex, animal, vegetable, mineral.\nexport const COLORS = {\n" + body + "\n};\n")
+dest.write_text("// Generated by tools/build_colors.py. Rows: name, hex. Werner adds animal, vegetable, mineral; japan adds the Japanese name.\nexport const COLORS = {\n" + body + "\n};\n")
 print({k: len(v) for k, v in out.items()})

@@ -29,7 +29,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="game">
@@ -39,7 +39,14 @@
     <label class="sr" for="deck">Color names</label>
     <select id="deck" autocomplete="off">
       <option value="books">Old books</option>
-      <option value="xkcd">Modern names</option>
+      <option value="maerz">1930 names</option>
+      <option value="garden">Garden flowers</option>
+      <option value="fabric">Fabrics</option>
+      <option value="japan">Japan</option>
+      <option value="web">Web colors</option>
+      <option value="wiki">Wikipedia</option>
+      <option value="xkcd">xkcd survey</option>
+      <option value="mix">Mix of all</option>
     </select>
   </header>
 
@@ -72,6 +79,8 @@
   <section id="final" hidden>
     <p id="total"></p>
     <p id="best"></p>
+    <canvas id="recap" role="img" aria-label="The color wheel with all five of your pins, each joined to the correct spot"></canvas>
+    <p id="key">Pins are your guesses. Rings are the correct colors.</p>
     <div class="cols" aria-hidden="true"><span>Your guess</span><span>Correct</span></div>
     <ol id="rounds"></ol>
     <button id="again" class="primary" type="button">Play again</button>
@@ -84,8 +93,18 @@
   <h2>How does scoring work?</h2>
   <p>Each round is worth up to 5,000 points. Land within 1% of the wheel’s width and you get them all. After that, points fall off quickly at first and then level out, as they do in GeoGuessr: about 3,900 at 5%, 2,900 at 10% and 1,600 at 20%. Five rounds make 25,000. Your best score for each set of names is saved in this browser only.</p>
   <h2>Where do the color names come from?</h2>
-  <p>“Old books” uses two dictionaries that naturalists carried to describe birds, flowers and rocks: <a href="https://www.c82.net/werner/">Werner’s Nomenclature of Colours</a> (Patrick Syme’s 1821 edition) and Robert Ridgway’s <a href="https://www.gutenberg.org/ebooks/63087">Color Standards and Color Nomenclature</a> (1912). “Modern names” comes from the <a href="https://xkcd.com/color/rgb/">xkcd color survey</a>, where hundreds of thousands of people named colors on their screens.</p>
-  <p>The old colors were read from scans of aged pages, so some have shifted. I left out very dark ones and any that no longer match their own name. Screens differ too, so turn off Night Shift for a fair game.</p>
+  <p>Pick a set from the menu at the top. Each one keeps its own high score.</p>
+  <ul>
+    <li><b>Old books:</b> two dictionaries that naturalists used to describe birds, flowers and rocks, <a href="https://www.c82.net/werner/">Werner’s Nomenclature of Colours</a> (Patrick Syme’s 1821 edition) and Robert Ridgway’s <a href="https://www.gutenberg.org/ebooks/63087">Color Standards and Color Nomenclature</a> (1912).</li>
+    <li><b>1930 names:</b> Maerz and Paul’s Dictionary of Color, full of fashion and dye names like Folly and Elfin Green. This is the hardest set.</li>
+    <li><b>Garden flowers:</b> the Horticultural Colour Charts, made for describing blooms.</li>
+    <li><b>Fabrics:</b> the Standard Color Card of America, used by the textile trade.</li>
+    <li><b>Japan:</b> <a href="https://en.wikipedia.org/wiki/Traditional_colors_of_Japan">traditional colors</a> of kimono, dyes and crafts, with their Japanese names.</li>
+    <li><b>Web colors:</b> the names built into every <a href="https://www.w3.org/TR/css-color-4/#named-colors">web browser</a>, such as Papaya Whip.</li>
+    <li><b>Wikipedia:</b> well-known colors from its <a href="https://en.wikipedia.org/wiki/Lists_of_colors">lists</a>, such as International Orange.</li>
+    <li><b>xkcd survey:</b> what hundreds of thousands of people <a href="https://xkcd.com/color/rgb/">called the colors on their screens</a>. A good place to start.</li>
+  </ul>
+  <p>The answers are approximate. “Old books” was read from scans of aged pages. The 1930, garden and fabric names come from a U.S. National Bureau of Standards dictionary that matched each name to one or more of 267 color blocks, so their answers are the middle of a block. I left out very dark colors and any that don’t match their own name. Screens differ too, so turn off Night Shift for a fair game.</p>
   <details id="feedback">
     <summary>Send feedback</summary>
     <form id="feedback-form" action="https://api.web3forms.com/submit" method="post">
@@ -103,8 +122,8 @@
       <span role="status" id="feedback-status"></span>
     </form>
   </details>
-  <p><a href="/games.html">More games</a> by <a href="/">Jaden Stock</a>. Color values come from the <a href="https://github.com/meodai/color-name-lists">color-name-lists</a> project. Not affiliated with GeoGuessr.</p>
+  <p><a href="/games.html">More games</a> by <a href="/">Jaden Stock</a>. Color values come from the <a href="https://github.com/meodai/color-name-lists">color-name-lists</a> project and Aubrey Jaffer’s <a href="https://people.csail.mit.edu/jaffer/Color/Dictionaries">color dictionaries</a>. The Japan and Wikipedia sets are adapted from Wikipedia, with some colors removed and names shortened, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Not affiliated with GeoGuessr.</p>
 </footer>
-<script type="module" src="app.js?v=2"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
