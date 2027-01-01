@@ -155,7 +155,10 @@ function guess() {
   const k = Math.max(1, Math.min(4, 0.55 / Math.max(gap(pin, target) * 2, .01)));
   tween({ k, x: (pin.x + target.x) / 2, y: (pin.y + target.y) / 2 });
 }
+// Visit counts only: no scores, names or anything typed.
+function count(action) { window.goatcounter?.count?.({ path: 'color-guessor: ' + action, title: 'Color Guessor', event: true }); }
 function finish() {
+  count('finished');
   const total = sum(), old = Number(store.get('best-' + deck)) || 0;
   if (total > old) store.set('best-' + deck, total);
   $('total').innerHTML = `${total.toLocaleString('en-US')}<small>out of ${(ROUNDS * MAX).toLocaleString('en-US')}</small>`;
@@ -181,7 +184,7 @@ $('go').onclick = () => { if (!revealed) guess(); else if (round < ROUNDS) nextR
 $('again').onclick = newGame;
 $('deck').onchange = () => {
   deck = $('deck').value; store.set('deck', deck);
-  if (exploring) { paused = null; loadNames(); } else newGame();
+  if (exploring) loadNames(); else newGame();
 };
 
 /* ---------- View and drawing ---------- */
@@ -313,54 +316,67 @@ function loadNames() {
   showNearest();
 }
 const NAME_FONT = '600 13px system-ui,sans-serif';
+const SAME = .04;
+let labels = [];
 function drawNames() {
   ctx.font = NAME_FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const v = light(), most = Math.max(8, W * H / 12000);
+  const v = light(), most = Math.max(12, W * H / 12000);
   const here = [];
   for (const n of names) {
     const p = toScreen(n);
     if (p.x > 0 && p.y > 0 && p.x < W && p.y < H) here.push([n, p]);
   }
-  // Show names about as bright as the wheel, reaching further where there are few.
-  let dots = [];
-  for (const reach of [.06, .12, .2, .3]) {
-    dots = here.filter(([n]) => Math.abs(n.v - v) <= reach);
+  // Filled labels must match the wheel behind them, so they need nearly its brightness. Where those are few,
+  // add darker and lighter names as plain gray labels with an arrow. Tapping one goes to its brightness.
+  const off = n => Math.abs(n.v - v) > SAME;
+  const dots = here.filter(([n]) => !off(n));
+  for (const reach of [.1, .2, .35]) {
     if (dots.length >= 12) break;
+    dots.push(...here.filter(([n]) => off(n) && Math.abs(n.v - v) <= reach && !dots.some(d => d[0] === n)).slice(0, 12 - dots.length));
   }
   const placed = [], used = new Set(), blocked = [...covered];
   if (probe) { const p = toScreen(probe); blocked.push({ left: p.x - 18, w: 36, y0: p.y - 54, y1: p.y + 4 }); }
   for (const [n, p] of dots) {
     if (placed.length >= most || used.has(n.name.toLowerCase())) continue;
     n.width ||= ctx.measureText(n.name).width + 14;
-    const w = Math.min(n.width, W - 4), left = Math.max(2, Math.min(W - w - 2, p.x - w / 2));
+    const text = off(n) ? `${n.v < v ? '▼' : '▲'} ${n.name}` : n.name;
+    const w = Math.min(n.width + (off(n) ? 36 : 0), W - 4), left = Math.max(2, Math.min(W - w - 2, p.x - w / 2));
     const top = p.y > 36 ? p.y - 33 : p.y + 9; // Chip above the dot, or below it at the top edge.
-    const box = { n, p, left, top, w, y0: Math.min(top, p.y - 5), y1: Math.max(top + 24, p.y + 5) };
+    const box = { n, text, p, left, top, w, y0: Math.min(top, p.y - 5), y1: Math.max(top + 24, p.y + 5) };
     if ([...blocked, ...placed].some(b => left < b.left + b.w + 6 && b.left < left + w + 6 && box.y0 < b.y1 + 5 && b.y0 < box.y1 + 5)) continue;
     placed.push(box); used.add(n.name.toLowerCase());
   }
   // Once zoomed in, mark the names that didn't fit, so you can tell there's more to find.
-  if (view.k > 2) for (const [n, p] of dots) dot(n, p, 2.5);
+  if (view.k > 2) for (const [n, p] of dots) dot(p, 2.5, off(n) ? '#555' : css(n.rgb));
+  labels = placed;
   for (const b of placed) {
-    dot(b.n, b.p, 4);
+    const fill = off(b.n) ? '#555' : css(b.n.rgb);
+    dot(b.p, 4, fill);
     ctx.beginPath(); ctx.roundRect(b.left, b.top, b.w, 24, 6);
     ctx.lineWidth = 3.5; ctx.strokeStyle = '#0009'; ctx.stroke();
     ctx.lineWidth = 2; ctx.strokeStyle = '#fff'; ctx.stroke();
-    ctx.fillStyle = css(b.n.rgb); ctx.fill();
-    ctx.fillStyle = inkOn(b.n.rgb); ctx.fillText(b.n.name, b.left + b.w / 2, b.top + 12.5, b.w - 8);
+    ctx.fillStyle = fill; ctx.fill();
+    if (off(b.n)) { // Gray label, with its true color in a small square.
+      ctx.beginPath(); ctx.roundRect(b.left + 6, b.top + 6, 12, 12, 2.5);
+      ctx.fillStyle = css(b.n.rgb); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.fillText(b.text, b.left + b.w / 2 + 8, b.top + 12.5, b.w - 28);
+    } else {
+      ctx.fillStyle = inkOn(b.n.rgb); ctx.fillText(b.text, b.left + b.w / 2, b.top + 12.5, b.w - 8);
+    }
   }
 }
-function dot(n, p, r) {
+function dot(p, r, fill) {
   ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7);
   ctx.lineWidth = 3; ctx.strokeStyle = '#0009'; ctx.stroke();
   ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
-  ctx.fillStyle = css(n.rgb); ctx.fill();
+  ctx.fillStyle = fill; ctx.fill();
 }
 const credit = n => (n.local ? n.local + ', ' : '') + SOURCES[n.source];
 function showNearest() {
   showPicked(); draw();
   if (!probe) {
     $('name').textContent = 'Explore the names';
-    $('source').textContent = 'Zoom in for more names. Tap a spot to see what it’s called.';
+    $('source').textContent = 'Zoom in for more names, or tap a spot. ▲ is lighter than the wheel, ▼ is darker.';
     $('near').replaceChildren();
     return;
   }
@@ -382,7 +398,7 @@ function showNearest() {
 function explore(on) {
   if (on === exploring) return;
   stopTween();
-  if (on) paused = { view, over: $('game').classList.contains('over') };
+  if (on) paused = { view, deck, over: $('game').classList.contains('over') };
   exploring = on;
   history.replaceState(null, '', on ? '#explore' : location.pathname + location.search);
   $('game').classList.toggle('exploring', on);
@@ -393,12 +409,13 @@ function explore(on) {
     : 'Color wheel. Arrow keys move the pin, plus and minus zoom, Enter guesses.');
   $('pin-text').textContent = '';
   if (on) {
+    count('explored');
     $('game').classList.remove('over'); $('final').hidden = true;
     $('result').hidden = true; $('picked').hidden = false;
     probe = null; view = { k: 1, x: 0, y: 0 };
     loadNames();
     scrollTo(0, 0);
-  } else if (!paused || paused.over) newGame(); // The set changed, or the last game was finished.
+  } else if (paused.over || paused.deck !== deck) newGame(); // The set changed, or the last game was finished.
   else {
     view = paused.view;
     $('name').textContent = target.name; $('source').textContent = credit(target);
@@ -486,7 +503,14 @@ function lift(e) {
   if (!touches.delete(e.pointerId)) return;
   if (touches.size) return;
   canvas.classList.remove('drag');
-  if (e.type === 'pointerup' && !moved) setPin(toWheel(start.x, start.y));
+  if (e.type !== 'pointerup' || moved) return;
+  const hit = exploring && labels.find(b => start.x >= b.left && start.x <= b.left + b.w && start.y >= b.y0 && start.y <= b.y1);
+  if (hit) { // Go to the exact color of the label you tapped.
+    $('bright').value = hit.n.v * 100;
+    setPin({ x: hit.n.x, y: hit.n.y });
+    const p = toScreen(hit.n);
+    if (view.k > 1 && (p.x < 24 || p.x > W - 68 || p.y < 60 || p.y > H - 24)) tween({ k: view.k, x: hit.n.x, y: hit.n.y });
+  } else setPin(toWheel(start.x, start.y));
 }
 canvas.addEventListener('pointerup', lift);
 canvas.addEventListener('pointercancel', lift);
@@ -532,7 +556,7 @@ $('feedback-form').onsubmit = async e => {
   try {
     const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
     if (!res.ok || !(await res.json()).success) throw new Error();
-    form.reset(); note.textContent = 'Thanks, your feedback was sent.';
+    form.reset(); count('feedback sent'); note.textContent = 'Thanks, your feedback was sent.';
   } catch {
     note.className = 'error'; note.textContent = 'Couldn’t send that. Your message is still here, so please try again.';
   } finally { send.disabled = false; }

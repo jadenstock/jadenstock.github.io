@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com/submit; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; img-src 'self' data: https://jadenstock.goatcounter.com/count; connect-src 'self' https://api.web3forms.com/submit https://jadenstock.goatcounter.com/count; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit">
 <title>Color Guessor – Find the named color on the color wheel</title>
 <meta name="description" content="A free color guessing game. Read a name from a historic color dictionary, drop a pin on the color wheel and score up to 5,000 points a round. Five rounds, no sign-up.">
 <link rel="canonical" href="https://jadenstock.github.io/games/color-guessor/">
@@ -29,7 +29,7 @@
 }
 </script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <main id="game">
@@ -75,7 +75,7 @@
     </div>
     <div id="picked" aria-hidden="true"><span>Your color</span></div>
     <ol id="near" hidden></ol>
-    <label id="light" hidden>Brightness <input id="bright" type="range" min="20" max="100" value="85" autocomplete="off"></label>
+    <label id="light" hidden>Brightness <input id="bright" type="range" step="any" min="5" max="100" value="85" autocomplete="off"></label>
     <button id="go" class="primary" type="button" disabled>Place your pin</button>
   </section>
 
@@ -97,7 +97,7 @@
   <h2>How do you play?</h2>
   <p>Read the color’s name, then tap the wheel where you think that color is. Hue runs around the wheel, and colors get grayer toward the middle. The wheel is already as bright as the answer, so a dim wheel means a darker color. Pinch or scroll to zoom, and drag to move around. You can move the pin as often as you like before you guess.</p>
   <h2 id="explore-help">What do people call this color?</h2>
-  <p>Press “Explore names” to browse the wheel like a map. Names sit on the spot they belong to, and more appear as you zoom in. Tap anywhere to see the closest names. A flat wheel shows one brightness at a time, so move the slider to find the darker and lighter names. Your game waits for you while you explore.</p>
+  <p>Press “Explore names” to browse the wheel like a map. Names sit on the spot they belong to, and more appear as you zoom in. Tap anywhere to see the closest names. A flat wheel shows one brightness at a time, so colored labels match the wheel, and gray ones are really darker (▼) or lighter (▲), with their true color in the small square. Tap a gray label, or move the slider, to go to its brightness. Your game waits for you while you explore.</p>
   <h2>How does scoring work?</h2>
   <p>Each round is worth up to 5,000 points. Land within 1% of the wheel’s width and you get them all. After that, points fall off quickly at first and then level out, as they do in GeoGuessr: about 3,900 at 5%, 2,900 at 10% and 1,600 at 20%. Five rounds make 25,000. Your best score for each set of names is saved in this browser only.</p>
   <h2>Where do the color names come from?</h2>
@@ -132,6 +132,7 @@
   </details>
   <p><a href="/games.html">More games</a> by <a href="/">Jaden Stock</a>. Color values come from the <a href="https://github.com/meodai/color-name-lists">color-name-lists</a> project and Aubrey Jaffer’s <a href="https://people.csail.mit.edu/jaffer/Color/Dictionaries">color dictionaries</a>. The Japan and Wikipedia sets are adapted from Wikipedia, with some colors removed and names shortened, under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Not affiliated with GeoGuessr.</p>
 </footer>
-<script type="module" src="app.js?v=6"></script>
+<script data-goatcounter="https://jadenstock.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>

@@ -49,6 +49,7 @@ h1{font:600 clamp(16px,4.6vw,18px)/1.2 var(--serif);white-space:nowrap}
 #light{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:36px;font-size:14px}
 #bright{flex:1;min-width:0;height:36px;margin:0;accent-color:var(--btn);touch-action:pan-y}
 @media(max-width:799px){.exploring #name{font-size:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exploring #near{min-height:84px}}
+@media(max-width:539px){.exploring #source{min-height:2.9em}}
 
 #game.over{height:auto;min-height:100svh}
 #game.over :is(#prompt,#stage,#panel){display:none}
@@ -93,4 +94,4 @@ summary{cursor:pointer;font-weight:600;padding:10px 0}#feedback{margin-bottom:18
 #feedback-form{display:grid;gap:8px;max-width:500px}
 #feedback-form :is(textarea,input){font:inherit;width:100%;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 #feedback-form button{justify-self:start;padding:0 18px}#feedback-status.error{color:var(--bad)}
-@media(max-width:360px){header{gap:8px}#deck{padding:0 4px;font-size:14px}}
+@media(max-width:360px){header{gap:8px}#deck{padding:0 0 0 6px}#mode{min-height:32px;padding:0 7px;font-size:12px}}
