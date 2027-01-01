@@ -274,7 +274,7 @@ function paintRecap() {
   c.restore();
   const at = p => ({ x: size / 2 + p.x * r, y: size / 2 + p.y * r });
   for (const x of results) drawLink(c, at(x.pin), at(x.target));
-  results.forEach((x, i) => drawRing(c, at(x.target), x.target.rgb, 10, i + 1));
+  results.forEach((x, i) => drawRing(c, at(x.target), x.target.rgb, 13, i + 1));
   results.forEach((x, i) => drawPin(c, at(x.pin), x.mine, .8, i + 1));
 }
 new ResizeObserver(() => { if (!$('final').hidden) paintRecap(); }).observe($('recap'));
