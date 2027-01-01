@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com/submit; object-src 'none'; base-uri 'none'; form-action https://api.web3forms.com/submit">
+<title>Color Guessor – Find the named color on the color wheel</title>
+<meta name="description" content="A free color guessing game. Read a name from a historic color dictionary, drop a pin on the color wheel and score up to 5,000 points a round. Five rounds, no sign-up.">
+<link rel="canonical" href="https://jadenstock.github.io/games/color-guessor/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jadenstock.github.io/games/color-guessor/">
+<meta property="og:title" content="Color Guessor">
+<meta property="og:description" content="Where on the color wheel is Arterial Blood Red? Drop a pin. Five rounds, 25,000 points.">
+<meta property="og:image" content="https://jadenstock.github.io/games/color-guessor/preview.png">
+<meta property="og:image:alt" content="A color wheel with a pin for the guess and a ring around the real color.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Color Guessor",
+  "url": "https://jadenstock.github.io/games/color-guessor/",
+  "image": "https://jadenstock.github.io/games/color-guessor/preview.png",
+  "description": "A free game about finding named colors on a color wheel.",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "author": {"@type": "Person", "name": "Jaden Stock", "url": "https://jadenstock.github.io/"}
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎨</text></svg>">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<main id="game">
+  <header>
+    <h1>Color Guessor</h1>
+    <p id="progress"></p>
+    <label class="sr" for="deck">Color names</label>
+    <select id="deck" autocomplete="off">
+      <option value="books">Old books</option>
+      <option value="xkcd">Modern names</option>
+    </select>
+  </header>
+
+  <section id="prompt">
+    <p id="ask">Pin this color on the wheel</p>
+    <h2 id="name" tabindex="-1"></h2>
+    <p id="source"></p>
+  </section>
+
+  <section id="stage">
+    <canvas id="wheel" tabindex="0" role="application" aria-label="Color wheel. Arrow keys move the pin, plus and minus zoom, Enter guesses." aria-describedby="pin-text"></canvas>
+    <p id="pin-text" class="sr" role="status"></p>
+    <div id="zoom">
+      <button id="in" type="button" aria-label="Zoom in">+</button>
+      <button id="out" type="button" aria-label="Zoom out">−</button>
+      <button id="fit" type="button" aria-label="Show the whole wheel" hidden>⤢</button>
+    </div>
+  </section>
+
+  <section id="panel">
+    <div id="result" hidden>
+      <p id="points" role="status"></p>
+      <div class="swatches"><span id="yours">Your pin</span><span id="actual">Answer</span></div>
+      <p id="note"></p>
+    </div>
+    <div id="picked" aria-hidden="true"><span>Your color</span></div>
+    <button id="go" class="primary" type="button" disabled>Place your pin</button>
+  </section>
+
+  <section id="final" hidden>
+    <p id="total"></p>
+    <p id="best"></p>
+    <div class="cols" aria-hidden="true"><span>Your guess</span><span>Correct</span></div>
+    <ol id="rounds"></ol>
+    <button id="again" class="primary" type="button">Play again</button>
+  </section>
+</main>
+
+<footer>
+  <h2>How do you play?</h2>
+  <p>Read the color’s name, then tap the wheel where you think that color is. Hue runs around the wheel, and colors get grayer toward the middle. The wheel is already as bright as the answer, so a dim wheel means a darker color. Pinch or scroll to zoom, and drag to move around. You can move the pin as often as you like before you guess.</p>
+  <h2>How does scoring work?</h2>
+  <p>Each round is worth up to 5,000 points. Land within 1% of the wheel’s width and you get them all. After that, points fall off quickly at first and then level out, as they do in GeoGuessr: about 3,900 at 5%, 2,900 at 10% and 1,600 at 20%. Five rounds make 25,000. Your best score for each set of names is saved in this browser only.</p>
+  <h2>Where do the color names come from?</h2>
+  <p>“Old books” uses two dictionaries that naturalists carried to describe birds, flowers and rocks: <a href="https://www.c82.net/werner/">Werner’s Nomenclature of Colours</a> (Patrick Syme’s 1821 edition) and Robert Ridgway’s <a href="https://www.gutenberg.org/ebooks/63087">Color Standards and Color Nomenclature</a> (1912). “Modern names” comes from the <a href="https://xkcd.com/color/rgb/">xkcd color survey</a>, where hundreds of thousands of people named colors on their screens.</p>
+  <p>The old colors were read from scans of aged pages, so some have shifted. I left out very dark ones and any that no longer match their own name. Screens differ too, so turn off Night Shift for a fair game.</p>
+  <details id="feedback">
+    <summary>Send feedback</summary>
+    <form id="feedback-form" action="https://api.web3forms.com/submit" method="post">
+      <!-- This key is public by design: it can only send messages to my inbox. -->
+      <input type="hidden" name="access_key" value="b300db45-0bcc-4f62-b22b-447b194acac8">
+      <input type="hidden" name="subject" value="Color Guessor feedback">
+      <input type="hidden" name="from_name" value="Color Guessor">
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off">
+      <label for="message">What could be better?</label>
+      <textarea id="message" name="message" rows="4" required maxlength="5000"></textarea>
+      <label for="reply">Email (optional, if you’d like a reply)</label>
+      <input id="reply" type="email" name="email" autocomplete="email" maxlength="200">
+      <span>Web3Forms sends your feedback to Jaden. No game data is attached.</span>
+      <button type="submit" class="primary">Send feedback</button>
+      <span role="status" id="feedback-status"></span>
+    </form>
+  </details>
+  <p><a href="/games.html">More games</a> by <a href="/">Jaden Stock</a>. Color values come from the <a href="https://github.com/meodai/color-name-lists">color-name-lists</a> project. Not affiliated with GeoGuessr.</p>
+</footer>
+<script type="module" src="app.js?v=2"></script>
+</body>
+</html>

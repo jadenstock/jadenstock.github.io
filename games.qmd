@@ -1,6 +1,6 @@
 ---
 title: "Games"
-description: "Free browser games by Jaden Stock: a roguelike GRE vocabulary game and chess puzzles made from your own games. No sign-up needed."
+description: "Free browser games by Jaden Stock: a color guessing game, a roguelike GRE vocabulary game and chess puzzles made from your own games. No sign-up needed."
 toc: false
 image: games/word-ladder/preview.png
 include-in-header:
@@ -8,6 +8,12 @@ include-in-header:
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
     <link rel="canonical" href="https://jadenstock.github.io/games.html">
 ---
+
+## [Color Guessor](/games/color-guessor/)
+
+[![](games/color-guessor/preview.png){width=420 fig-align="left" fig-alt="A color wheel with a pin on the guess and a ring on the real color"}](/games/color-guessor/)
+
+Find a named color on the color wheel. Read a name from an old color dictionary, drop a pin and score by how close you land. Five rounds, and it works on phones.
 
 ## [Word Ladder](/games/word-ladder/)
 

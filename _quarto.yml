@@ -4,6 +4,11 @@ project:
     - chess-blunders/index.html
     - games/word-ladder/index.html
     - games/word-ladder/preview.png
+    - games/color-guessor/index.html
+    - games/color-guessor/app.js
+    - games/color-guessor/colors.js
+    - games/color-guessor/style.css
+    - games/color-guessor/preview.png
   post-render: python3 _exclude_shared.py
   render:
     - "*.qmd"

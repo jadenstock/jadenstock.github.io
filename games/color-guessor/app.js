@@ -1,0 +1,370 @@
+import { COLORS } from './colors.js?v=1';
+
+const $ = id => document.getElementById(id);
+const ROUNDS = 5, MAX = 5000, MAX_ZOOM = 12;
+
+/* ---------- Color wheel geometry ----------
+   Like a painter's wheel, warm hues get more room than in plain HSV, because most named colors
+   (ochres, browns, reds) live there. Each pair is [HSV hue, angle on the wheel] in degrees. */
+const STOPS = [[0, 0], [30, 55], [60, 105], [120, 165], [180, 210], [240, 265], [300, 315], [360, 360]];
+function warp(x, from, to) {
+  for (let i = 1; i < STOPS.length; i++) {
+    const a = STOPS[i - 1], b = STOPS[i];
+    if (x <= b[from]) return a[to] + (x - a[from]) / (b[from] - a[from]) * (b[to] - a[to]);
+  }
+  return 360;
+}
+const mod = x => ((x % 360) + 360) % 360;
+const RAD = Math.PI / 180;
+
+function toHsv(hex) {
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const v = Math.max(r, g, b), d = v - Math.min(r, g, b);
+  const h = !d ? 0 : v === r ? (g - b) / d : v === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: mod(h * 60), s: v ? d / v : 0, v };
+}
+function toRgb(h, s, v) {
+  const f = n => { const k = (n + h / 60) % 6; return Math.round(255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1)))); };
+  return [f(5), f(3), f(1)];
+}
+// Wheel positions use a unit disc: red at the top, hue running clockwise, y pointing down.
+function toPoint(hsv) {
+  const a = (warp(hsv.h, 0, 1) - 90) * RAD;
+  return { x: Math.cos(a) * hsv.s, y: Math.sin(a) * hsv.s };
+}
+function rgbAt(x, y, v) {
+  return toRgb(warp(mod(Math.atan2(y, x) / RAD + 90), 1, 0), Math.min(1, Math.hypot(x, y)), v);
+}
+const css = rgb => `rgb(${rgb.join(',')})`;
+const inkOn = ([r, g, b]) => (r * 299 + g * 587 + b * 114) / 1000 > 140 ? '#111' : '#fff';
+
+// Share of the wheel's width between two points, and GeoGuessr-style exponential points for it.
+const gap = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / 2;
+const score = d => Math.round(MAX * Math.exp(-6 * Math.max(0, d - 0.01)));
+
+/* ---------- The wheel image, drawn once at full brightness ---------- */
+const SIZE = 1024;
+const disc = document.createElement('canvas');
+disc.width = disc.height = SIZE;
+{
+  const c = disc.getContext('2d'), img = c.createImageData(SIZE, SIZE);
+  for (let j = 0, p = 0; j < SIZE; j++) for (let i = 0; i < SIZE; i++, p += 4) {
+    const [r, g, b] = rgbAt((i + .5) / SIZE * 2 - 1, (j + .5) / SIZE * 2 - 1, 1);
+    img.data[p] = r; img.data[p + 1] = g; img.data[p + 2] = b; img.data[p + 3] = 255;
+  }
+  c.putImageData(img, 0, 0);
+}
+
+/* ---------- Game state ---------- */
+const DECKS = {
+  books: [...COLORS.werner.map(c => [...c, 'werner']), ...COLORS.ridgway.map(([n, h]) => [n, h, '', '', '', 'ridgway'])],
+  xkcd: COLORS.xkcd.map(([n, h]) => [n, h, '', '', '', 'xkcd']),
+};
+const SOURCES = { werner: 'Werner’s Nomenclature of Colours, 1821', ridgway: 'Ridgway’s Color Standards, 1912', xkcd: 'xkcd color survey, 2010' };
+const store = {
+  get(k) { try { return localStorage.getItem('color-guessor-' + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem('color-guessor-' + k, v); } catch { /* Private mode: just don't save. */ } },
+};
+let deck, round, target, pin, revealed, results = [];
+const seen = new Set();
+
+// Pick a hue region first, then a color in it, so the many browns and buffs don't crowd out the rest.
+function pickColor() {
+  let pool = DECKS[deck].filter(c => !seen.has(c[0].toLowerCase()));
+  if (pool.length < 50) { seen.clear(); pool = DECKS[deck]; }
+  const regions = Array.from({ length: 8 }, () => []);
+  for (const c of pool) regions[Math.floor(warp(toHsv(c[1]).h, 0, 1) / 45) % 8].push(c);
+  const filled = regions.filter(r => r.length);
+  const region = filled[Math.floor(Math.random() * filled.length)];
+  const c = region[Math.floor(Math.random() * region.length)];
+  seen.add(c[0].toLowerCase());
+  const hsv = toHsv(c[1]);
+  const [name, hex, animal, plant, mineral, source] = c;
+  return { name, hex, animal, plant, mineral, source, v: hsv.v, rgb: toRgb(hsv.h, hsv.s, hsv.v), ...toPoint(hsv) };
+}
+
+const sum = () => results.reduce((t, r) => t + r.points, 0);
+function progress() {
+  $('progress').innerHTML = `<span>Round ${round}/${ROUNDS}</span> <span>${sum().toLocaleString('en-US')} points</span>`;
+}
+function newGame() {
+  results = []; round = 0;
+  $('game').classList.remove('over');
+  $('final').hidden = true;
+  nextRound();
+}
+function nextRound() {
+  round++; target = pickColor(); pin = null; revealed = false;
+  $('name').textContent = target.name;
+  $('source').textContent = SOURCES[target.source];
+  $('ask').hidden = false;
+  $('result').hidden = true;
+  $('picked').hidden = false; showPicked();
+  $('go').disabled = true; $('go').textContent = 'Place your pin';
+  $('pin-text').textContent = '';
+  progress();
+  stopTween();
+  view = { k: 1, x: 0, y: 0 };
+  draw();
+}
+// A big flat square of the color under the pin, since the wheel's gradient makes it hard to judge.
+function showPicked() {
+  const rgb = pin && rgbAt(pin.x, pin.y, target.v), el = $('picked');
+  el.classList.toggle('empty', !rgb);
+  el.style.background = rgb ? css(rgb) : ''; el.style.color = rgb ? inkOn(rgb) : '';
+}
+function setPin(p) {
+  if (revealed) return;
+  const r = Math.hypot(p.x, p.y);
+  if (r > 1.12) return;
+  pin = r > 1 ? { x: p.x / r, y: p.y / r } : p;
+  $('go').disabled = false; $('go').textContent = 'Guess';
+  showPicked();
+  draw();
+}
+function guess() {
+  if (!pin || revealed) return;
+  revealed = true;
+  const d = gap(pin, target), points = score(d), mine = rgbAt(pin.x, pin.y, target.v);
+  results.push({ target, mine, points });
+  const pct = d * 100;
+  $('points').innerHTML = `<b>${points.toLocaleString('en-US')}</b> points, ${pct < 1 ? 'less than 1%' : Math.round(pct) + '%'} of the wheel away`;
+  for (const [id, rgb] of [['yours', mine], ['actual', target.rgb]]) {
+    $(id).style.background = css(rgb); $(id).style.color = inkOn(rgb);
+  }
+  const found = [['Animal', target.animal], ['Plant', target.plant], ['Mineral', target.mineral]].filter(x => x[1]);
+  $('note').textContent = found.length ? 'Where the book says to find it. ' + found.map(([k, v]) => `${k}: ${v}.`).join(' ') : '';
+  $('ask').hidden = true;
+  $('result').hidden = false; $('picked').hidden = true;
+  $('go').textContent = round < ROUNDS ? 'Next color' : 'See your score';
+  progress();
+  resize();
+  const k = Math.max(1, Math.min(4, 0.55 / Math.max(gap(pin, target) * 2, .01)));
+  tween({ k, x: (pin.x + target.x) / 2, y: (pin.y + target.y) / 2 });
+}
+function finish() {
+  const total = sum(), old = Number(store.get('best-' + deck)) || 0;
+  if (total > old) store.set('best-' + deck, total);
+  $('total').innerHTML = `${total.toLocaleString('en-US')}<small>out of ${(ROUNDS * MAX).toLocaleString('en-US')}</small>`;
+  $('best').textContent = total > old ? (old ? `New high score. Your old best was ${old.toLocaleString('en-US')}.` : 'That’s your first high score. Try to beat it.')
+    : `Your high score is ${old.toLocaleString('en-US')}.`;
+  $('rounds').replaceChildren(...results.map(r => {
+    const li = document.createElement('li');
+    li.innerHTML = '<div class="swatches" aria-hidden="true"><span></span><span></span></div><div><p class="n"></p><p class="p"></p></div>';
+    const [a, b] = li.querySelectorAll('.swatches span');
+    a.style.background = css(r.mine); b.style.background = css(r.target.rgb);
+    li.querySelector('.n').textContent = r.target.name;
+    li.querySelector('.p').textContent = `${r.points.toLocaleString('en-US')} points`;
+    return li;
+  }));
+  $('progress').textContent = '';
+  $('game').classList.add('over');
+  $('final').hidden = false;
+  scrollTo(0, 0);
+  $('again').focus({ preventScroll: true });
+}
+$('go').onclick = () => { if (!revealed) guess(); else if (round < ROUNDS) nextRound(); else finish(); };
+$('again').onclick = newGame;
+$('deck').onchange = () => { deck = $('deck').value; store.set('deck', deck); newGame(); };
+
+/* ---------- View and drawing ---------- */
+const canvas = $('wheel'), ctx = canvas.getContext('2d');
+let W = 0, H = 0, R = 1, view = { k: 1, x: 0, y: 0 }; // k is zoom; x, y is the wheel point at the center.
+const toScreen = p => ({ x: W / 2 + (p.x - view.x) * R * view.k, y: H / 2 + (p.y - view.y) * R * view.k });
+const toWheel = (sx, sy) => ({ x: (sx - W / 2) / (R * view.k) + view.x, y: (sy - H / 2) / (R * view.k) + view.y });
+
+function clampView() {
+  view.k = Math.max(1, Math.min(MAX_ZOOM, view.k));
+  const far = (1 - 1 / view.k) * 1.1, r = Math.hypot(view.x, view.y);
+  if (r > far) { view.x *= far / (r || 1); view.y *= far / (r || 1); }
+}
+function resize() {
+  const box = canvas.getBoundingClientRect(), dpr = Math.min(3, devicePixelRatio || 1);
+  if (!box.width || !box.height) return;
+  W = box.width; H = box.height; R = Math.max(20, Math.min(W, H) / 2 - 10);
+  const w = Math.round(W * dpr), h = Math.round(H * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  draw();
+}
+new ResizeObserver(resize).observe(canvas);
+
+let queued = false;
+function draw() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => { queued = false; paint(); });
+}
+function paint() {
+  if (!target || !W) return;
+  clampView();
+  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const c = toScreen({ x: 0, y: 0 }), r = R * view.k;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 7); ctx.clip();
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(disc, c.x - r, c.y - r, r * 2, r * 2);
+  ctx.fillStyle = `rgba(0,0,0,${1 - target.v})`; // Dimming evenly is the same as lowering HSV value.
+  ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+
+  if (revealed) {
+    const a = toScreen(pin), b = toScreen(target);
+    for (const [color, width] of [['#000', 5], ['#fff', 2.5]]) {
+      ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(width < 4 ? [7, 6] : []);
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    ctx.beginPath(); ctx.arc(b.x, b.y, 13, 0, 7);
+    ctx.fillStyle = css(target.rgb); ctx.fill();
+    ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.stroke();
+    ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+  }
+  if (pin) drawPin(toScreen(pin), css(rgbAt(pin.x, pin.y, target.v)));
+  $('in').disabled = view.k >= MAX_ZOOM - .01;
+  $('out').disabled = view.k <= 1.01;
+  $('fit').hidden = view.k <= 1.01;
+}
+// The tip marks the exact spot and the head shows the color under it, clear of your finger.
+function drawPin(p, fill) {
+  const up = p.y < 56 ? -1 : 1; // Hang below the spot near the top edge.
+  ctx.save();
+  ctx.translate(p.x, p.y); ctx.scale(1, up);
+  ctx.beginPath(); ctx.arc(0, -35, 15, Math.PI * .83, Math.PI * .17); ctx.lineTo(0, 0); ctx.closePath();
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = 7; ctx.strokeStyle = '#000'; ctx.stroke();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.stroke();
+  ctx.fillStyle = fill; ctx.fill();
+  ctx.restore();
+}
+
+/* ---------- Zooming and panning ---------- */
+function zoomAt(sx, sy, factor) {
+  const p = toWheel(sx, sy);
+  view.k = Math.max(1, Math.min(MAX_ZOOM, view.k * factor));
+  const q = toWheel(sx, sy);
+  view.x += p.x - q.x; view.y += p.y - q.y;
+  clampView(); draw();
+}
+let anim = 0;
+function stopTween() { cancelAnimationFrame(anim); }
+function tween(to) {
+  stopTween();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { view = { ...to }; draw(); return; }
+  const from = { ...view }, start = performance.now(), ms = 450;
+  const step = now => {
+    const t = Math.max(0, Math.min(1, (now - start) / ms)), e = 1 - (1 - t) ** 3;
+    view = { k: from.k * (to.k / from.k) ** e, x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e };
+    draw();
+    if (t < 1) anim = requestAnimationFrame(step);
+  };
+  anim = requestAnimationFrame(step);
+}
+function buttonZoom(factor) {
+  // Zoom toward the pin if there is one, so the buttons go where you're looking.
+  const k = Math.max(1, Math.min(MAX_ZOOM, view.k * factor));
+  const focus = pin && !revealed && factor > 1 ? pin : view;
+  tween({ k, x: focus.x, y: focus.y });
+}
+$('in').onclick = () => buttonZoom(1.8);
+$('out').onclick = () => buttonZoom(1 / 1.8);
+$('fit').onclick = () => tween({ k: 1, x: 0, y: 0 });
+
+const local = e => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+canvas.addEventListener('wheel', e => {
+  // At full size, scrolling down has nothing to zoom out of, so let it scroll the page.
+  if (!e.ctrlKey && e.deltaY > 0 && view.k <= 1) return;
+  e.preventDefault(); stopTween();
+  const px = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+  const p = local(e);
+  zoomAt(p.x, p.y, Math.exp(-Math.max(-120, Math.min(120, px)) * (e.ctrlKey ? .012 : .004)));
+}, { passive: false });
+
+const touches = new Map();
+let start = null, moved = false;
+canvas.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  stopTween();
+  canvas.setPointerCapture(e.pointerId);
+  const p = local(e);
+  if (!touches.size) { start = p; moved = false; } else moved = true;
+  touches.set(e.pointerId, p);
+});
+canvas.addEventListener('pointermove', e => {
+  const old = touches.get(e.pointerId);
+  if (!old) return;
+  const p = local(e);
+  if (touches.size === 1) {
+    if (!moved && Math.hypot(p.x - start.x, p.y - start.y) < (e.pointerType === 'mouse' ? 4 : 10)) return;
+    moved = true;
+    canvas.classList.add('drag');
+    view.x -= (p.x - old.x) / (R * view.k); view.y -= (p.y - old.y) / (R * view.k);
+    clampView(); draw();
+  } else if (touches.size === 2) {
+    const other = [...touches].find(([id]) => id !== e.pointerId)[1];
+    const was = Math.hypot(old.x - other.x, old.y - other.y), now = Math.hypot(p.x - other.x, p.y - other.y);
+    const m0 = { x: (old.x + other.x) / 2, y: (old.y + other.y) / 2 }, m1 = { x: (p.x + other.x) / 2, y: (p.y + other.y) / 2 };
+    view.x -= (m1.x - m0.x) / (R * view.k); view.y -= (m1.y - m0.y) / (R * view.k);
+    zoomAt(m1.x, m1.y, now / (was || 1));
+  }
+  touches.set(e.pointerId, p);
+});
+function lift(e) {
+  if (!touches.delete(e.pointerId)) return;
+  if (touches.size) return;
+  canvas.classList.remove('drag');
+  if (e.type === 'pointerup' && !moved) setPin(toWheel(start.x, start.y));
+}
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
+
+// Safari on a Mac reports trackpad pinches as gesture events instead of ctrl+wheel.
+let pinch = 1;
+canvas.addEventListener('gesturestart', e => { e.preventDefault(); pinch = e.scale; });
+canvas.addEventListener('gesturechange', e => {
+  e.preventDefault();
+  if (touches.size) return; // iPhone pinches are handled by the pointer events above.
+  const p = local(e); zoomAt(p.x, p.y, e.scale / pinch); pinch = e.scale;
+});
+canvas.addEventListener('gestureend', e => e.preventDefault());
+
+const HUE_NAMES = ['red', 'red-orange', 'orange', 'yellow', 'yellow-green', 'green', 'teal', 'cyan', 'sky blue', 'blue', 'purple', 'magenta'];
+canvas.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (dir && !revealed) {
+    e.preventDefault();
+    const p = pin || { x: view.x, y: view.y }, step = (e.shiftKey ? .1 : .03) / view.k;
+    let x = p.x + dir[0] * step, y = p.y + dir[1] * step;
+    const r = Math.hypot(x, y); if (r > 1) { x /= r; y /= r; }
+    setPin({ x, y });
+    const s = toScreen(pin);
+    if (s.x < 30 || s.y < 30 || s.x > W - 30 || s.y > H - 30) { view.x = pin.x; view.y = pin.y; }
+    const hue = HUE_NAMES[Math.round(mod(Math.atan2(y, x) / RAD + 90) / 30) % 12];
+    $('pin-text').textContent = `Pin on ${hue}, ${Math.round(Math.hypot(x, y) * 100)}% strength`;
+  } else if (e.key === '+' || e.key === '=') buttonZoom(1.8);
+  else if (e.key === '-') buttonZoom(1 / 1.8);
+  else if (e.key === '0') $('fit').click();
+  else if (e.key === 'Enter' && !e.repeat) { e.preventDefault(); if (!$('go').disabled) $('go').click(); }
+});
+
+/* ---------- Feedback form ---------- */
+$('feedback-form').onsubmit = async e => {
+  e.preventDefault();
+  const form = e.currentTarget, send = form.querySelector('button'), note = $('feedback-status');
+  if (send.disabled || form.elements.botcheck.checked) return;
+  note.className = '';
+  if (!$('message').value.trim()) { note.textContent = 'Write a message first.'; return; }
+  send.disabled = true; note.textContent = 'Sending…';
+  try {
+    const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+    if (!res.ok || !(await res.json()).success) throw new Error();
+    form.reset(); note.textContent = 'Thanks, your feedback was sent.';
+  } catch {
+    note.className = 'error'; note.textContent = 'Couldn’t send that. Your message is still here, so please try again.';
+  } finally { send.disabled = false; }
+};
+
+deck = DECKS[store.get('deck')] ? store.get('deck') : 'books';
+$('deck').value = deck;
+newGame();
