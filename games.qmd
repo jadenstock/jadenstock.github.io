@@ -13,7 +13,7 @@ include-in-header:
 
 [![](games/word-ladder/preview.png){width=420 fig-align="left" fig-alt="A Word Ladder question beside a ladder of ten levels"}](/games/word-ladder/)
 
-A roguelike GRE vocabulary game. Climb 10 floors of harder and harder words on 3 hearts, beat the ghosts of words you missed and pick up powers. Most runs take a few minutes, and it works on phones.
+A roguelike GRE vocabulary game. Climb 10 floors of harder and harder words on 3 hearts, beat the ghosts of words you missed and collect gear, or practice one level for as long as you like. Most runs take a few minutes, and it works on phones.
 
 ## [Chess Rewind](/chess-rewind/)
 

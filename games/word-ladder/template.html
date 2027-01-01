@@ -60,14 +60,20 @@ summary{cursor:pointer;font-weight:600}
 #missed span{color:var(--soft)}
 .about{margin:36px 0 0 96px;border-top:1px solid var(--line);padding-top:20px;max-width:62ch}.about h2{font-size:1.1rem;margin:0 0 8px}.about summary h2{display:inline;font-size:inherit;margin:0}.about details{margin:12px 0}.about a{color:inherit}
 #fbform label{display:block;margin:12px 0 4px;font-size:.92rem}#fbform textarea,#fbform input[type=email]{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:9px 11px}
-#hint{margin:14px 0 6px}#hint summary{font-weight:400;font-size:.95rem;color:var(--soft)}
+#hint{margin:-8px 0 18px}#hint summary{font-weight:400;font-size:.95rem;color:var(--soft)}
 #roots{list-style:none;margin:8px 0 0;padding:0}#roots li{padding:3px 0}
 .links{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}.links.left{justify-content:flex-start}
 #hud{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin:0 0 16px 96px;font-variant-numeric:tabular-nums}
 #hearts{color:var(--bad);font-size:1.5rem;letter-spacing:3px;line-height:1}#score{font-weight:700}#streak,#where{color:var(--soft)}#where{margin-left:auto}
-#powers{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#powerInfo{flex-basis:100%;margin:2px 0 0;color:var(--soft);font-size:.92rem}#after{scroll-margin-bottom:12px}
-.power{background:none;color:inherit;border:1px solid var(--line);border-radius:6px;padding:2px 9px;font-size:.85rem;cursor:help}
+#gear{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#gearInfo{flex-basis:100%;margin:2px 0 0;color:var(--soft);font-size:.92rem}#after{scroll-margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:8px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.88rem;line-height:1.25;min-width:0}
+.slot i{font-style:normal;font-size:1.3rem;line-height:1}.slot span span{display:block;color:var(--soft);font-size:.8rem}.slot.empty{background:none;border-style:dashed;color:var(--soft)}.slot.empty i{opacity:.35;filter:grayscale(1)}.slot.spent i{opacity:.35}
+#grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 18px}
+.know{background:none;border:1px solid var(--line);border-radius:8px;padding:11px 4px;font-size:.92rem;min-width:0;overflow-wrap:anywhere}.know[aria-pressed=true]{background:var(--goodbg);border-color:var(--good);font-weight:600}
+#levelbar{margin:0 0 16px 96px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}#level{font:inherit;color:inherit;background:var(--card);border:1px solid var(--soft);border-radius:8px;padding:8px 10px;max-width:100%}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.act{background:none;border:1px dashed var(--line);border-radius:8px;padding:9px 14px;color:var(--soft);font-size:.92rem}#bet[aria-pressed=true]{border-style:solid;border-color:var(--bad)}
+.opt.out{text-decoration:line-through;opacity:.5}
 #ladder.tall .rung{height:28px}.rung.past{background:var(--line);color:var(--ink)}
 #quiz.ghost #kind{color:var(--ink);font-weight:600}
 #bet[aria-pressed=true]{color:var(--bad);font-weight:700}
@@ -84,10 +90,10 @@ main{padding:calc(14px + env(safe-area-inset-top)) 14px calc(96px + env(safe-are
 header{margin-bottom:10px;align-items:center}header .tag{display:none}
 .game{grid-template-columns:minmax(0,1fr);gap:10px}
 #ladder,#ladder.tall{flex-direction:row-reverse;gap:3px}#ladder .rung,#ladder.tall .rung{flex:1;height:24px;font-size:.75rem}
-.stats,details,.about,#hud{margin-left:0}#hud{margin-bottom:10px;gap:4px 14px}#hearts{font-size:1.3rem}.power{padding:5px 11px}
+.stats,details,.about,#hud,#levelbar{margin-left:0}#levelbar{margin-bottom:10px}#hud{margin-bottom:10px;gap:4px 14px}#hearts{font-size:1.3rem}#gear{gap:6px;margin-top:2px}.slot{padding:6px 7px;gap:6px;font-size:.78rem}.slot i{font-size:1.1rem}.slot span span{display:none}#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.know{padding:10px 2px;font-size:.86rem;min-height:44px}.acts{margin-top:16px}.act{flex:1;min-height:46px}
 .card{padding:16px 14px}#prompt{font-size:1.25rem;margin-bottom:14px}#prompt.word{font-size:2.1rem}#sayTop{margin:-6px 0 14px}.kind{margin-bottom:6px}
 .opt{padding:11px 13px;margin-bottom:7px;min-height:46px}.big{font-size:1.6rem}.rules li{margin-bottom:5px}
-.link,summary{padding:9px 0}#hint{margin:4px 0 0}
+.link,summary{padding:9px 0}#hint{margin:-6px 0 10px}
 #after{margin-top:12px;padding-top:12px;scroll-margin-bottom:calc(86px + env(safe-area-inset-bottom))}
 #next{position:fixed;z-index:2;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));margin:0;padding:15px;box-shadow:0 0 0 14px var(--bg)}
 }
@@ -97,7 +103,8 @@ header{margin-bottom:10px;align-items:center}header .tag{display:none}
 <main>
 <header><div><h1>Word Ladder</h1><p class="tag">A roguelike GRE vocabulary game</p></div><div class="links"><button class="link" id="reset">Start over</button><button class="link" id="mode"></button></div></header>
 <div id="top"></div>
-<div id="hud" hidden><span id="hearts" role="img"></span><span id="score"></span><span id="streak"></span><span id="where"></span><div id="powers"></div><p id="powerInfo" role="status" hidden></p></div>
+<div id="hud" hidden><span id="hearts" role="img"></span><span id="score"></span><span id="streak"></span><span id="where"></span><div id="gear"></div><p id="gearInfo" role="status" hidden></p></div>
+<div id="levelbar" hidden><label for="level">Practice</label><select id="level"></select></div>
 <div class="game">
   <div id="ladder" role="img"></div>
   <section class="card">
@@ -106,9 +113,9 @@ header{margin-bottom:10px;align-items:center}header .tag{display:none}
     <p class="kind" id="kind"></p>
     <h2 id="prompt"></h2>
     <p class="say" id="sayTop"></p>
-    <div id="opts"></div>
     <details id="hint"><summary>Hint: word origins<span id="hintNote"></span></summary><ul id="roots"></ul></details>
-    <div class="links left"><button class="link" id="skip"></button><button class="link" id="bet" hidden></button></div>
+    <div id="opts"></div>
+    <div class="acts"><button class="act" id="skip"></button><button class="act" id="bet" hidden></button></div>
     <div id="after" hidden>
       <p id="verdict" role="status"></p>
       <p id="meaning"></p>
@@ -126,8 +133,8 @@ header{margin-bottom:10px;align-items:center}header .tag{display:none}
 <section class="about">
 <details id="how"><summary><h2>How it works</h2></summary>
 <p>Word Ladder has /*COUNT*/ words, from everyday ones like "fragile" to rarities like "absquatulate", sorted into 10 levels. You pick a word's meaning, find the word for a definition, or complete a sentence. </p>
-<p>In climb mode, you have 3 hearts to get up 10 floors of harder and harder words. A full climb is 30 words or fewer. Words you miss come back as ghosts, and beating one wins back a heart. You can take a short entry test to start higher. Between floors you choose your route and pick up powers.</p>
-<p>In practice mode, right answers move you up and wrong ones move you down, until you're getting about half of the new words right. Words you miss come back until you've got them right twice. If you're stuck, open the hint to see the Latin, Greek or other roots. A right answer with a hint moves you up half as far.</p>
+<p>In climb mode, you have 3 hearts to get up 10 floors of harder and harder words. A full climb is 30 words or fewer. Words you miss come back as ghosts, and beating one wins back a heart. To start higher, tap the words you know in a quick grid of 25. As you climb, you collect a weapon, armor and a trinket, each with its own effect.</p>
+<p>In practice mode, right answers move you up and wrong ones move you down, until you're getting about half of the new words right. You can also pick one level and stay on it for as long as you like. Words you miss come back until you've got them right twice. If you're stuck, open the hint to see the Latin, Greek or other roots. A right answer with a hint moves you up half as far.</p>
 <p>Your progress is saved only in this browser. The words, levels, pronunciations and origins were written with AI and may contain mistakes, so check a dictionary before relying on one.</p>
 </details>
 <details id="fb"><summary>Send feedback or report a mistake</summary>
@@ -168,8 +175,12 @@ function rate(s,l,ok,hinted){
   s.n++;s.hist.push(ok?1:0);if(s.hist.length>200)s.hist.shift();
 }
 function nextWord(s,last){
-  const due=Object.keys(s.review).filter(w=>byWord[w]&&s.review[w].due<=s.turn&&w!==last);
+  const due=Object.keys(s.review).filter(w=>byWord[w]&&(!s.lock||byWord[w].lvl===s.lock)&&s.review[w].due<=s.turn&&w!==last);
   if(due.length)return{x:byWord[due.sort((a,b)=>s.review[a].due-s.review[b].due)[0]],review:true};
+  if(s.lock){ // staying on one level: new words first, then the ones seen longest ago, forever
+    const all=WORDS.filter(x=>x.lvl===s.lock&&x.w!==last),fresh=all.filter(x=>!(x.w in s.seen));
+    return{x:pick(fresh.length?fresh:all.sort((a,b)=>s.seen[a.w]-s.seen[b.w]).slice(0,20)),review:false};
+  }
   let pool=WORDS.filter(x=>!(x.w in s.seen));
   // Nothing new close to your level: recycle the words you saw longest ago.
   if(!pool.some(x=>Math.abs(x.lvl-s.rating)<1.5))
@@ -190,63 +201,80 @@ function distractors(x){
 }
 function settle(s,x,ok,review,hinted){
   s.turn++;s.seen[x.w]=s.turn;
-  if(!review)rate(s,x.lvl,ok,hinted); // a right answer with a hint moves you up half as far
+  if(!review&&s.lock){s.hist.push(ok?1:0);if(s.hist.length>200)s.hist.shift()}
+  else if(!review)rate(s,x.lvl,ok,hinted); // a right answer with a hint moves you up half as far
   if(!ok)s.review[x.w]={due:s.turn+6,right:0};
   else if(review){const r=s.review[x.w];if(!hinted)r.right++;if(r.right>=2)delete s.review[x.w];else r.due=s.turn+20}
 }
 // --- Climb mode: one self-contained run. Rules only; the screens are below.
-const TOP=10,PER=3,STEEP=2,PASS_EVERY=2,SLOPE=1.25,GHOST_GAP=2; // tuned with simulated players
-const TEST=[3,5,7]; // entry test: one word from each of these floors; you start on the last one you get right
-const POWERS={
-  etymologist:["Etymologist","Hints no longer halve your points."],
-  exorcist:["Exorcist","Beating a ghost restores two hearts instead of one."],
-  editor:["Editor","The first question on each floor has two wrong choices crossed out."],
-  shield:["Shield","Blocks one lost heart. Recharges with a streak of 6."],
-  secondwind:["Second wind","Once per run, losing your last heart leaves you with one."],
-  gambler:["Gambler","You can bet on any question: triple points if you're right, one extra heart lost if you're wrong."],
-  unbroken:["Unbroken","Passing doesn't end your streak."],
-  latinist:["Latinist","Words from Latin score double."]};
-const REWARDS={power:"Clear it to choose a new power.",heart:"Clear it to gain an extra heart.",double:"Everything on this floor scores double."};
-const has=(r,p)=>r.powers.includes(p);
+const TOP=10,PER=3,PASS_EVERY=2,SLOPE=1.25,GHOST_GAP=2,LATIN=1.5,BET=2,FULL=4,SLAY=4; // tuned with simulated players
+const LOOT=[1,4,7]; // clearing these floors lets you choose a piece of gear
+const SLOTS={weapon:"⚔️",armor:"🛡️",trinket:"💍"};
+const GEAR={
+  sword:["weapon","🗡️","Silver sword",`Ghosts score ×${SLAY} and restore two hearts instead of one.`],
+  blade:["weapon","🏛️","Roman blade",`Words from Latin score ×${LATIN}.`],
+  dagger:["weapon","🎲","Gambler's dagger",`Once per floor, bet on a question: ×${BET} points if you're right, one extra heart lost if you're wrong.`],
+  shield:["armor","🛡️","Shield",`Blocks one lost heart. Recharges with a streak of ${FULL}.`],
+  cloak:["armor","🔥","Phoenix cloak","Once per climb, losing your last heart leaves you with one."],
+  plate:["armor","❤️","Heart plate","One more heart, now and for the rest of the climb."],
+  lens:["trinket","🔎","Scholar's lens","Opening a hint also crosses out a wrong choice. Hints still halve your points."],
+  pen:["trinket","🖍️","Red pen","The first question on each floor has two wrong choices crossed out."],
+  feather:["trinket","🪶","Feather","Passing doesn't end your streak, and you get one extra pass right away."]};
+const has=(r,p)=>r.gear.includes(p);
 const mult=n=>1+Math.min(3,Math.floor(n/3));
-const newRun=()=>({floor:1,start:1,t:0,entering:false,i:0,hearts:3,max:3,score:0,streak:0,best:0,steep:false,reward:null,passes:1,shield:true,haunted:false,windUsed:false,
-  powers:[],offer:null,doorReward:null,ghosts:[],used:[],log:[""],beaten:[],missed:[],phase:"q",cur:null,killer:null,won:false});
-const floorLevel=(f,steep)=>Math.min(10,1+(f-1)*SLOPE+(steep?STEEP:0));
-const newTest=()=>Object.assign(newRun(),{phase:"test"});
+const newRun=()=>({floor:1,start:1,picks:0,i:0,hearts:3,max:3,score:0,streak:0,best:0,passes:1,shield:true,haunted:false,windUsed:false,betFloor:0,note:"",
+  gear:[],offer:null,ghosts:[],used:[],log:[""],beaten:[],missed:[],phase:"q",cur:null,killer:null,won:false});
+const floorLevel=f=>Math.min(10,1+(f-1)*SLOPE);
+function offerGear(r){const left=Object.keys(GEAR).filter(k=>!r.gear.some(g=>GEAR[g][0]===GEAR[k][0]));r.phase="gear";r.offer=shuffle(left).slice(0,3)}
 function startAt(r,f){
-  r.floor=r.start=f;r.log=[""];r.i=0;
+  r.floor=r.start=f;
   for(let i=1;i<f;i++)r.score+=Math.round(floorLevel(i)*10)*PER; // skipped floors count as if cleared without a streak
-  if(f>1){r.entering=true;r.phase="power";r.offer=shuffle(Object.keys(POWERS)).slice(0,3)}else r.phase="q";
+  r.picks=LOOT.filter(l=>l<f).length;if(r.picks)offerGear(r); // and you get the gear they would have given you
   return r;
 }
-function resolveTest(r,ok){
-  const w=r.cur.w;r.cur=null;
-  if(ok)r.t++;else r.missed.push(w);
-  if(!ok||r.t===TEST.length)startAt(r,r.t?TEST[r.t-1]:1);
+// Placement: tap the words you know. Levels are spread evenly, and a few words are invented to catch over-claiming.
+const FAKES=["quandulous","brivelous","tandorific","scorvent","mellitrude","obfentious","pernactive","vantuline","cromulate","drelling","asprenate","fostulent"];
+const START_MAX=7,EASE=1;
+function newGrid(){
+  const out=[];
+  for(let l=1;l<=10;l++)out.push(...shuffle(WORDS.filter(x=>x.lvl===l&&x.w.length<13)).slice(0,l===5||l===6?3:2).map(x=>x.w));
+  return shuffle(out.concat(shuffle([...FAKES]).slice(0,3)));
+}
+function place(grid,known){
+  const real=grid.filter(w=>byWord[w]),fakes=grid.filter(w=>!byWord[w]&&known.includes(w));let best=-1e9,level=1;
+  for(let a=0;a<=11;a+=.25){ // most likely ability, allowing for the odd slip
+    let p=-((a-5)**2)/50;
+    for(const w of real){const k=.03+.94/(1+Math.exp((byWord[w].lvl-a)*1.2));p+=Math.log(known.includes(w)?k:1-k)}
+    if(p>best){best=p;level=a}
+  }
+  level=Math.max(1,Math.min(10,level-1.5*fakes.length));
+  let floor=1;while(floor<START_MAX&&floorLevel(floor+1)<=level-EASE)floor++;
+  return{level:Math.round(level),floor,fakes};
 }
 function runNext(r){
   if(r.cur)return r.cur;
   const g=r.i>0&&!r.haunted&&r.ghosts.find(g=>g.due<=r.floor),modes=["def","word","blank"];
   if(g){r.haunted=true;r.ghosts.splice(r.ghosts.indexOf(g),1);return r.cur={w:g.w,ghost:true,mode:pick(modes.filter(m=>m!==g.mode))}}
-  const t=r.phase==="test"?floorLevel(TEST[r.t]):floorLevel(r.floor,r.steep),x=WORDS.filter(x=>!r.used.includes(x.w)).map(x=>[Math.abs(x.lvl-t)+Math.random()*.8,x]).sort((a,b)=>a[0]-b[0])[0][1];
+  const t=floorLevel(r.floor),x=WORDS.filter(x=>!r.used.includes(x.w)).map(x=>[Math.abs(x.lvl-t)+Math.random()*.8,x]).sort((a,b)=>a[0]-b[0])[0][1];
   r.used.push(x.w);return r.cur={w:x.w,ghost:false,mode:pick(["def","def","word","blank","blank"])};
 }
 function resolve(r,res,{hint=false,bet=false}={}){
-  const {w,ghost,mode}=r.cur,x=byWord[w],out={pts:0,healed:0,lost:0,blocked:false,wind:false};r.cur=null;
+  const {w,ghost,mode}=r.cur,x=byWord[w],out={pts:0,healed:0,lost:0,blocked:false,wind:false};r.cur=null;r.note="";
+  if(bet)r.betFloor=r.floor;
   if(res==="right"){
-    r.streak++;r.best=Math.max(r.best,r.streak);if(r.streak%6===0)r.shield=true;
-    out.pts=Math.round(x.lvl*10*mult(r.streak)*(hint&&!has(r,"etymologist")?.5:1)*(bet?3:1)*(r.steep&&r.reward==="double"?2:1)*(has(r,"latinist")&&x.root.startsWith("Latin")?2:1));
+    r.streak++;r.best=Math.max(r.best,r.streak);if(r.streak%FULL===0)r.shield=true;
+    out.pts=Math.round(x.lvl*10*mult(r.streak)*(hint?.5:1)*(bet?BET:1)*(ghost&&has(r,"sword")?SLAY:1)*(has(r,"blade")&&x.root.startsWith("Latin")?LATIN:1));
     r.score+=out.pts;
-    if(ghost){const h=Math.min(r.max,r.hearts+(has(r,"exorcist")?2:1));out.healed=h-r.hearts;r.hearts=h;if(!r.beaten.includes(w))r.beaten.push(w)}
+    if(ghost){const h=Math.min(r.max,r.hearts+(has(r,"sword")?2:1));out.healed=h-r.hearts;r.hearts=h;if(!r.beaten.includes(w))r.beaten.push(w)}
   }else{
-    if(!(res==="pass"&&has(r,"unbroken")))r.streak=0;
+    if(!(res==="pass"&&has(r,"feather")))r.streak=0;
     if(!r.missed.includes(w))r.missed.push(w);
     if(res==="pass")r.passes--;
     else{
       r.ghosts.push({w,mode,due:r.floor+GHOST_GAP});
       if(has(r,"shield")&&r.shield){r.shield=false;out.blocked=true}
       else{out.lost=bet?2:1;r.hearts-=out.lost}
-      if(r.hearts<=0&&has(r,"secondwind")&&!r.windUsed){r.windUsed=true;r.hearts=1;out.wind=true}
+      if(r.hearts<=0&&has(r,"cloak")&&!r.windUsed){r.windUsed=true;r.hearts=1;out.wind=true}
     }
   }
   r.log[r.log.length-1]+=res==="right"?(ghost?"👻":"🟩"):res==="pass"?"🟨":"🟥";
@@ -254,20 +282,20 @@ function resolve(r,res,{hint=false,bet=false}={}){
   if(r.hearts<=0){r.hearts=0;r.phase="over";r.killer=w}
   else if(r.i>=PER){
     if(r.floor===TOP){r.phase="over";r.won=true}
-    else{
-      const reward=r.floor===1?"power":r.steep?r.reward:null;
-      if(reward==="heart"){r.max++;r.hearts++}
-      const left=Object.keys(POWERS).filter(p=>!has(r,p));
-      if(reward==="power"&&left.length){r.phase="power";r.offer=shuffle(left).slice(0,3)}else r.phase="door";
-      r.doorReward=pick(left.length?["power","power","power","heart","double"]:["heart","double"]);
-    }
+    else if(LOOT.includes(r.floor)){r.picks=1;r.cleared=true;offerGear(r)}
+    else r.phase="cleared";
   }
   return out;
 }
-function takePower(r,p){r.powers.push(p);r.offer=null;r.phase=r.entering?"q":"door";r.entering=false}
-function takeDoor(r,steep){r.floor++;r.i=0;r.steep=steep;r.reward=steep?r.doorReward:null;if((r.floor-1)%PASS_EVERY===0)r.passes=1;r.haunted=false;r.log.push("");r.phase="q"}
+function takeGear(r,k){
+  r.gear.push(k);r.offer=null;r.picks--;
+  if(k==="plate"){r.max++;r.hearts++}
+  if(k==="feather")r.passes++;
+  if(r.picks>0)offerGear(r);else if(r.cleared){r.cleared=false;nextFloor(r)}else r.phase="q";
+}
+function nextFloor(r){r.floor++;r.i=0;if((r.floor-1)%PASS_EVERY===0)r.passes=Math.max(1,r.passes);r.haunted=false;r.log.push("");r.phase="q"}
 /*UI*/
-const $=id=>document.getElementById(id),KEY="word-ladder-v1",RUN="word-ladder-run2",BEST="word-ladder-best2",MODE="word-ladder-mode";
+const $=id=>document.getElementById(id),KEY="word-ladder-v1",RUN="word-ladder-run3",BEST="word-ladder-best3",PLACE="word-ladder-place",MODE="word-ladder-mode";
 const keyed=(id,text,key)=>$(id).replaceChildren(text,Object.assign(document.createElement('span'),{className:'key',textContent:` (${key})`}));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -287,12 +315,11 @@ function showSay(id,w){
 }
 function ask(){
   let x,mode,label="";
-  if(climbing){const c=runNext(R);save();x=byWord[c.w];mode=c.mode;if(R.phase==="test")label=`Entry test: get this right to start on floor ${TEST[R.t]}. `;if(c.ghost)label="👻 A ghost! Beat this word to win back a heart. "}
+  if(climbing){const c=runNext(R);save();x=byWord[c.w];mode=c.mode;label=R.note;if(c.ghost)label+="👻 A ghost! Beat this word to win back a heart. "}
   else{const n=nextWord(S,Q&&Q.x.w);x=n.x;mode=pick(["def","def","word","blank","blank"]);Q={review:n.review};if(n.review)label="Review: you missed this one before. "}
   Q={x,mode,review:Q&&Q.review,done:false,bet:false,hinted:false,opts:shuffle([x,...distractors(x)])};
-  const test=climbing&&R.phase==="test";
-  if(climbing&&!test&&R.i===0&&has(R,"editor"))Q.opts=shuffle([x,Q.opts.find(o=>o!==x)]);
-  choices=null;$("powerInfo").hidden=true;$("screen").dataset.start="";$("quiz").hidden=false;$("screen").hidden=true;
+  if(climbing&&R.i===0&&has(R,"pen"))Q.opts=shuffle([x,Q.opts.find(o=>o!==x)]);
+  choices=null;$("gearInfo").hidden=true;$("screen").dataset.start="";$("quiz").hidden=false;$("screen").hidden=true;
   $("quiz").classList.toggle("ghost",climbing&&R.cur.ghost);
   $("kind").textContent=label+{def:`What does this ${POS[x.pos]} mean?`,word:`Which ${POS[x.pos]} fits this definition?`,blank:"Which word best completes the sentence?"}[mode];
   const p=$("prompt");p.className=mode==="def"?"word":"";p.textContent="";
@@ -300,23 +327,20 @@ function ask(){
   else p.textContent=mode==="word"?x.def:x.ex.replace(/\b([Aa])n? ___/,"$1(n) ___").replace("___","_______");
   if(mode==="def")showSay("sayTop",x.w);else $("sayTop").hidden=true;
   $("opts").replaceChildren(...Q.opts.map((o,i)=>option(i,mode==="def"?o.def:o.w,()=>answer(i))));
-  $("hint").hidden=test;$("hint").open=false;$("roots").replaceChildren(...(mode==="def"?[x]:Q.opts).map(o=>{
+  $("hint").open=false;$("roots").replaceChildren(...(mode==="def"?[x]:Q.opts).map(o=>{
     const li=el("li");if(mode!=="def")li.append(el("strong","",o.w+": "));li.append(o.root);return li}));
-  keyed("hintNote",climbing&&!has(R,"etymologist")?", for half points":"","H");
-  keyed("skip",!climbing||test?"I don't know":R.passes>0?"Pass: no heart lost, but your streak "+(has(R,"unbroken")?"stays":"ends"):"I don't know: costs a heart","5");
-  $("bet").hidden=!(climbing&&has(R,"gambler"));$("bet").setAttribute("aria-pressed","false");keyed("bet","Bet on this one","B");
+  keyed("hintNote",climbing?", for half points"+(has(R,"lens")?" and one choice fewer":""):"","H");
+  keyed("skip",!climbing?"I don't know":R.passes>0?"Pass: no heart lost, but your streak "+(has(R,"feather")?"stays":"ends"):"I don't know: costs a heart","5");
+  $("bet").hidden=!(climbing&&has(R,"dagger")&&R.betFloor!==R.floor);$("bet").setAttribute("aria-pressed","false");keyed("bet","Bet on this one","B");
   $("skip").hidden=false;$("after").hidden=true;draw();toTop();
 }
 // On a phone, bring the new question into view if the page was scrolled down
 function toTop(){const t=$("top").getBoundingClientRect().top;if(t<0)scrollBy(0,t-10)}
 function option(i,text,fn){const b=el("button","opt");b.append(el("b","",i+1),el("span","",text));b.onclick=fn;return b}
 function answer(i){
-  if(Q.done||i>=Q.opts.length)return;Q.done=true;if($("hint").open)Q.hinted=true;
+  if(Q.done||i>=Q.opts.length||i===Q.out)return;Q.done=true;if($("hint").open)Q.hinted=true;
   const {x}=Q,ok=i>=0&&Q.opts[i]===x;let head=ok?"Correct":i<0?"Now you know":"Not quite";
-  if(climbing&&R.phase==="test"){
-    resolveTest(R,ok);
-    head+=R.phase==="test"?`! You can start on floor ${TEST[R.t-1]}`:`. You start on floor ${R.start}`;
-  }else if(climbing){
+  if(climbing){
     const ghost=R.cur.ghost,o=resolve(R,ok?"right":i<0&&R.passes>0?"pass":"wrong",{hint:Q.hinted,bet:Q.bet});
     if(ok){head=`${ghost?"Ghost beaten!":"Correct!"} +${o.pts.toLocaleString()}`+(o.healed?` and ${"♥".repeat(o.healed)} back`:"");
       if(R.streak%3===0&&R.streak<=9)head+=`. Streak of ${R.streak}: points ×${mult(R.streak)}`}
@@ -332,7 +356,7 @@ function answer(i){
   $("meaning").textContent=`${x.w} (${POS[x.pos]}, level ${x.lvl}): ${x.def}`;
   if(Q.mode==="def")$("sayAfter").hidden=true;else showSay("sayAfter",x.w);
   const e=x.ex.replace("___",x.w);$("example").textContent=e[0].toUpperCase()+e.slice(1);
-  $("next").textContent=!climbing||R.phase==="test"||R.phase==="q"&&R.i>0?"Next word":climbing&&R.phase==="q"||R.entering?"Start climbing":R.phase==="over"?"See how you did":"Floor cleared!";
+  $("next").textContent=!climbing||R.phase==="q"?"Next word":R.phase==="over"?"See how you did":R.phase==="gear"?"Floor cleared! Choose your gear":`Floor cleared! On to floor ${R.floor+1}`;
   $("skip").hidden=true;$("bet").hidden=true;$("after").hidden=false;draw();$("next").focus({preventScroll:true});$("after").scrollIntoView({block:"nearest"});
 }
 // Screens between questions
@@ -346,37 +370,51 @@ function button(text,fn){const b=el("button","next",text);b.onclick=fn;return b}
 function go(){
   if(!climbing)return ask();
   if(!R)return startScreen();
-  if(R.phase==="q"||R.phase==="test")return ask();
+  if(R.phase==="cleared"){nextFloor(R);save()}
+  if(R.phase==="q")return ask();
   if(R.phase==="over")return overScreen();
-  if(R.phase==="power")return choose(R.entering?`You start on floor ${R.floor}`:"Choose a power",(R.entering?"Choose a power to begin with. ":"")+"It lasts for the rest of this climb.",R.offer.map(p=>({name:POWERS[p][0],text:POWERS[p][1],go(){takePower(R,p);save();go()}})));
-  choose(`Floor ${R.floor} cleared`,`Choose your way up to floor ${R.floor+1}.`,[
-    {name:"The stairs",text:"Words a little harder than the last floor.",go(){takeDoor(R,false);save();go()}},
-    {name:"The steep climb",text:"Noticeably harder words. "+REWARDS[R.doorReward],go(){takeDoor(R,true);save();go()}}]);
+  choose(R.cleared?`Floor ${R.floor} cleared`:`You start on floor ${R.floor}`,R.note+`Choose ${R.picks>1?R.picks+" pieces of gear, one at a time":"a piece of gear"}. It lasts for the rest of this climb.`,
+    R.offer.map(k=>({name:`${GEAR[k][1]} ${GEAR[k][2]} (${GEAR[k][0]})`,text:GEAR[k][3],go(){takeGear(R,k);save();go()}})));
 }
 function begin(r=newRun()){R=r;save();go()}
 function startScreen(){
   const best=load(BEST,null),ul=el("ul","rules");
   [`${TOP} floors, ${PER} words on each, 3 hearts. The words keep getting harder.`,
+   "Clear floors to collect a weapon, armor and a trinket.",
    "Miss a word and it returns as a ghost. Beat it to win a heart back.",
    "Streaks multiply your points. A free pass every other floor saves a heart but ends your streak."].forEach(t=>ul.append(el("li","",t)));
-  const last=R&&R.start>1?R.start:0,list=[
-    {name:"Take the entry test",text:`Up to ${TEST.length} words, each harder than the last. The more you get right, the higher you start.`,go:()=>begin(newTest())},
-    ...(last?[{name:`Start on floor ${last} again`,text:"Where your last test put you.",go:()=>begin(startAt(newRun(),last))}]:[]),
-    {name:"Start from floor 1",text:"Begin with the easiest words.",go:()=>begin()}];
+  const last=load(PLACE,null),floor=last?last.floor:1,list=[
+    {name:last?"Find my floor again":"Find my floor",text:"Tap the words you know in a grid of 25. Takes under a minute.",go:gridScreen},
+    ...(floor>1?[{name:`Start on floor ${floor} again`,text:"Where the word grid put you.",go:()=>begin(startAt(newRun(),floor))}]:[]),
+    {name:"Start from floor 1",text:"Begin with the easiest words.",go:()=>begin()},
+    {name:"Practice one level",text:"No hearts and no end. Pick a level and play as long as you like.",go:()=>practice(last?last.level:S.lock||Math.round(S.rating))}];
   choose(START,"",list);
   $("screen").children[1].replaceWith(ul,...(best?[el("p","kind",`Your best: ${best.score.toLocaleString()} points, ${best.won?"reached the top":"floor "+best.floor}.`)]:[]));
 }
+function gridScreen(){
+  const words=newGrid(),known=new Set(),box=el("div");box.id="grid";
+  const done=button("",()=>{
+    const p=place(words,[...known]);store(PLACE,{floor:p.floor,level:p.level});
+    const n=startAt(newRun(),p.floor);n.used=[...known].filter(w=>byWord[w]);
+    n.note=(p.fakes.length?`${p.fakes.map(w=>`"${w}"`).join(" and ")} ${p.fakes.length>1?"aren't real words":"isn't a real word"}, so you start a little lower. `:"")+(p.floor===1?"You start on floor 1. ":"");
+    begin(n)});
+  const label=()=>done.textContent=known.size?`Done: I know ${known.size}`:"Done: I don't know any";label();
+  words.forEach(w=>{const b=el("button","know",w);b.setAttribute("aria-pressed","false");b.onclick=()=>{known.has(w)?known.delete(w):known.add(w);b.setAttribute("aria-pressed",known.has(w));label()};box.append(b)});
+  screen("Which of these do you know?",el("p","kind","Tap every word you could define. Skip any you're unsure of: a few are made up."),box,done);
+  $("screen").dataset.start="1";draw();
+}
+function practice(level){climbing=false;store(MODE,"practice");if(S.lock!==level)S.hist=[];S.lock=level;Q=null;save();disarm();ask()}
 function wordList(title,ws){if(!ws.length)return[];const ul=el("ul","words");ws.forEach(w=>{const li=el("li");li.append(el("strong","",w),el("span",""," – "+byWord[w].def));ul.append(li)});return[el("h3","",title),ul]}
 function overScreen(){
   const old=load(BEST,null),record=!old||R.score>old.score;
   if(record&&R.score)store(BEST,{score:R.score,floor:R.floor,won:R.won});
   const k=R.killer&&byWord[R.killer],still=R.missed.filter(w=>!R.beaten.includes(w)&&w!==R.killer);
   const share=button(navigator.share&&matchMedia("(hover:none)").matches?"Share result":"Copy result",async()=>{
-    const t=`Word Ladder 🪜 ${R.won?"reached the top!":`floor ${R.floor} of ${TOP}`}${R.start>1?` (started on ${R.start})`:""}\n${R.score.toLocaleString()} points, best streak ${R.best}\n${[...R.log].reverse().join("\n")}`;
+    const t=`Word Ladder 🪜 ${R.won?"reached the top!":`floor ${R.floor} of ${TOP}`}${R.start>1?` (started on ${R.start})`:""} ${R.gear.map(k=>GEAR[k][1]).join("")}\n${R.score.toLocaleString()} points, best streak ${R.best}\n${[...R.log].reverse().join("\n")}`;
     if(navigator.share&&matchMedia("(hover:none)").matches){try{await navigator.share({text:t+"\nhttps://jadenstock.github.io/games/word-ladder/"})}catch(e){}return}
     try{await navigator.clipboard.writeText(t);share.textContent="Copied"}catch(e){share.textContent="Couldn't copy"}});
   share.classList.add("quiet");
-  const again=button("Climb again",startScreen),row=el("div","row");row.append(again,share);
+  const again=button("Climb again",startScreen),row=el("div","row"),lv=Math.round(floorLevel(R.floor)),prac=button(`Practice level ${lv}`,()=>practice(lv));prac.classList.add("quiet");row.append(again,prac,share);
   screen(R.won?"You reached the top!":`You fell on floor ${R.floor}`,
     el("p","score",`${R.score.toLocaleString()} points`),
     el("p","kind",`Best streak: ${R.best}. `+(record&&old&&R.score?`New record, up from ${old.score.toLocaleString()}.`:old&&!record?`Your best is ${old.score.toLocaleString()}.`:"")),
@@ -385,11 +423,11 @@ function overScreen(){
   again.focus({preventScroll:true});
 }
 function draw(){
-  const run=climbing&&R&&!$("screen").dataset.start&&R.phase!=="test",n=climbing?TOP:10,at=climbing?(!R||$("screen").dataset.start?0:R.phase==="test"?TEST[Q&&Q.done?R.t-1:R.t]:R.floor):Math.min(10,Math.max(1,Math.round(S.rating)));
+  const run=climbing&&R&&!$("screen").dataset.start,n=climbing?TOP:10,at=climbing?(!R||$("screen").dataset.start?0:R.floor):S.lock||Math.min(10,Math.max(1,Math.round(S.rating)));
   $("ladder").classList.toggle("tall",climbing);
   $("ladder").replaceChildren(...Array.from({length:n},(_,i)=>el("div","rung"+(n-i===at?" on":climbing&&n-i<at?" past":""),n-i)));
   $("ladder").setAttribute("aria-label",climbing?`Floor ${at} of ${TOP}`:`You are at level ${at} of 10`);
-  $("practice").hidden=climbing;$("hud").hidden=!run;
+  $("practice").hidden=$("levelbar").hidden=climbing;$("level").value=S.lock||0;$("hud").hidden=!run;
   $("mode").textContent=climbing?"Practice mode":"Climb mode";
   if(!armed)$("reset").textContent=climbing?"Restart climb":"Start over";
   $("reset").hidden=climbing&&(!R||!!$("screen").dataset.start||R.phase==="over");
@@ -397,27 +435,35 @@ function draw(){
     $("hearts").textContent="♥".repeat(R.hearts)+"♡".repeat(Math.max(0,R.max-R.hearts));$("hearts").setAttribute("aria-label",`${R.hearts} of ${R.max} hearts`);
     $("score").textContent=`${R.score.toLocaleString()} points`;
     $("streak").textContent=R.streak?`Streak ${R.streak}`+(mult(R.streak)>1?` (×${mult(R.streak)})`:""):"";
-    $("where").textContent=R.phase==="q"?`${R.steep?"Steep floor":"Floor"} ${R.floor}, word ${Math.min(PER,R.i+(Q&&Q.done?0:1))} of ${PER}`:"";
-    $("powers").replaceChildren(...R.powers.map(p=>{const s=el("button","power",POWERS[p][0]+(p==="secondwind"&&R.windUsed?" (used)":p==="shield"&&!R.shield?" (recharging)":""));s.title=POWERS[p][1];s.onclick=()=>{const i=$("powerInfo"),t=`${POWERS[p][0]}: ${POWERS[p][1]}`;i.hidden=!i.hidden&&i.textContent===t;i.textContent=t};return s}));
+    $("where").textContent=R.phase==="q"?`Floor ${R.floor}, word ${Math.min(PER,R.i+(Q&&Q.done?0:1))} of ${PER}`:`Floor ${R.floor}`;
+    $("gear").replaceChildren(...Object.keys(SLOTS).map(slot=>{
+      const k=R.gear.find(k=>GEAR[k][0]===slot),g=GEAR[k],spent=k==="cloak"&&R.windUsed?"used":k==="shield"&&!R.shield?"recharging":k==="dagger"&&R.betFloor===R.floor?"used this floor":"";
+      const b=el("button","slot"+(k?"":" empty")+(spent?" spent":"")),t=el("span","",k?g[2]+(spent?` (${spent})`:""):`No ${slot}`);
+      const text=k?`${g[2]}: ${g[3]}`:`No ${slot} yet. You choose gear after floors ${LOOT.join(", ").replace(/, (\d+)$/," and $1")}.`;
+      if(k)t.append(el("span","",g[3]));b.append(el("i","",k?g[1]:SLOTS[slot]),t);
+      b.onclick=()=>{const i=$("gearInfo");i.hidden=!i.hidden&&i.textContent===text;i.textContent=text};return b}));
     return;
   }
   const h=S.hist.slice(-20),r=h.reduce((a,b)=>a+b,0);
-  $("acc").textContent=h.length?`Level ${at}. ${r} right of your last ${h.length} new words (${Math.round(100*r/h.length)}%).`:"Your level moves up when you're right and down when you're wrong.";
+  $("acc").textContent=h.length?`Level ${at}. ${r} right of your last ${h.length} new words (${Math.round(100*r/h.length)}%).`:S.lock?`Level ${at}. Your results will show here.`:"Your level moves up when you're right and down when you're wrong.";
   $("dots").replaceChildren(...h.map(v=>el("i",v?"g":"b",v?"✓":"✗")));
   const m=Object.keys(S.review).filter(w=>byWord[w]&&!(Q&&!Q.done&&Q.x.w===w));
   $("missedTitle").textContent=`Words you're still learning (${m.length})`;
   $("missed").replaceChildren(...(m.length?m.map(w=>{const li=el("li");li.append(el("strong","",w),el("span",""," – "+byWord[w].def));return li}):[el("li","","Words you miss are listed here and come back later.")]));
 }
-function bet(){if(!Q||Q.done||$("bet").hidden)return;Q.bet=!Q.bet;$("bet").setAttribute("aria-pressed",Q.bet);keyed("bet",Q.bet?"Betting: triple points or one extra heart":"Bet on this one","B")}
-$("hint").ontoggle=()=>{if($("hint").open&&Q&&!Q.done)Q.hinted=true};
+function bet(){if(!Q||Q.done||$("bet").hidden)return;Q.bet=!Q.bet;$("bet").setAttribute("aria-pressed",Q.bet);keyed("bet",Q.bet?`Betting: ×${BET} points or one extra heart`:"Bet on this one","B")}
+$("hint").ontoggle=()=>{if(!$("hint").open||!Q||Q.done)return;Q.hinted=true;
+  if(climbing&&has(R,"lens")&&Q.out==null){Q.out=pick(Q.opts.map((o,i)=>i).filter(i=>Q.opts[i]!==Q.x));const b=$("opts").children[Q.out];b.classList.add("out");b.disabled=true}};
 $("skip").onclick=()=>answer(-1);$("bet").onclick=bet;$("next").onclick=go;
+$("level").append(...Array.from({length:11},(_,i)=>{const o=el("option","",i?`Level ${i} only`:"Automatic: adjusts to you");o.value=i;return o}));
+$("level").onchange=()=>{S.lock=+$("level").value;S.hist=[];Q=null;save();ask();$("level").focus({preventScroll:true})};
 $("mode").onclick=()=>{climbing=!climbing;store(MODE,climbing?"climb":"practice");Q=null;disarm();go()};
 let armed=0;function disarm(){clearTimeout(armed);armed=0}
 $("reset").onclick=()=>{
   if(!armed){$("reset").textContent=climbing?"Lose this climb? Click again":"Erase progress? Click again";armed=setTimeout(()=>{armed=0;draw()},3000);return}
-  disarm();if(climbing)startScreen();else{S=fresh();Q=null;save();ask()}};
+  disarm();if(climbing)startScreen();else{S=Object.assign(fresh(),{lock:S.lock});Q=null;save();ask()}};
 addEventListener("keydown",e=>{
-  if(e.target.closest&&e.target.closest("form")||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
+  if(e.target.closest&&e.target.closest("form,select")||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;
   const k=e.key.toLowerCase(),n=+e.key;
   if(choices){if(choices[n-1])choices[n-1].go();return}
   if(!Q)return;
