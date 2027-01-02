@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.web3forms.com/submit; base-uri 'none'; form-action https://api.web3forms.com/submit">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://gc.zgo.at; style-src 'unsafe-inline'; img-src 'self' data: https://jadenstock.goatcounter.com/count; connect-src https://api.web3forms.com/submit https://jadenstock.goatcounter.com/count; base-uri 'none'; form-action https://api.web3forms.com/submit">
 <title>Crossroll – Roll letter dice, build a crossword</title>
 <meta name="description" content="A free letter dice game. Roll 12 dice and use every letter in one connected crossword. Every roll can be solved. Play in your browser, no sign-up.">
 <link rel="canonical" href="https://jadenstock.github.io/games/crossroll/">
@@ -34,7 +34,8 @@
   --page:#f7c843; --ink:#17332c; --felt:#1d5a4b; --felt-line:#3f8573; --tray:#144438;
   --die:#fffdf6; --die-edge:#d3cdb9; --good:#c9f2b4; --good-edge:#8cc470; --good-ink:#184a1c;
   --bad:#ffd3c9; --bad-edge:#e08c7a; --bad-ink:#a3230f;
-  --cell:min(calc((100vh - 118px)/11), calc((100vw - 420px)/13), 66px);
+  --rows:11; --cols:13;
+  --cell:min(calc((100vh - 118px)/var(--rows)), calc((100vw - 420px)/var(--cols)), 66px);
   --round:"Arial Rounded MT Bold","SF Pro Rounded","Nunito",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
@@ -53,7 +54,7 @@ h1{font:400 30px/1 var(--round);margin:0;letter-spacing:-.02em}
 .link{border:0;background:none;padding:6px 2px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 main{display:flex;gap:20px;align-items:stretch}
 
-.board{position:relative;display:grid;grid-template:repeat(11,var(--cell))/repeat(13,var(--cell));background:var(--felt);border-radius:14px;padding:8px;flex:none;align-self:flex-start;justify-content:center;touch-action:none}
+.board{position:relative;display:grid;grid-template:repeat(var(--rows),var(--cell))/repeat(var(--cols),var(--cell));background:var(--felt);border-radius:14px;padding:8px;flex:none;align-self:flex-start;justify-content:center;touch-action:manipulation}
 .cell{position:relative;box-shadow:inset 0 0 0 .5px var(--felt-line)}
 .cell.over{background:#ffffff2e}
 .cell.cursor::before{content:"";position:absolute;inset:2px;border:3px solid var(--page);border-radius:22%;z-index:3;pointer-events:none}
@@ -95,6 +96,7 @@ aside{width:330px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .foot input{accent-color:var(--ink);width:16px;height:16px;margin:0}
 dialog{border:0;border-radius:16px;padding:26px 28px;max-width:460px;background:#fffdf6;color:var(--ink)}
 dialog::backdrop{background:#17332c99}
+dialog h2:focus{outline:0}
 dialog h2{font:400 24px/1.2 var(--round);margin:0 0 10px}
 dialog p,dialog li{margin:0 0 8px}
 dialog ul{padding-left:20px;margin:0 0 18px}
@@ -116,16 +118,33 @@ summary{cursor:pointer;font-weight:600;padding:10px 0}
   .btn.main{padding:8px}
   .status{min-height:0;font-size:16px}
 }
-@media (max-width:860px){
-  .board{align-self:stretch}
-  :root{--cell:min(calc((100vw - 50px)/13),50px)}
-  .wrap{padding:10px 8px 20px}
-  header{gap:12px;flex-wrap:wrap;height:auto}
+@media (max-width:860px),(max-height:500px){
+  /* Sized so the board, messages, tray and hint buttons share one screen. */
+  :root{--cell:min(calc((100vw - 24px)/var(--cols)),max(32px,calc((100svh - 316px)/var(--rows))),50px)}
+  .wrap{width:auto;padding:8px 8px 20px}
+  header{gap:4px 12px;flex-wrap:wrap;height:auto;margin-bottom:8px}
   h1{font-size:24px}.time{font-size:22px}
-  main{flex-direction:column;gap:12px}
-  aside{width:auto}
-  .tray{--cell:min(calc((100vw - 90px)/6),52px);grid-template-columns:repeat(6,var(--cell));padding:12px}
+  main{flex-direction:column;gap:8px}
+  .board{align-self:stretch;padding:4px}
+  .die{inset:2px}
+  aside{width:auto;gap:8px}
+  .status{order:-1;min-height:22px;font-size:15px}
+  .tray{--cell:min(calc((100vw - 80px)/6),44px);grid-template-columns:repeat(6,var(--cell));padding:8px}
+  .btn.main{order:1}
+  .over .btn.main{order:-1}
+  .btns .btn:not(.main){min-height:44px}
+  dialog{padding:20px;max-height:calc(100svh - 24px)}
 }
+@media (orientation:landscape) and (max-height:500px){
+  :root{--cell:min(calc((100svh - 68px)/var(--rows)),calc((100vw - 300px)/var(--cols)))}
+  header{flex-wrap:nowrap}
+  main{flex-direction:row;gap:12px}
+  .board{align-self:flex-start}
+  aside{flex:1}
+  .tray{--cell:min(calc((100vw - 9*(100svh - 68px)/9 - 110px)/6),44px)}
+}
+@media (pointer:coarse){.keys{display:none}}
+@media not (pointer:coarse){.touch{display:none}}
 </style>
 </head>
 <body>
@@ -188,15 +207,16 @@ summary{cursor:pointer;font-weight:600;padding:10px 0}
   </footer>
 </div>
 <dialog id="rules">
-  <h2>Use every die in one crossword</h2>
+  <h2 tabindex="-1" autofocus>Use every die in one crossword</h2>
   <ul>
     <li>Words read across or down and have at least 3 letters.</li>
     <li>Everything has to connect, and every run of letters has to be a word.</li>
     <li>Every roll has at least one solution.</li>
     <li>Each roll is worth 100 points. Re-rolling one die costs 10 and a hint costs 15. You keep what’s left when you solve it.</li>
   </ul>
-  <p><b>Mouse or touch:</b> drag dice onto the board. Double-click a die to send it back.</p>
-  <p><b>Keyboard:</b> click a square and type. Arrow keys move and turn, Backspace takes a die back, and Shift + arrows slides the whole crossword.</p>
+  <p class="touch">Drag dice onto the board, or tap a square and then tap dice. Double-tap a die to send it back.</p>
+  <p class="keys"><b>Mouse:</b> drag dice onto the board. Double-click a die to send it back.</p>
+  <p class="keys"><b>Keyboard:</b> click a square and type. Arrow keys move and turn, Backspace takes a die back, and Shift + arrows slides the whole crossword.</p>
   <form method="dialog"><button class="btn main">Got it</button></form>
 </dialog>
 <script type="text/plain" id="common">@@COMMON@@</script>
@@ -204,12 +224,24 @@ summary{cursor:pointer;font-weight:600;padding:10px 0}
 <script>
 @@SOLVER@@
 const $ = id => document.getElementById(id);
-const R = 11, C = 13, MIN = 3;
+/* Phones get a smaller board with bigger squares. 9 by 9 fits both ways up, so turning the phone keeps the game. */
+const phone = matchMedia('(max-width: 600px), (max-height: 500px)').matches;
+const R = phone ? 9 : 11, C = phone ? 9 : 13, MIN = 3;
+document.documentElement.style.setProperty('--rows', R);
+document.documentElement.style.setProperty('--cols', C);
 const DICT = new Set($('dict').textContent.trim().split(/\s+/));
 const COMMON = $('common').textContent.trim().split(/\s+/);
 const CONS = ['mmllby', 'vfgkpp', 'hhnnrr', 'dfrllw', 'rrdlgg', 'xkbszn', 'whhttp', 'ccbtjd', 'ccmtts'];
 const VOWEL = ['oiinny', 'aeiouu', 'aaeeoo'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Anonymous totals of what gets used. Fixed names only, at most once per roll. */
+let counted = new Set();
+function count(action) {
+  if (counted.has(action)) return;
+  counted.add(action);
+  try { window.goatcounter?.count?.({ path: 'crossroll: ' + action, title: 'Crossroll', event: true }); } catch {}
+}
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem('crossroll.' + k)) ?? d; } catch { return d; } },
@@ -288,6 +320,7 @@ function check() {
   }
   if (state !== 'playing') picking = false;
   document.querySelector('main').classList.toggle('picking', picking);
+  document.querySelector('main').classList.toggle('over', state === 'won' || state === 'shown');
   $('reroll').setAttribute('aria-pressed', picking);
   $('points').textContent = points + ' points';
   cells.forEach(e => e.classList.remove('cursor', 'across', 'down'));
@@ -295,10 +328,11 @@ function check() {
   $('words').replaceChildren(...runs.map(x => { const li = document.createElement('li'); li.textContent = x.w; if (show && !x.ok) li.className = 'no'; return li; }));
 
   const left = dice.length - on.length;
+  if (state === 'playing' && on.length) count(`started ${size} dice`);
   if (state === 'playing' && !left && !bad.length && joined(on)) return win();
   let s = picking ? 'Pick the die to re-roll.' : note;
   if (!s && state === 'playing') {
-    if (!on.length) s = matchMedia('(pointer: coarse)').matches ? 'Drag dice onto the board, or tap a square and then tap dice.' : 'Drag dice onto the board, or click a square and type.';
+    if (!on.length) s = matchMedia('(pointer: coarse)').matches ? 'Drag dice, or tap a square and then dice.' : 'Drag dice onto the board, or click a square and type.';
     else if (left) s = `${left} ${left === 1 ? 'die' : 'dice'} left to place.`;
     else if (!live) s = 'Every die is placed, but it isn’t solved yet.';
     else if (bad.length) { const b = bad[0].w; s = b.length < MIN ? `${b.toUpperCase()} is too short. Words need 3 letters.` : `${b.toUpperCase()} isn’t in the dictionary.`; }
@@ -316,6 +350,7 @@ function stats() {
 }
 function win() {
   state = 'won'; cursor = sel = null;
+  count(`solved ${size} dice, ${secs < 120 ? 'under 2 min' : secs < 300 ? '2 to 5 min' : secs < 600 ? '5 to 10 min' : 'over 10 min'}`);
   const s = store.get('stats' + size, { solved: 0, best: null });
   s.solved++; s.points = (s.points || 0) + points;
   const best = !helped && (s.best == null || secs < s.best);
@@ -349,7 +384,7 @@ function rerollDie(d) {
     const s = solveRoll([...others, l], COMMON, 150, R, C);
     if (!s) continue;
     const id = rollId, old = d.l.toUpperCase();
-    useSolution(s); points -= REROLL; helped = true;
+    useSolution(s); points -= REROLL; helped = true; count('re-rolled a die');
     d.l = l; d.up = mix([...d.f].map((x, i) => i).filter(i => d.f[i] === l))[0]; d.el.textContent = l;
     note = `${old} became ${l.toUpperCase()}.`;
     if (calm) return check();
@@ -361,7 +396,7 @@ function rerollDie(d) {
 }
 function roll() {
   dropDie(true);
-  const id = ++rollId;
+  const id = ++rollId; counted = new Set();
   const [t, s] = throwDice();
   useSolution(s); helped = false; points = START; secs = 0; note = ''; cursor = sel = null; state = 'rolling';
   $('time').textContent = '0:00'; $('roll').textContent = 'New roll';
@@ -522,7 +557,28 @@ addEventListener('keydown', e => {
 
 /* ---------- buttons ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && e.detail) b.blur(); });
-$('roll').onclick = roll;
+/* Starting over loses the board, so once dice are placed it takes a second press. */
+const ASK = 'That loses this board. Press again to start over.';
+let asked = null, askedAt = 0, askTimer;
+function unask() {
+  if (!asked) return;
+  clearTimeout(askTimer); asked = null;
+  if (note === ASK) note = '';
+  if (state === 'playing') $('roll').textContent = 'New roll';
+  check();
+}
+function sure(b) {
+  if (state !== 'playing' || !dice.some(d => d.on)) { unask(); return true; }
+  if (asked === b) { if (performance.now() - askedAt < 400) return false; unask(); return true; }
+  unask();
+  asked = b; askedAt = performance.now(); note = ASK; picking = false;
+  if (b === $('roll')) b.textContent = 'Press again to start over';
+  askTimer = setTimeout(unask, 5000);
+  check(); return false;
+}
+addEventListener('pointerdown', e => { if (asked && !asked.contains(e.target)) unask(); }, true);
+addEventListener('keydown', e => { if (asked && e.key !== 'Enter' && e.key !== ' ') unask(); }, true);
+$('roll').onclick = () => { if (!sure($('roll'))) return; roll(); count('rolled again'); };
 $('shuffle').onclick = () => {
   picking = false;
   const t = dice.filter(d => !d.on), s = mix(slots.map((_, i) => i));
@@ -530,8 +586,9 @@ $('shuffle').onclick = () => {
 };
 $('clear').onclick = () => { dice.forEach(toTray); cursor = sel = null; note = ''; picking = false; draw(); };
 $('reroll').onclick = () => { if (sel) return rerollDie(sel); picking = !picking; cursor = null; note = ''; check(); };
-$('hint').onclick = () => { helped = true; picking = false; points -= HINT; note = `One solution uses ${hints[hintAt++ % hints.length].toUpperCase()}.`; check(); };
+$('hint').onclick = () => { count('used a hint'); helped = true; picking = false; points -= HINT; note = `One solution uses ${hints[hintAt++ % hints.length].toUpperCase()}.`; check(); };
 $('solve').onclick = () => {
+  count('looked at the solution');
   state = 'shown'; cursor = sel = null; dice.forEach(toTray);
   const r0 = Math.floor((R - solution.h) / 2), c0 = Math.floor((C - solution.w) / 2), free = [...dice];
   for (const x of solution.cells) { const d = free.splice(free.findIndex(y => y.l === x.l), 1)[0]; d.on = true; d.r = x.r + r0; d.c = x.c + c0; }
@@ -540,7 +597,7 @@ $('solve').onclick = () => {
 $('live').onchange = () => { store.set('live', $('live').checked); check(); };
 const seg = [...document.querySelectorAll('[data-size]')];
 const showSize = () => seg.forEach(b => b.setAttribute('aria-pressed', +b.dataset.size === size));
-seg.forEach(b => b.onclick = () => { if (+b.dataset.size === size) return; size = +b.dataset.size; store.set('size', size); showSize(); roll(); });
+seg.forEach(b => b.onclick = () => { if (+b.dataset.size === size || !sure(b)) return; size = +b.dataset.size; store.set('size', size); showSize(); roll(); });
 $('help').onclick = () => $('rules').showModal();
 setInterval(() => { if (state === 'playing' && !document.hidden && !$('rules').open) $('time').textContent = fmt(++secs); }, 1000);
 
@@ -553,7 +610,7 @@ $('feedback-form').onsubmit = async e => {
   try {
     const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
     if (!r.ok || !(await r.json()).success) throw new Error();
-    form.reset(); out.textContent = 'Thanks, your feedback was sent.';
+    form.reset(); count('sent feedback'); out.textContent = 'Thanks, your feedback was sent.';
   } catch { out.textContent = 'That didn’t send. Your message is still here, so please try again.'; }
   send.disabled = false;
 };
@@ -561,5 +618,6 @@ $('feedback-form').onsubmit = async e => {
 showSize(); roll();
 if (!store.get('seen', false)) { store.set('seen', true); $('rules').showModal(); }
 </script>
+<script data-goatcounter="https://jadenstock.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
