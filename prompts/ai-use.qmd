@@ -1,0 +1,146 @@
+---
+title: "How I use AI on this blog: prompt log"
+description: "Every prompt I typed to make this page, including my comments on the drafts. The passage each comment is about is in brackets."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[How I use AI on this blog](/ai.html)
+
+## November 27, 2026
+
+```{=html}
+<p class="prompt-time">12:07 pm</p>
+<!-- 2026-11-27T20:07:36.682Z -->
+<blockquote class="prompt">for my blog, I want to have a page somewhere that explains my philosphy on AI writting. I think each post should have a badge or something or a little drop down explainer on how much AI was used on the post. And it's like a slider where one side if fully human written and the other side if fully AI written. like a 10 notch scale. and most things will live somewhere in between. but we need a top level page somewhere on the blog explaining this system. can you help me draft this page and the visual. I'd like to see a few options.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:07 pm</p>
+<!-- 2026-11-28T07:07:15.986Z -->
+<blockquote class="prompt">[on: "nother way to show the scale on this page Instead of the full list, readers drag through the levels …"] I think this scale is corrrect. Like, I agree with the descriptors per number</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:07 pm</p>
+<!-- 2026-11-28T07:07:27.863Z -->
+<blockquote class="prompt">[on: "In the post list"] leave it out of the post list</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:08 pm</p>
+<!-- 2026-11-28T07:08:44.582Z -->
+<blockquote class="prompt">[on: "E. Breakdown Separate ratings for ideas, research, code and writing, with writing as the headline nu…"] I like the breaking down into muliple things in addition to the top level addregate and this is also my place to describe more of the details per post</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:08 pm</p>
+<!-- 2026-11-28T07:08:56.167Z -->
+<blockquote class="prompt">can you turn surver back on</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:16 pm</p>
+<!-- 2026-11-28T07:16:50.238Z -->
+<blockquote class="prompt">[on: "I use AI when I work on this blog, and how much varies from post to post. I’d rather tell you than l…"] I use AI a lot. From research to experiments to writing. Each post sits on a sepcretum between fully human written to 100% AI slop. 
+I want to be transperent on how I use AI for each post, so I will include a slider with additional details on each one.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:18 pm</p>
+<!-- 2026-11-28T07:18:00.822Z -->
+<blockquote class="prompt">[on: "The biggest step is between 5 and 6, where the first draft changes hands."] honestly if this is the line then I am never going before a 5. but sometimes I offer significant direction and many revisions and such.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:22 pm</p>
+<!-- 2026-11-28T07:22:28.060Z -->
+<blockquote class="prompt">[on: "What the rating isn’t It isn’t a quality score. A post rated 2 can be wrong, and a post rated 9 can …"] drop</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:22 pm</p>
+<!-- 2026-11-28T07:22:42.491Z -->
+<blockquote class="prompt">[crossed out: "I’m responsible for what it says. If something is wrong, that’s my mistake, whoever typed it."] </blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:22 pm</p>
+<!-- 2026-11-28T07:22:58.775Z -->
+<blockquote class="prompt">[crossed out: "How I pick the numbers I pick them myself, based on how the post was actually made. No detector is i…"] </blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:23 pm</p>
+<!-- 2026-11-28T07:23:27.758Z -->
+<blockquote class="prompt">[on: "Instead of the full list, readers drag through the levels one at a time. It’s more playful, but they…"] no, I prefer the above</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:24 pm</p>
+<!-- 2026-11-28T07:24:08.661Z -->
+<blockquote class="prompt">one other point is that I should name the model used, that way I can look back on it later.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:32 pm</p>
+<!-- 2026-11-28T07:32:27.876Z -->
+<blockquote class="prompt">[on: "How much of this blog is written by AI Every post carries a rating from 1 to 10. This page says what…"] need a better title and subtitle.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:32 pm</p>
+<!-- 2026-11-28T07:32:48.426Z -->
+<blockquote class="prompt">[crossed out: "What holds at every level I choose the topic and I decide whether to publish. I read every post befo…"] </blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:34 pm</p>
+<!-- 2026-11-28T07:34:54.364Z -->
+<blockquote class="prompt">give me most post titles and subtitles. give me 5-10 here</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:35 pm</p>
+<!-- 2026-11-28T07:35:12.106Z -->
+<blockquote class="prompt">6, no subtitle</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:36 pm</p>
+<!-- 2026-11-28T07:36:05.452Z -->
+<blockquote class="prompt">ok, mark this post as 6 and publish somewhere. but it shouldn't just be a normal post. It should be somewhere more central on the site</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:39 pm</p>
+<!-- 2026-11-28T07:39:19.068Z -->
+<blockquote class="prompt">ok, perfect, the auto approval of low risk pull requests was like an 8. I basically ran some claude deep research reports, fed it into the blog format, then did like 3 or 4 rounds of iteration to shape it like I wanted</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:41 pm</p>
+<!-- 2026-11-28T07:41:38.844Z -->
+<blockquote class="prompt">the poker one was more like a 6. I actually did a lot of coding a few years ago which means I was running experiments more or less by hand. I also did a lot of work on the clustering, I came up with the sea creatures, and even did some of the analysis there. but more reccent AI did another pass and did a lot of the anlaysis that appears on the post. still I did like 9 rounds of iteration</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:41 pm</p>
+<!-- 2026-11-28T07:41:49.265Z -->
+<blockquote class="prompt">you can publish those scores on both of those</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:45 pm</p>
+<!-- 2026-11-28T07:45:20.701Z -->
+<blockquote class="prompt">can you pull me previous claude logs to figure out the exact model. I assume it's both opus 5.5</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:46 pm</p>
+<!-- 2026-11-28T07:46:32.178Z -->
+<blockquote class="prompt">yeah, publish the model</blockquote>
+```

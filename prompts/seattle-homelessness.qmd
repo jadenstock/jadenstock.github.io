@@ -1,0 +1,174 @@
+---
+title: "Seattle's street crisis in charts: prompt log"
+description: "The prompts I typed in Claude Code to make this deck. The prompts for the two research reports it started from, and for one later edit, weren't saved."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[Seattle's street crisis in charts](/posts/seattle-homelessness/)
+
+## December 21, 2026
+
+```{=html}
+<p class="prompt-time">1:30 am</p>
+<!-- 2026-12-21T09:30:13.504Z -->
+<blockquote class="prompt">I saw this online presentaiton format. is this something I can do as a blog post? https://openrouter.ai/state-of-ai/2026#present</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">1:36 am</p>
+<!-- 2026-12-21T09:36:31.868Z -->
+<blockquote class="prompt">actually I want to view something like that but for these deep research reports I put together on Seattles homelessness problem. like an explainer. I downloaded the claude one and the codex one is at file:///Users/jadenstock/Documents/Codex/2026-12-21/i-want-you-to-do-some/outputs/Seattle%20homelessness%20and%20street%20drug%20markets.html</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">1:37 am</p>
+<!-- 2026-12-21T09:37:21.865Z -->
+<blockquote class="prompt">I want it to be slide format, easy to follow, lots of graphs and visuals, info dense but not too much info on each slide, flow well, local test before a push</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">1:49 am</p>
+<!-- 2026-12-21T09:49:13.904Z -->
+<blockquote class="prompt">I'd rather not see like where the two reports disagreed. I'd rather just see like a single cohesive report. I mean possibly you could do your own arbitration, if that's plausible. But I guess I'm also fine to just say that it's multiple reports and highlight the disagreements</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:00 am</p>
+<!-- 2026-12-21T10:00:31.740Z -->
+<blockquote class="prompt">Okay, this is looking really good. Some of the slides, the numbers on the graphics were a little confusing. Like they were a little bit hard to interpret. I think you need to run like an agent over each slide with like no context and just ask like in the context of this presentation does the information on the slide make sense or is it confusing go ahead and do that pass</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:17 am</p>
+<!-- 2026-12-21T10:17:05.556Z -->
+<blockquote class="prompt">ok, I love this. I think I am ready to say put it on my website. we can possibly make small iterations and fixes and improvments over time but as a first version I say put it up</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:42 am</p>
+<!-- 2026-12-21T18:42:21.901Z -->
+<blockquote class="prompt">Okay, we have an initial round of review and feedback.
+
+Okay, on the about this deck, we need to have more commentary on our data sources. For example, which were the main data sources, like just add a section in that, a main blog page, just describing all of the data. 
+
+Okay, one thing that the deck doesn't seem to address, and one question that people will have is: like, how many homeless people have pets, and/or like, I don't know if you have any data about age distribution, or do they have partners who are also homeless? 
+
+
+  Okay, one thing that the deck doesn't seem to address, and one question that people will have is: like, how many
+  homeless people have pets, and/or like, I don't know if you have any data about age distribution, or do they
+  have partners who are also homeless? These could be interesting, or children, children. Yeah, it seems to be
+  only partially addressed towards the end when when we talk about like
+
+
+.
+
+It could be interesting to also have a section like towards the end of the slides about the top of like the whole funnel leading to homelessness and specifically like affordable housing and LaTeX and other like Seattle programs for affordable housing, how many people are in those, how much funding, et cetera. 
+
+On the overdose graph, maybe you could overlay with like prevalence of fentanyl. Like over time and/or like other drug mixes. I don't know if there's studies on this.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:42 am</p>
+<!-- 2026-12-21T18:42:35.964Z -->
+<blockquote class="prompt">Or even like yeah, like Seattle's like fentanyl exposure relative to other cities, since it is believed that fentanyl is a bigger issue in Seattle</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:44 am</p>
+<!-- 2026-12-21T18:44:32.072Z -->
+<blockquote class="prompt">Okay, it could be worth having also some research and data on the Sharps program and like needle exchanges, and maybe worth just splitting out a separate like drug use section. I almost feel like drugs and safety should be their own sections. Yeah, perhaps maybe drugs and safety should be their own sections. I do think that in general, people feel unsafe. There's a general feeling of unsafeness, but like the data you presented seems to say that actually it's fine, and it's mostly people just feeling unsafe. But maybe maybe there's more data here. Like instead of like overall crime, it's like crime from or against homeless people. I don't know. Just spitballing</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:45 am</p>
+<!-- 2026-12-21T18:45:36.893Z -->
+<blockquote class="prompt">Slide 12 doesn't look good on mobile. It's not as intuitive as it is on desktop. That needs to be fixed</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:46 am</p>
+<!-- 2026-12-21T18:46:21.029Z -->
+<blockquote class="prompt">We need more context on slide fourteen. Why do we care about this particular police team? Where what neighborhood do they sit in? Maybe like a little map or something, or why they're noteworthy, or see if you can expand it to broader trends for across Seattle.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:46 am</p>
+<!-- 2026-12-21T18:46:49.037Z -->
+<blockquote class="prompt">We need more background on what diversion is if we're going to talk about it.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:47 am</p>
+<!-- 2026-12-21T18:47:00.522Z -->
+<blockquote class="prompt">also give me a new local copy before publishing all of our changes</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:48 am</p>
+<!-- 2026-12-21T18:48:14.638Z -->
+<blockquote class="prompt">Okay, in the what has worked section, it might be worth having some slides that just kind of place Seattle like relative to the other large cities, such as New York or SF, like do we have more homeless per capita, and what do the trends look like over time? That would help us to understand, like, how bad is it in Seattle relative to other places, and also, like, are we getting better, worse, faster than other places.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:49 am</p>
+<!-- 2026-12-21T18:49:44.155Z -->
+<blockquote class="prompt">Okay, on the 960 new units, is that the thing that got voted down by city council? It might even be worth having some kind of sections on like failed approaches or like things that some someone pushed</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:50 am</p>
+<!-- 2026-12-21T18:50:02.580Z -->
+<blockquote class="prompt">Just in general, like I think people and myself just don't understand like what Seattle's actually trying. So that's part of the part of the point here.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:50 am</p>
+<!-- 2026-12-21T18:50:55.008Z -->
+<blockquote class="prompt">Okay, on slide 18, part 4, the Denver keeps a camping ban, and then Seattle, it just talks about a single police force. Like, it would be useful to know what periods of time Seattle has had camping bans. It does seem to be like on and off. Like sometimes they do sweep, sometimes they don't. So, yeah, any data on that could be interesting.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:51 am</p>
+<!-- 2026-12-21T18:51:25.107Z -->
+<blockquote class="prompt">dont feel limited on slide count btw. I don't care if slide count grows a lot as long as thr edata is good and presentation is good</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:51 am</p>
+<!-- 2026-12-21T18:51:59.281Z -->
+<blockquote class="prompt">How did we get to the 37 million figure? Is there any kind of breakdown?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:01 am</p>
+<!-- 2026-12-21T19:01:04.550Z -->
+<blockquote class="prompt">actually you can just publish it and I'll check the real link and on my phone and let you know if anything looks off</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:16 am</p>
+<!-- 2026-12-21T19:16:34.214Z -->
+<blockquote class="prompt">I more meant like why does the units cost 37 million, not how are we gonna pay for 'em.  I feel like you have gathered a lot of data and presented a lot of data and even presented like what we're doing. Is it worth coming up with a set of like recommendations? Like what do you think is actually the most like per dollar effective way of dealing with this kind of issue. And which things do you think are basically just like not effective?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:29 am</p>
+<!-- 2026-12-21T19:29:35.499Z -->
+<blockquote class="prompt">yeah, this looks good, draft it up</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:42 am</p>
+<!-- 2026-12-21T19:42:29.972Z -->
+<blockquote class="prompt">frame it more neutrally. Don't say what I do, just say like what the data supports or something. I don't want I in here, out anywhere</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:42 am</p>
+<!-- 2026-12-21T19:42:51.284Z -->
+<blockquote class="prompt">After that you can publish</blockquote>
+```

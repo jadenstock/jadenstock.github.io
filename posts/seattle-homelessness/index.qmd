@@ -13,7 +13,7 @@ format:
     css: post.css
 ---
 
-::: {.ai-badge data-level="9" data-model="Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 (web fetches), Claude Deep Research, Codex"}
+::: {.ai-badge data-level="9" data-model="Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 (web fetches), Claude Deep Research, Codex" data-prompts="/prompts/seattle-homelessness.html"}
 The deck started from two deep research reports, one made with Claude and one with Codex. Claude settled the conflicts between them, researched much of the later material, built the slides and checked most of the numbers against the sources. The author gave several rounds of comments.
 :::
 

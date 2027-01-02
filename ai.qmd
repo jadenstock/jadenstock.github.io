@@ -2,7 +2,7 @@
 title: "How I use AI on this blog"
 ---
 
-::: {.ai-badge data-level="6" data-ideas="3" data-code="10" data-writing="6" data-model="Claude Sonnet 5.5"}
+::: {.ai-badge data-level="6" data-ideas="3" data-code="10" data-writing="6" data-model="Claude Sonnet 5.5" data-prompts="/prompts/ai-use.html"}
 I asked Claude for a page explaining a ten-notch scale, with a badge for each post. Claude drafted the text, proposed the levels and built the graphics. Over four rounds of comments I chose this breakdown design, wrote the opening lines, had the middle of the scale redone, cut sections, asked for the model to be named and picked the title.
 :::
 
@@ -13,6 +13,8 @@ I use AI a lot. From research to experiments to writing. Each post sits on a spe
 I don't think AI-assisted writing is bad, and I don't think it's the same as writing something yourself. When I write a sentence, working it out is part of how I find out what I think. When a model writes it and I approve it, I may agree with it without having done that work.
 
 Both kinds of post can be worth reading. You should be able to know which one you have, and decide how much weight to give it.
+
+Whichever kind it is, I'm responsible for what it says. If something is wrong, that's my mistake, whoever typed it.
 
 ## The scale {#the-scale}
 

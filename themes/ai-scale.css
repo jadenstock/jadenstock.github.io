@@ -26,6 +26,7 @@
 .bd-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
 .ai-badge .panel .model { font-family: var(--font-head); font-size: 13px; }
 .story { border-top: 1px solid var(--ai-line); padding-top: 10px; margin-bottom: .6rem; }
+.ai-badge .panel .log { font-family: var(--font-head); font-size: 13px; margin-top: .5rem; }
 .story-h { font-weight: 600; font-size: 13px; margin-bottom: .3rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 480px) { .trk { width: 130px; } .bd { gap: 5px 8px; } .ai-badge .panel { padding: 10px 12px; } }

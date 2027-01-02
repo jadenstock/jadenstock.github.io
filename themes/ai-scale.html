@@ -32,6 +32,7 @@
 
   // Each badge is a ::: {.ai-badge data-level=...} block in the .qmd. Its body is the free-form
   // description of how that post was made. Parts without a data- attribute are left out.
+  // data-prompts is the address of the post's prompt log.
   var parts = [['ideas', 'Ideas'], ['research', 'Research'], ['code', 'Code and figures'], ['writing', 'Writing']];
   badges.forEach(function (el) {
     var n = +el.dataset.level, name = levels[n - 1].name, story = el.innerHTML;
@@ -44,7 +45,8 @@
       '<div class="panel"><p><strong>Overall ' + n + ' · ' + name + '.</strong> ' + levels[n - 1].text + '</p>' +
       (rows ? '<div class="bd"><span></span><span class="bd-ends" aria-hidden="true"><span>Me</span><span>AI</span></span><span></span>' + rows + '</div>' : '') +
       (el.dataset.model ? '<p class="model"><b>Models used:</b> ' + esc(el.dataset.model) + '</p>' : '') +
-      '<div class="story"><div class="story-h">How this post was made</div>' + story + '</div>' +
+      '<div class="story"><div class="story-h">How this post was made</div>' + story +
+      (el.dataset.prompts ? '<p class="log"><a href="' + esc(el.dataset.prompts) + '">Prompt log</a></p>' : '') + '</div>' +
       '<p class="more">1 is all me, 10 is all AI. <a href="' + scaleLink + '">How the scale works</a></p></div></details>';
   });
   }
