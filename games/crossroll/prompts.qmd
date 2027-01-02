@@ -1,0 +1,68 @@
+---
+title: "Crossroll: prompt log"
+description: "Every prompt I typed to make Crossroll."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[Crossroll](/games/crossroll/)
+
+## December 30, 2026
+
+```{=html}
+<p class="prompt-time">10:47 pm</p>
+<!-- 2026-12-31T06:47:54.196Z -->
+<blockquote class="prompt">I saw this game where someone roles a bunch of dice which have letters on it and then you try to form words out of all of them bananagrams style. can you give me a game version of this with a nice UI? then open the html for me</blockquote>
+```
+
+## January 1, 2027
+
+```{=html}
+<p class="prompt-time">2:49 pm</p>
+<!-- 2027-01-01T22:49:29.885Z -->
+<blockquote class="prompt">you have to make sure the dice have the right ratio of constients to vowels to be able to work, right?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:52 pm</p>
+<!-- 2027-01-01T22:52:23.500Z -->
+<blockquote class="prompt">I placed a word "right" and while placing the last letter the game just glitched out</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:57 pm</p>
+<!-- 2027-01-01T22:57:28.563Z -->
+<blockquote class="prompt">it happened again. when placing the last letter to a real word ("punt") the T just kind of hovers over the square and then you can't interact with it</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:06 pm</p>
+<!-- 2027-01-01T23:06:32.209Z -->
+<blockquote class="prompt">looks goodm, put it on the games tab of my website</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:11 pm</p>
+<!-- 2027-01-01T23:11:33.653Z -->
+<blockquote class="prompt">there should be a mechanic to re-roll a single dice at the cost of points</blockquote>
+```
+
+```{=html}
+<!-- 2027-01-01T23:48:11.953Z -->
+<blockquote class="prompt"></blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:53 pm</p>
+<!-- 2027-01-01T23:53:30.420Z -->
+<blockquote class="prompt">Well, I think it would be useful to have kind of telemetry on like what things people are doing on the website. So I'm actually fine if GoTracker has that. Maybe we do need to like have a different page per thing or something. I don't know</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:29 pm</p>
+<!-- 2027-01-02T07:29:06.787Z -->
+<blockquote class="prompt">I just told wordladder to add counter. but yes to the rest</blockquote>
+```

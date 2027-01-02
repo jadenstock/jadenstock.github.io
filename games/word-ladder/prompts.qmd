@@ -1,0 +1,95 @@
+---
+title: "Word Ladder: prompt log"
+description: "Every prompt I typed to make Word Ladder."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[Word Ladder](/games/word-ladder/)
+
+## December 29, 2026
+
+```{=html}
+<p class="prompt-time">11:02 pm</p>
+<!-- 2026-12-30T07:02:43.457Z -->
+<blockquote class="prompt">I have an idea for a quick game. the idea would be to learn big words. like gre level works. there would be a question which is like, here is a word, what does it mean? or gre style vocab questions I guess. then as you get the right and wrong it gives you progressivly harder and easier ones until you're at about 50/50.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:06 pm</p>
+<!-- 2026-12-30T07:06:40.768Z -->
+<blockquote class="prompt">we need pronunciation guides</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:10 pm</p>
+<!-- 2026-12-30T07:10:50.132Z -->
+<blockquote class="prompt">maybe like latan roots or something in a drop down? like a sort of hint? I don't know if that actually even works. or like, which language it comes from? some etymology but only as a hint</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:15 pm</p>
+<!-- 2026-12-30T07:15:07.314Z -->
+<blockquote class="prompt">this is pretty neat. how many words in each level are there?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:15 pm</p>
+<!-- 2026-12-30T07:15:38.252Z -->
+<blockquote class="prompt">could we put this on my jadenstock github but like under a new games tab? also we're going to need way more words.</blockquote>
+```
+
+## December 30, 2026
+
+```{=html}
+<p class="prompt-time">12:09 am</p>
+<!-- 2026-12-30T08:09:46.159Z -->
+<blockquote class="prompt">ok, how can we ujse principals of game design to make the game more fun. it needs to work from a single session. almost like a roguelike</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:16 am</p>
+<!-- 2026-12-30T08:16:41.642Z -->
+<blockquote class="prompt">ok, don't go too far off the rails but go ahead and build it up and let me test it locally</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:21 am</p>
+<!-- 2026-12-30T08:21:38.625Z -->
+<blockquote class="prompt">it takes too long to get through the early floors. there needs to be a way to start higher if you can nail the test</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">8:13 pm</p>
+<!-- 2026-12-31T04:13:58.966Z -->
+<blockquote class="prompt">did you pushlish the roguelike? you should so I can test it. make sure to optimize for mobile. also any given run shouldn't take forever</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:42 pm</p>
+<!-- 2026-12-31T06:42:34.353Z -->
+<blockquote class="prompt">how it works should be under a dropdown . but then publish it</blockquote>
+```
+
+## January 1, 2027
+
+```{=html}
+<p class="prompt-time">2:43 pm</p>
+<!-- 2027-01-01T22:43:30.755Z -->
+<blockquote class="prompt">ok, we have some feedback. the hint and skip buttons are too close. it should be possible to see which power ups you have somewhere. maybe like armor or weapons. also, some of those are unbalanced. also, it should be possible to play forever on a certain level. also, I kind of personally don't like the inbetween each level the take stairs vs other thing. also I think the "figure out which floor you should be on" could be better. like, what if you just had a short intro quiz where you show like 25 words in a grid and the user just clicks all of the ones they definitly know and then you place them based on that. like, that'd be a fast way</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:43 pm</p>
+<!-- 2027-01-01T22:43:40.210Z -->
+<blockquote class="prompt">once you've made all of your changes you can just push</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:28 pm</p>
+<!-- 2027-01-02T07:28:39.946Z -->
+<blockquote class="prompt">ok, two things. one, I just played a game and it still felt kind of easy. like on the alter levels if if you fail a word is still counts as a progression so if you have enough hearts you can just fail to victory. that doesn't feel like it should happen. also the etymology doesn't really feel helpful most of the time. is there any way we could get even more info in there. also sometimes the etymology just gives away the answer it seems? and after you complete a word there should be a more satisfying way to get to the next word. Also, is there goatcounter setup for this?</blockquote>
+```

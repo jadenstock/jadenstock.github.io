@@ -15,6 +15,8 @@ include-in-header:
 
 Roll 12 letter dice and use every one in a single connected crossword. Every roll can be solved. If you get stuck, spend points on a hint or re-roll a single die. There's a shorter 8-dice game too.
 
+[Prompt log](/games/crossroll/prompts.html)
+
 ## [Color Guessor](/games/color-guessor/)
 
 [![](games/color-guessor/preview.png){width=420 fig-align="left" fig-alt="A color wheel with a pin on the guess and a ring on the real color"}](/games/color-guessor/)
@@ -29,8 +31,12 @@ Find a named color on the color wheel. Read a name, drop a pin and score by how 
 
 A roguelike GRE vocabulary game. Climb 10 floors of harder and harder words on 3 hearts, beat the ghosts of words you missed and collect gear, or practice one level for as long as you like. Most runs take a few minutes, and it works on phones.
 
+[Prompt log](/games/word-ladder/prompts.html)
+
 ## [Chess Rewind](/chess-rewind/)
 
 [![](posts/chess-rewind/cover.png){width=420 fig-align="left" fig-alt="A Chess Rewind puzzle"}](/chess-rewind/)
 
 Chess puzzles made from the mistakes in your own Lichess or Chess.com games.
+
+[Prompt log](/games/chess-rewind/prompts.html)

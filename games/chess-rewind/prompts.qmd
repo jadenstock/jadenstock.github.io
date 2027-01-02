@@ -1,0 +1,497 @@
+---
+title: "Chess Rewind: prompt log"
+description: "Every prompt I typed to make Chess Rewind."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[Chess Rewind](/chess-rewind/)
+
+## December 27, 2026
+
+```{=html}
+<p class="prompt-time">8:43 pm</p>
+<!-- 2026-12-28T04:43:29.980Z -->
+<blockquote class="prompt">I want you to look into my chess games, focusing on reccent chess games. Ideally, using some kind of engine. And then I want you to help me by giving me targeted recommendations of like things I should study. What open should I use at this level? What are some puzzles I could do? Specific puzzles possibly, or puzzle categories or high-level mental models. Basically, I want a fully personalized chess tutor. Specifically, by analyzing my games, no. I know that things like opening tree, you can just get a username of EliteChest and orchestrate.com username. I could just give you those. I don't know if that's sufficient. I could also go onto those websites and maybe export games. I don't know if that's possible. So, multiple options. I mostly play Lichess. I'd also want you to specifically use some kind of local solver if that's possible, like a stockfish API or something. I don't know if those exist, but that way you could tell me which specific moves do I make that I lose the most expected points, and then I could isolate like what is happening in those scenarios. For example, is it beginning game? Is it middle game? Is it end game? And then once we establish a routine, we can build a cycle where we can constantly every week look at which things need attention.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">8:45 pm</p>
+<!-- 2026-12-28T04:45:27.505Z -->
+<blockquote class="prompt">https://lichess.org/@/[removed]</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:23 pm</p>
+<!-- 2026-12-28T05:23:07.173Z -->
+<blockquote class="prompt">Okay, two things. One, just remember to recency bias your insights, since stuff that I maybe was bad at at the beginning, I may not still be bad at. Second, you could actually give me a sort of Anki style almost puzzle where you pull up a game that I was really in, a position I was really in and particularly one where I blundered and then you have me take it and then you score whether I score like til I find good moves.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:24 pm</p>
+<!-- 2026-12-28T05:24:25.952Z -->
+<blockquote class="prompt">Actually, really fun idea. I wonder if we could actually turn that into a public-facing website that people can actually use and like come back to to study. stay on track right now, but I want you to tell me about the feasibility of that. Specifically, like how we would design it, what's the simplest possible stack. Look at my existing MFT calculator and compare the complexity to that. Like, I guess at minimum, we would need actual memory about accounts. And, like I don't know like a full-on account system that sounds like it's a lot of work but it sounds so interesting actually I would be willing to even possibly share a little money for it, depending on complexity and stuff.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:24 pm</p>
+<!-- 2026-12-28T05:24:33.877Z -->
+<blockquote class="prompt">And open an HTML report for me, once that's done</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:30 pm</p>
+<!-- 2026-12-28T05:30:33.665Z -->
+<blockquote class="prompt">Also, in your report to figure out feasibility of this website, tell me if such functionality already exists or not. like personalized feed of chess. And actually now that I'm thinking about it, like you could make it if you just didn't want to do like actual memory, like Anki style, it could be pretty easy to just like sample your recent games, find the positions that are that lost you a lot, and then just do that specifically as a quiz and then just say what the top ranked removes are. And then just move on. And you just sample them proportional to how long ago they were.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:30 pm</p>
+<!-- 2026-12-28T05:30:43.358Z -->
+<blockquote class="prompt">And maybe also like how big the difference is from your current ELO to the ELO at that time</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:31 pm</p>
+<!-- 2026-12-28T05:31:26.895Z -->
+<blockquote class="prompt">That could literally be a static website where you just keep hitting refresh or just like keep getting new puzzle, new puzzle, new puzzle. Like all you need to do is paste in your username, no account needed. That's like so simple. I feel like we could just put it up. In fact if we can even host that on our well just yeah, tell me the complexity of that. Like is it possible</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:31 pm</p>
+<!-- 2026-12-28T05:31:40.558Z -->
+<blockquote class="prompt">like personalized feed of chess. And actually now that I'm thinking about it, like you could make it if you just didn't want to do like actual memory, like Anki style, it could be pretty easy to just like sample your recent games, find the positions that are that lost you a lot, and then just do that specifically as a quiz and then just say what the top ranked removes are. And then just move on. And you just sample them proportional to how long ago they were.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:31 pm</p>
+<!-- 2026-12-28T05:31:50.739Z -->
+<blockquote class="prompt">sorry, not sure if my messages came through so some might be out of order</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:32 pm</p>
+<!-- 2026-12-28T05:32:30.366Z -->
+<blockquote class="prompt">if it truly can be a static github page from my jadenstock domain just put it up for me to test. but then I'd probably want it to be a seperate git repo pushed to github.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:58 pm</p>
+<!-- 2026-12-28T05:58:31.018Z -->
+<blockquote class="prompt">Okay, Blenderboard is very close to what I want. The UX isn't perfect. Like, it can turn my game into Blender puzzles, but it's per game. Like, I want something that can randomize all my games. But you said there'ss five by the webite so I'm gonna click into others. Which ones are the closest to what I'm asking for?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:11 pm</p>
+<!-- 2026-12-28T06:11:52.354Z -->
+<blockquote class="prompt">Okay, actually looking into this now, I'm thinking that just dur
+  due to the s sheer simplicity of it, we should just put up our
+  own website, even though there's already six. I just wanna do
+  it. I think there's some reasons why it's good. One, it's my
+  exact vision. You just load into the website, you get a puzzle,
+  and then you just cycle through it. And you can just do this
+  every day, hypothetically. our scoring system should have some
+  tunable parameters. possibly, even like in advanced settings,
+  toggle somewhere on the page such that you user can change how
+
+
+. Oh, also can you make it so that there's URL links so you can share link to an exact position, for other people?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:12 pm</p>
+<!-- 2026-12-28T06:12:37.437Z -->
+<blockquote class="prompt">Okay, actually looking into this now, I'm thinking that just dur due to the s sheer simplicity of it, we should just put up our own website, even though there's already six. I just wanna do it. I think there's some reasons why it's good. One, it's my exact vision. You just load into the website, you get a puzzle, and then you just cycle through it. And you can just do this every day, hypothetically. our scoring system should have some tunable parameters. possibly, even like in advanced settings, toggle somewhere on the page such that you user can change how the scoring function works. But as I said, it should prioritize games which is close to your current ELO rating from your past. It should prioritize moves that have the biggest swings. You should be able to filter for beginning game, middle game, and end game. You should be able to right-click to drag and get arrows, and you should be able to drag pieces. You should be able to get a hint, which will give you either the piece or some other info. you should be able to have a like not quite slash try again instead of just showing you that you're wrong and also like just show me button. And then keep in mind that, like, if a user uses it multiple days in a row, like, you need to have enough randomness such that they're not just going to load into the same puzzle every time, I think. So, you could even have an explorer versus exploit on the score function or something. I don't know. I'm just tossing out a bunch of random ideas here, but I like the idea of just building my own and just building it exactly like I want to my tastes, and then I can share it around hypothetically. We could even have a link on the page somewhere hiding that says like other websites and things that do the same thing, and just straight up link to them. Yeah, these are all my ideas right now, but the other thing is I'm about to run out of quota, so I want you to wait until 11.15 p.m. to do this work.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:12 pm</p>
+<!-- 2026-12-28T06:12:53.446Z -->
+<blockquote class="prompt">did this work?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:13 pm</p>
+<!-- 2026-12-28T06:13:43.676Z -->
+<blockquote class="prompt">actually I am going to let codex take a wack at this. can you draft a handhoff md and a short message to give to another agent. probably worth setting up some kind of worklog as well</blockquote>
+```
+
+```{=html}
+<!-- 2026-12-28T06:14:01.215Z -->
+<blockquote class="prompt"></blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:19 pm</p>
+<!-- 2026-12-28T06:19:18.981Z -->
+<blockquote class="prompt">Take over the chess-blunders site in ~/Documents/projects/chess-blunders.
+
+Read AGENTS.md, then HANDOFF.md, then WORKLOG.md. HANDOFF.md has my full
+feature list, the current state and the pitfalls found so far.
+
+There are uncommitted, untested changes in the working tree (advanced settings
+and share links). Review them first, and keep or rework them as you see fit.
+Then build the rest of the list: drag pieces and right-click arrows, "not quite,
+try again" with Hint and Show me buttons, a filter for opening/middlegame/endgame,
+enough variety that daily visitors don't get the same puzzle, and a low-key link
+to similar sites.
+
+Keep it a simple static page with no accounts and no server. Test before you
+push: pushing main publishes the live site. Add a WORKLOG.md entry before you stop.
+
+The files, all in /Users/jadenstock/Documents/projects/chess-blunders:
+- HANDOFF.md has your feature list, what's done and what isn't, and the problems that took me a while to work out. It's kept out of git because the repo is public.
+- WORKLOG.md is the running log, newest first. It will be public once committed. AGENTS.md now tells every agent to read it before starting and add to it before stopping.
+
+Before Codex starts:
+- The live site is unchanged and working. My draft of the settings and share links exists only on your Mac.
+- I moved the browser tests to /Users/jadenstock/Documents/projects/chess-tutor/site-tests. They cover the live version, so Codex will need to add tests for the new features.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:16 pm</p>
+<!-- 2026-12-28T07:16:37.389Z -->
+<blockquote class="prompt">I only want to use my personal github. claude can do it I think, why cant you</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:17 pm</p>
+<!-- 2026-12-28T07:17:46.727Z -->
+<blockquote class="prompt">jadenstock@MacBook-Air projects % gh auth status
+[removed]</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:18 pm</p>
+<!-- 2026-12-28T07:18:39.649Z -->
+<blockquote class="prompt">you cant?!</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:18 pm</p>
+<!-- 2026-12-28T07:18:50.922Z -->
+<blockquote class="prompt">ok just did it anyway</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:18 pm</p>
+<!-- 2026-12-28T07:18:56.307Z -->
+<blockquote class="prompt">is the website going to update?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:21 pm</p>
+<!-- 2026-12-28T07:21:04.012Z -->
+<blockquote class="prompt">Okay, looking at the new website now. One thing is, I don't know that I love chess blenders. Like, can we make it slightly? I don't know, something different. Something something about about, like, personalized puzzles or something. Personalized chest puzzles. I don't know that's not a catchy name. Give me like five or ten name ideas.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:23 pm</p>
+<!-- 2026-12-28T07:23:16.070Z -->
+<blockquote class="prompt">Chess rewind is good. I like that. I also want you to have letters and numbers on the tiles. And honestly, the moving is just really like weird for some reason. I don't know what it is, really. Actually, maybe it's fine. maybe you could have a streak button too, maybe. Could be worth having like a actually I think that's it.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:24 pm</p>
+<!-- 2026-12-28T07:24:21.862Z -->
+<blockquote class="prompt">Also do some SEO slash slash GEO and in particular I want there to be a a local skill used by both Claude and Codex for any time we publish a website to do a little bit of that keyword seo slash GEO and alsoso I think I should add the goat counter as a new website. So I'm gonna go ahead and do that, but I need you to help me go to the goat counter, make a new website page, etc. And I also want a blog post page that just I guess just points to the website or I basically want it listed on my blog in addition to being this page, if that's doable.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:28 pm</p>
+<!-- 2026-12-28T07:28:07.040Z -->
+<blockquote class="prompt">Yes, you can add a new chess rewind and connect it</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:32 pm</p>
+<!-- 2026-12-28T07:32:54.275Z -->
+<blockquote class="prompt">run 
+git -C ~/Documents/projects/chess-blunders push origin main
+git -C ~/Documents/blog/jadenstock.github.io push origin main</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:33 pm</p>
+<!-- 2026-12-28T07:33:08.941Z -->
+<blockquote class="prompt">Okay perfect, is the work log and handoff done? I don't really know if there's anything to do from handoff right now</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:33 pm</p>
+<!-- 2026-12-28T07:33:27.991Z -->
+<blockquote class="prompt">Maybe also add the feedback form, and in fact that should probably also happen by default for new websites. I use web three forms, so I can open that up too</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:35 pm</p>
+<!-- 2026-12-28T07:35:30.271Z -->
+<blockquote class="prompt">Wait, I don't need to make a form key ID? Because currently I only have two, and this seems like a third one. I can do it from the website.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:36 pm</p>
+<!-- 2026-12-28T07:36:07.699Z -->
+<blockquote class="prompt">Well Yeah, I'm just gonna make a new one. I just need the URL of the website</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:36 pm</p>
+<!-- 2026-12-28T07:36:19.484Z -->
+<blockquote class="prompt">Well can we rename the website now that it's no longer just Blenders? Or is that pending on the git push?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:36 pm</p>
+<!-- 2026-12-28T07:36:44.494Z -->
+<blockquote class="prompt">Yes, please do that</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:39 pm</p>
+<!-- 2026-12-28T07:39:25.644Z -->
+<blockquote class="prompt">Try now</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:39 pm</p>
+<!-- 2026-12-28T07:39:40.949Z -->
+<blockquote class="prompt">Okay, Claude is trying.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:39 pm</p>
+<!-- 2026-12-28T07:39:54.012Z -->
+<blockquote class="prompt">Looks like it was able to do it</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:40 pm</p>
+<!-- 2026-12-28T07:40:08.114Z -->
+<blockquote class="prompt">Can you check or are we just waiting for everything to run</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:40 pm</p>
+<!-- 2026-12-28T07:40:51.264Z -->
+<blockquote class="prompt">ok here is the web3form for this site - fb4cd8a9-b511-4336-8112-76460df0a026. I gave the main url so it'll have to be a feedback near the bottom of the page or something</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:42 pm</p>
+<!-- 2026-12-28T07:42:11.771Z -->
+<blockquote class="prompt">from claude: "Both repos are now on GitHub, and the blog update is live.
+
+- chess-blunders: there was nothing to push, as main already matched GitHub.
+- Blog: I pushed 2 commits, and the deploy succeeded.
+  - New post: Chess Rewind is up and linked from the homepage. Its cover image and link preview tags are in place.
+  - Old puzzle links: the forwarding page is live at /chess-blunders/. Its code sends visitors to /chess-rewind/ and keeps the puzzle part of the link. I checked the code but didn't click through in a browser.
+
+Not pushed: the blog still has uncommitted edits to .gitignore and build-variants.sh, which move the planning/ folder outside the repo. In chess-blunders, WORKLOG.md is still untracked.". I ended that claude session so it's not going to work on this</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:42 pm</p>
+<!-- 2026-12-28T07:42:20.181Z -->
+<blockquote class="prompt">you should be able to git push now</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:53 pm</p>
+<!-- 2026-12-28T07:53:31.648Z -->
+<blockquote class="prompt">Okay, on our goat counter, right now I think it's just top level page views, but can you get more metrics for like a bun bunch of the actions that would be useful, like like full telemetry essentially.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:53 pm</p>
+<!-- 2026-12-28T07:53:58.752Z -->
+<blockquote class="prompt">o, well now I can run git commands so I ran that</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:54 pm</p>
+<!-- 2026-12-28T07:54:08.108Z -->
+<blockquote class="prompt">I'll keep running them for now but we should figure out whats up</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:54 pm</p>
+<!-- 2026-12-28T07:54:38.298Z -->
+<blockquote class="prompt">open the main page url for me as well</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:54 pm</p>
+<!-- 2026-12-28T07:54:57.993Z -->
+<blockquote class="prompt">Default should be any phase, not just endgame</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:55 pm</p>
+<!-- 2026-12-28T07:55:32.319Z -->
+<blockquote class="prompt">Also, when it says not quite, it should actually let you know when you made the move that you already made in the game. And I'm actually also open for it to keep a running tally of which moves you tried.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:56 pm</p>
+<!-- 2026-12-28T07:56:21.435Z -->
+<blockquote class="prompt">Happy for it to also show like date you played it and ELO your ELO at time of play and versus ELO of opponent. I'm also down for it to hide those details, like maybe toggle it or or something like that</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:57 pm</p>
+<!-- 2026-12-28T07:57:12.425Z -->
+<blockquote class="prompt">Tell me when you're ready for me to do another push.</blockquote>
+```
+
+## December 28, 2026
+
+```{=html}
+<p class="prompt-time">12:14 am</p>
+<!-- 2026-12-28T08:14:07.876Z -->
+<blockquote class="prompt">Okay, I pushed again. I think everything's good. I sent the link out to a few places like Reddit and Twitter, trying to get it more over Reddit, we'll see</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:16 am</p>
+<!-- 2026-12-28T08:16:06.326Z -->
+<blockquote class="prompt">Okay, I'm not sure if you have a work log or work log for this project yet, but I think we should add one. Also, if you look at my Chrome tabs, you'll see there's an old chess tutor stuff, and like is the website feasible stuff. I want you to remove those and merge together the chess-related tabs. It should just be my website, perhaps Goat Counter, and also an HTML specifically for my chess tutor plan.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:16 am</p>
+<!-- 2026-12-28T08:16:41.383Z -->
+<blockquote class="prompt">Also I do think that one interesting thing to do next would be like better hints like hint types other than just like like maybe like light hint, hard hint, I don't know. are Thes juste ideas, like something to help the user if they're just like completely, completely stuck, I guess.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:16 am</p>
+<!-- 2026-12-28T08:16:57.751Z -->
+<blockquote class="prompt">Like we need to brainstorm ways of making it more educational</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:20 am</p>
+<!-- 2026-12-28T08:20:06.529Z -->
+<blockquote class="prompt">Yes, I think you're right. Like, just finding the correct move can feel like basically a gamble. And if you just say, like, Yep, that's right, and your move is wrong, like, it's not a very learning moment. It would be useful to identify some kind of like main principles. except I don't know how we can do this, like, in a browser. Like, we can't like call an AI, right? Like, I guess this has to be tag taggable things or? I don't know how you'd even like do that in this mode. Can you make sure there's a handoff doc with this like research direction</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:21 am</p>
+<!-- 2026-12-28T08:21:06.108Z -->
+<blockquote class="prompt">I've updated HANDOFF.md and the worklog with this research direction.
+
+I actually think there's a promising approach that requires no external AI:
+
+- Stockfish determines what happens after a move.
+- Rule-based detectors identify tactical and positional patterns.
+- Explanation templates turn those findings into understandable lessons.
+- Interactive exercises help players discover the reasoning themselves.
+
+For example, instead of simply saying “Not quite,” the tutor could ask:
+
+&gt; You moved your knight. What was it defending?
+
+Then let you play as your opponent and discover the consequence.
+
+The research question I've recorded is how reliably we can identify and teach transferable chess principles entirely in the browser, including situations where an explanation would be misleading.
+
+No implementation yet. This deserves some experimentation first.
+
+To resume later:
+
+&gt; Resume Chess Rewind from ~/Documents/projects/chess-blunders/HANDOFF.md and investigate the educational feedback research direction.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:52 am</p>
+<!-- 2026-12-28T08:52:52.823Z -->
+<blockquote class="prompt">Yeah, I'm not sure kind of what you're proposing here, so go ahead and just add everything you want into a local prototype for me to test and then I'll give feedback</blockquote>
+```
+
+```{=html}
+<!-- 2026-12-28T08:56:48.955Z -->
+<blockquote class="prompt"></blockquote>
+```
+
+```{=html}
+<p class="prompt-time">1:22 am</p>
+<!-- 2026-12-28T09:22:16.870Z -->
+<blockquote class="prompt">Is there a way to like click out into analysis board, or is that the same as just going to the actual Lee Chess game position. In any case, on the current form of the website I don't see a clean button to just click out into the actual Leach Us board to be able to do the analysis.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">1:22 am</p>
+<!-- 2026-12-28T09:22:29.123Z -->
+<blockquote class="prompt">Maybe that's just on this local version</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:14 am</p>
+<!-- 2026-12-28T19:14:31.519Z -->
+<blockquote class="prompt">Another thing I keep thinking about is it's unclear what the t out of a hundred means. It's like a hard number. I d I just don't know what it actually means</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:15 am</p>
+<!-- 2026-12-28T19:15:00.382Z -->
+<blockquote class="prompt">Like I'm finding that it'd be easier. Like I'd like to be able to explore these lines Like lines on the bad moves as well as lines on the good moves like right now it's it's like kind of non-intuitive</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">11:58 am</p>
+<!-- 2026-12-28T19:58:40.875Z -->
+<blockquote class="prompt">Need two minor things. When I right click on just a square there should be a circle drawn. And then when I drag a piece into a valid square it should just land. I shouldn't have to click the piece and then click the square</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:01 pm</p>
+<!-- 2026-12-28T20:01:20.741Z -->
+<blockquote class="prompt">Okay perfect. The analysis board is looking really good. And the chest lines per move is looking really good. Honestly, you should just publish this version</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">12:05 pm</p>
+<!-- 2026-12-28T20:05:19.401Z -->
+<blockquote class="prompt">sure, make that fix and commit</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">9:18 pm</p>
+<!-- 2026-12-29T05:18:29.540Z -->
+<blockquote class="prompt">make the mobile interfact better. it should be very easy to get to the next puzzle without scrolling. and when you make a move multiple times it shouldn't count the number of times.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:24 pm</p>
+<!-- 2026-12-29T06:24:35.377Z -->
+<blockquote class="prompt">why not push it, I'll test from my phone</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:33 pm</p>
+<!-- 2026-12-29T06:33:08.359Z -->
+<blockquote class="prompt">looks better already</blockquote>
+```
+
+## December 29, 2026
+
+```{=html}
+<p class="prompt-time">10:11 pm</p>
+<!-- 2026-12-30T06:11:47.216Z -->
+<blockquote class="prompt">ok, thinking I should be looking into the Vienna for white, the London, and then the Kings indian, the sicilian and the danish for black. Right now I play caro kahn and kings indian. Actually lets put Caro Kahn in my black poening as well. I also play a lot of scotch game now but not sure it's the best. I wonder if you could update my training report. also, maybe there is something we could do in the website. like something that identifies when you go off 'book' and then see if different openings have better or worse number of moves on book. then you could study specific opening positions. not neccecarily full blunders but just some threshold of non-optimal response that gives an edge to your opponent</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">10:48 pm</p>
+<!-- 2026-12-30T06:48:43.789Z -->
+<blockquote class="prompt">nifty, publish it</blockquote>
+```
+
+```{=html}
+<!-- 2027-01-01T22:35:44.715Z -->
+<blockquote class="prompt"></blockquote>
+```
