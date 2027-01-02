@@ -21,6 +21,8 @@ Roll 12 letter dice and use every one in a single connected crossword. Every rol
 
 Find a named color on the color wheel. Read a name, drop a pin and score by how close you land. Choose from nine sets of names, or explore the wheel like a map to see what people call each color. Five rounds, and it works on phones.
 
+[Prompt log](/games/color-guessor/prompts.html)
+
 ## [Word Ladder](/games/word-ladder/)
 
 [![](games/word-ladder/preview.png){width=420 fig-align="left" fig-alt="A Word Ladder question beside a ladder of ten levels"}](/games/word-ladder/)

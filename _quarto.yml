@@ -16,6 +16,7 @@ project:
     - "*.qmd"
     - "posts/**/*.qmd"
     - "shared/**/*.qmd"
+    - "games/*/prompts.qmd"
 
 # Which look the site uses unless you pass --profile.
 # Looks live in themes/*.scss and are selected by _quarto-<name>.yml.

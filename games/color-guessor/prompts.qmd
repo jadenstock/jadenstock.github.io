@@ -1,0 +1,61 @@
+---
+title: "Color Guessor: prompt log"
+description: "Every prompt I typed to make Color Guessor."
+toc: false
+include-in-header:
+  text: |
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💬</text></svg>">
+    <style>.prompt{margin:0 0 1.75rem;padding:0;border:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.prompt:empty{display:none}.prompt-time{margin:0;font-size:.85rem;color:#666}</style>
+---
+
+[Color Guessor](/games/color-guessor/)
+
+## January 1, 2027
+
+```{=html}
+<p class="prompt-time">2:40 pm</p>
+<!-- 2027-01-01T22:40:05.854Z -->
+<blockquote class="prompt">I want a game on my website which is like geoguessor but instead it's color guessor. you'll see the color circle and then a name (sourced from like old patome colors or other legit sourceS) and you place a pin. you get points by how close you are, similat to geoguessor in terms of the point distribution. then 5 rounds and you try to get a high score. it should be easy to zoom in both on laptop and on phone.</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:47 pm</p>
+<!-- 2027-01-01T22:47:36.807Z -->
+<blockquote class="prompt">ok, looks ok. at the end I want to see all of the guesses next to the correct answers. also when you clikc a place you need to be able to see the color in a full square somewhere. also, it should go under my website games tab, and not linked on blog.m</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:48 pm</p>
+<!-- 2027-01-01T22:48:10.366Z -->
+<blockquote class="prompt">do I just have a gamnes repo or is it all under my website repo?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">2:56 pm</p>
+<!-- 2027-01-01T22:56:35.471Z -->
+<blockquote class="prompt">ok, it's great! only downside is I want more color sets. guessing you can't legally use pantome. but fine me more. also, at the end where you show all the guesses, could you also show the pins vs correct on the circle?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:05 pm</p>
+<!-- 2027-01-01T23:05:09.016Z -->
+<blockquote class="prompt">perfect!</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:45 pm</p>
+<!-- 2027-01-01T23:45:35.618Z -->
+<blockquote class="prompt">Okay, another thought is one, the old books one is kind of the worst one, and right now that's the default, so I don't love that. also I would like there to be an explore mode where you can like zoom in on regions and it will show you like a select number of color names pinned to the spot they're in. So you can kind of like zoom in super far and like see, okay, what are people calling this region?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:49 pm</p>
+<!-- 2027-01-01T23:49:32.235Z -->
+<blockquote class="prompt">Oh, also, maybe there's a good reason for this, but I notice when you select different color groups, the actual color wheel changes. What's up with that?</blockquote>
+```
+
+```{=html}
+<p class="prompt-time">3:52 pm</p>
+<!-- 2027-01-01T23:52:33.974Z -->
+<blockquote class="prompt">Okay, the colour mode looks or the explore mode looks good, but some of the points the color that they have doesn't look like the point that they're on.</blockquote>
+```
